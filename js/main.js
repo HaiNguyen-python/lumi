@@ -1,6 +1,7 @@
 /** Start-up, navigation and the frame around every page. */
 import { h } from './lib/dom.js';
 import { iconSvg } from './lib/icons.js';
+import { lockupHtml } from './lib/logo.js';
 import { load, store } from './store.js';
 import { applyLook, onChange, now } from './app.js';
 import { loadCatalog, situations } from './catalog.js';
@@ -52,7 +53,7 @@ function render() {
   const t = now();
   const main = h('main.main', { id: 'main' });
   const nav = h('nav.rail', { 'aria-label': 'Main' },
-    h('a.brand', { href: '#/learn', 'aria-label': 'Lumi home' }, h('img.brand-mark', { src: 'assets/img/icon.svg', alt: '', width: 36, height: 36 }), h('b', 'Lumi', h('span', 'suomi'))),
+    h('a.brand', { href: '#/learn', 'aria-label': 'Lumi home', html: lockupHtml({ mark: 36, word: 26 }) }),
     ROUTES.map((x) => h(`a.rail-link.rail-link--${x.id}${x.id === r.id ? '.is-on' : ''}`, { href: `#/${x.id}`, 'aria-current': x.id === r.id ? 'page' : null, html: iconSvg(x.icon) },
       h('span', x.label), h('span.rail-fi', x.fi),
       x.id === 'review' && due ? h('span.dot', { 'aria-label': `${due} memory checks due` }, String(due)) : null,

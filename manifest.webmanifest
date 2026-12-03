@@ -6,8 +6,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#12161d",
-  "theme_color": "#12161d",
+  "background_color": "#0b1a3a",
+  "theme_color": "#0b1a3a",
   "icons": [
     {
       "src": "assets/img/icon.svg",
@@ -23,7 +23,13 @@
       "src": "assets/img/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
