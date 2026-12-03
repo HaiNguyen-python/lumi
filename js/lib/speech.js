@@ -1,5 +1,7 @@
 /**
- * Finnish voice: the browser's own speech synthesis, always in Finnish (fi-FI).
+ * Finnish voice. First choice: recorded clips made with Azure neural Finnish voices (Noora, Harri, Selma; see
+ * tools/make-audio.mjs), so every learner hears real Finnish on any device. Lines without a clip (Norppa's answers,
+ * text the learner types into the pronunciation coach) use the browser's own speech synthesis in Finnish (fi-FI).
  *
  * Nothing is sent anywhere by the app. Voice quality depends on the device: Edge has natural Finnish voices
  * (Microsoft Noora, Harri, Selma); Windows has Microsoft Heidi once Finnish speech is added in Windows settings;
@@ -11,7 +13,36 @@
  * learner chose in Settings to hear another voice anyway (allowOther).
  */
 
+import { clipKey } from './audio-key.js';
+
 let cfg = { voice: '', rate: 0.95, slowRate: 0.65, allowOther: false };
+
+// ------------------------------------------------------------ recorded clips
+let clips = null;      // Set of clip hashes (assets/audio/index.json), null until loaded
+let clipBase = 'assets/audio/';
+let playing = null;    // the HTMLAudioElement playing now
+
+/** Load the list of recorded clips. Without it (offline first visit, tests) the device voice is used. */
+export async function loadClips(base = clipBase) {
+  try {
+    const r = await fetch(`${base}index.json`);
+    if (r.ok) { const j = await r.json(); setClips(j.clips, base); }
+  } catch { /* no clips: device voice */ }
+  return !!clips;
+}
+export function setClips(list, base = clipBase) { clips = list ? new Set(list) : null; clipBase = base; }
+export const hasRecordings = () => !!(clips && clips.size);
+
+/** The clip URL for a line in a voice ('' main, 'A' = main, 'B' second speaker, 'N' narrator), or null. */
+export function clipFor(text, voice = '') {
+  if (!clips) return null;
+  for (const v of [voice, '']) {
+    const k = clipKey(text, v);
+    if (clips.has(k.hash)) return `${clipBase}${k.hash}.mp3`;
+  }
+  return null;
+}
+const canPlayClips = () => typeof window !== 'undefined' && typeof window.Audio === 'function';
 const missing = new Set();
 /** Called when Finnish should be read but the device has no Finnish voice. */
 export function onNoFinnishVoice(fn) { missing.add(fn); return () => missing.delete(fn); }
@@ -22,8 +53,9 @@ const watchers = new Set();
 const synth = () => (typeof window !== 'undefined' && window.speechSynthesis) || null;
 
 export function supported() {
-  return !!(synth() && typeof window.SpeechSynthesisUtterance === 'function');
+  return (hasRecordings() && canPlayClips()) || deviceSpeech();
 }
+const deviceSpeech = () => !!(synth() && typeof window.SpeechSynthesisUtterance === 'function');
 
 export function configureSpeech(next = {}) {
   cfg = { ...cfg, ...Object.fromEntries(Object.entries(next).filter(([, v]) => v !== undefined)) };
@@ -44,7 +76,7 @@ export const hasFinnishVoice = () => finnishVoices().length > 0;
 /** 'ready' (a Finnish voice exists), 'missing' (voices are loaded and none is Finnish) or 'unknown' (not loaded yet). */
 export function voiceStatus() {
   const s = synth();
-  if (!supported()) return 'missing';
+  if (!deviceSpeech()) return 'missing';
   const all = (s.getVoices && s.getVoices()) || [];
   if (!all.length) return 'unknown';
   return all.some(isFinnish) ? 'ready' : 'missing';
@@ -78,6 +110,7 @@ export const isSpeaking = () => speaking;
 
 export function stop() {
   token++;
+  if (playing) { try { playing.pause(); } catch { /* gone */ } playing = null; }
   const s = synth();
   if (s && typeof s.cancel === 'function') { try { s.cancel(); } catch { /* nothing */ } }
   if (speaking) { speaking = false; tell(); }
@@ -87,12 +120,46 @@ export function stop() {
  * Say Finnish text. opts: { slow, pitch, rate, onend }. Returns a promise that resolves when speech ends
  * (or at once when speech is not available).
  */
-export function speak(text, { slow = false, pitch = 1, rate = null, onend = null } = {}) {
-  const mine0 = ++token;
+export function speak(text, { slow = false, pitch = 1, rate = null, onend = null, voice = '' } = {}) {
+  const url = canPlayClips() ? clipFor(text, voice) : null;
+  if (url) return playClip(url, { slow, rate, onend }).then((ok) => (ok ? undefined : speakDevice(text, { slow, pitch, rate, onend, fallback: true })));
+  return speakDevice(text, { slow, pitch, rate, onend });
+}
+
+/** Play a recorded clip. Resolves true when it played, false when it could not (then the device voice is tried). */
+function playClip(url, { slow, rate, onend }) {
+  stop();
+  const mine = ++token;
+  return new Promise((resolve) => {
+    const a = new window.Audio(url);
+    // Clips are recorded at a natural, slightly slow pace; the learner's speed setting scales them (0.95 = as made).
+    const r = rate || (slow ? cfg.slowRate : cfg.rate);
+    a.playbackRate = Math.min(1.4, Math.max(0.5, r / 0.95));
+    a.preservesPitch = true;
+    playing = a;
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      if (token === mine) { playing = null; speaking = false; tell(); }
+      if (ok && onend) onend();
+      resolve(ok || token !== mine);
+    };
+    a.onended = () => finish(true);
+    a.onerror = () => finish(false);
+    speaking = true;
+    tell();
+    const p = a.play();
+    if (p && typeof p.catch === 'function') p.catch((e) => finish(e && e.name === 'NotAllowedError'));
+  });
+}
+
+function speakDevice(text, { slow = false, pitch = 1, rate = null, onend = null, fallback = false } = {}) {
+  const mine0 = fallback ? token : ++token;
   return voicesLoaded().then(() => new Promise((resolve) => {
     const done = () => { if (onend) onend(); resolve(); };
     const t = String(text || '').replace(/___/g, '...').trim();
-    if (!supported() || !t || token !== mine0) { done(); return; }
+    if (!deviceSpeech() || !t || token !== mine0) { done(); return; }
     if (!pickVoice() && !cfg.allowOther) {
       for (const fn of [...missing]) { try { fn(); } catch { /* ignore */ } }
       done();
@@ -119,7 +186,7 @@ export async function speakScript(lines, { slow = false, isCancelled = () => fal
   const pitch = { A: 1.08, B: 0.86, N: 1 };
   for (const l of lines) {
     if (isCancelled()) return;
-    await speak(l.fi, { slow, pitch: pitch[l.who] || 1 });
+    await speak(l.fi, { slow, pitch: pitch[l.who] || 1, voice: l.who });
     await new Promise((r) => setTimeout(r, 350));
   }
 }

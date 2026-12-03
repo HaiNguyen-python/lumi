@@ -1,7 +1,7 @@
 /** Shared UI pieces: audio buttons, overlays, toasts, the Finnish keyboard helper, puhekieli notes. */
 import { h } from '../lib/dom.js';
 import { iconSvg, norppaSvg } from '../lib/icons.js';
-import { speak, supported as canSpeakAloud, voiceStatus } from '../lib/speech.js';
+import { speak, supported as canSpeakAloud, voiceStatus, hasRecordings } from '../lib/speech.js';
 import { store, save } from '../store.js';
 
 /** A round "play" button that reads Finnish aloud; a second, smaller one plays it slowly. */
@@ -131,7 +131,7 @@ export function voiceSteps() {
 let voiceBannerHidden = false;
 export function voiceBanner(onChange) {
   const s = store.state && store.state.settings;
-  if (voiceBannerHidden || !s || s.allowOtherVoice || voiceStatus() !== 'missing') return null;
+  if (voiceBannerHidden || !s || s.allowOtherVoice || hasRecordings() || voiceStatus() !== 'missing') return null;
   return h('section.voice-banner', { role: 'alert' },
     h('div.voice-banner-head', h('span', { html: iconSvg('speaker', 22) }), h('b', 'No Finnish voice on this device, so Lumi is not reading Finnish aloud.')),
     h('p.small', 'This browser would read Finnish with an English accent, which teaches the wrong sounds. Add a real Finnish voice (5 minutes, free):'),

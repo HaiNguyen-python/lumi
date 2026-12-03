@@ -1,6 +1,6 @@
 /** Settings: goal and interests, the Finnish voice, exercises, look, help, data and the testing clock. */
 import { h } from '../lib/dom.js';
-import { finnishVoices, speak, onVoices, supported as canSpeakAloud } from '../lib/speech.js';
+import { finnishVoices, speak, onVoices, supported as canSpeakAloud, hasRecordings } from '../lib/speech.js';
 import { canRecognise } from '../lib/mic.js';
 import { GOALS, INTERESTS, DAILY_GOALS } from '../engine/state.js';
 import { store, save, exportJson, importJson, reset } from '../store.js';
@@ -42,8 +42,9 @@ export function settingsPage(el) {
 
     h('section.card.stack', h('h2', 'Finnish voice'),
       canSpeakAloud() ? h('div.stack',
+        hasRecordings() ? h('p.small', 'Lessons, situations and YKI tasks use recorded natural Finnish voices (Microsoft Noora, Harri and Selma), the same on every device. The device voice below is only for other text: Norppa’s answers and your own text in the pronunciation coach.') : null,
         voices.length ? h('p.small.muted', `${voices.length} Finnish voice${voices.length === 1 ? '' : 's'} found on this device.`)
-          : h('div.note.stack', h('b', 'No Finnish voice on this device, so Lumi does not read Finnish aloud (another voice would give it an English accent).'), h('ol.small', voiceSteps().map((x) => h('li', x)))),
+          : h('div.note.stack', h('b', hasRecordings() ? 'No Finnish voice on this device for other text (Norppa’s answers, the pronunciation coach). To hear those too:' : 'No Finnish voice on this device, so Lumi does not read Finnish aloud (another voice would give it an English accent).'), h('ol.small', voiceSteps().map((x) => h('li', x)))),
         h('label.switch', h('input', { type: 'checkbox', checked: s.allowOtherVoice ? true : null, onchange: (e) => { set('allowOtherVoice', e.target.checked); } }), h('span', 'When there is no Finnish voice, read Finnish with another voice anyway (wrong accent)')),
         h('div.row', voiceSel, h('button.btn', { type: 'button', onclick: () => speak('Hyvää päivää! Tervetuloa oppimaan suomea.') }, 'Test')),
         h('label.stack', h('span.small', `Speed: ${Math.round(s.rate * 100)}%`), h('input', { type: 'range', min: 0.6, max: 1.2, step: 0.05, value: s.rate, onchange: (e) => { set('rate', Number(e.target.value)); rerender(); speak('Puhun nyt tällä nopeudella.'); } })),

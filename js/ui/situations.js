@@ -100,7 +100,7 @@ export function openSituation(id, onClose) {
   o.el.append(top, body, foot);
   const te = sit.partner.register === 'te';
   const name = state.profile.name;
-  const sayPartner = (text, slow = false) => (canSpeakAloud() && !cancelled ? speak(text, { slow, pitch: PITCH[sit.partner.voice] || 1 }) : Promise.resolve());
+  const sayPartner = (text, slow = false) => (canSpeakAloud() && !cancelled ? speak(text, { slow, pitch: PITCH[sit.partner.voice] || 1, voice: sit.partner.voice }) : Promise.resolve());
 
   // ---------------------------------------------------------- intro: the scene and the mode
   function intro(chosen = null) {

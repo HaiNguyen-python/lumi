@@ -16,7 +16,7 @@ import { tutorPage } from './ui/tutor.js';
 import { situationsPage } from './ui/situations.js';
 import { finishEmailLink, startCloudSync, onAccountChange, checkCloud, account } from './account.js';
 import { toast, voiceBanner } from './ui/common.js';
-import { onVoices, onNoFinnishVoice, voiceStatus } from './lib/speech.js';
+import { onVoices, onNoFinnishVoice, voiceStatus, loadClips, hasRecordings } from './lib/speech.js';
 
 const ROUTES = [
   { id: 'learn', label: 'Learn', fi: 'Opi', icon: 'path', page: learnPage },
@@ -67,7 +67,7 @@ function render() {
 async function boot() {
   load();
   applyLook();
-  await loadCatalog();
+  await Promise.all([loadCatalog(), loadClips()]);
   // Back from an email link (account confirmation or password reset)?
   const link = await finishEmailLink().catch(() => null);
   if (link && link.error) setTimeout(() => toast(link.error, 'x'), 300);
@@ -84,7 +84,7 @@ async function boot() {
   let vs = voiceStatus();
   onVoices(() => { const n = voiceStatus(); if (n !== vs) { vs = n; if (!document.querySelector('.overlay')) render(); } });
   let told = false;
-  onNoFinnishVoice(() => { if (!told) { told = true; toast('No Finnish voice on this device, so audio is off. See the steps at the top of the page or in Settings.', 'speaker'); } });
+  onNoFinnishVoice(() => { if (!told) { told = true; toast(hasRecordings() ? 'This text has no recording, and this device has no Finnish voice to read it. Settings shows how to add one.' : 'No Finnish voice on this device, so audio is off. See the steps at the top of the page or in Settings.', 'speaker'); } });
   onChange(() => { if (!document.querySelector('.overlay')) render(); });
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
