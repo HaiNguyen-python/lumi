@@ -91,7 +91,7 @@ export default {
       ],
     },
     bye: {
-      say: 'Lähde joskus mukaan, mä voin lainata sukset! Mut mä käyn nyt hakemassa lisää syötävää. Oli kiva jutella!',
+      say: 'Lähde joskus mukaan, mä voin lainata sulle sukset! Mut mä käyn nyt hakemassa lisää syötävää. Oli kiva jutella!',
       en: 'Come along sometime, I can lend you skis! But I’ll go and get some more food now. It was nice talking!',
       skills: ['greet', 'understand'],
       keys: ['kiva|mukava|samoin|kiitos'],

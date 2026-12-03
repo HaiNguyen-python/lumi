@@ -10,6 +10,8 @@ import { SKILLS } from '../../content/skills.js';
 import { store } from '../store.js';
 import { now } from '../app.js';
 import { units, lessonById, lessonMap, lessonsList, ykiTasks, unitOf, situations } from '../catalog.js';
+import { isSitDue } from '../engine/situations.js';
+import { starsFor } from './situations.js';
 import { openPlayer } from './player.js';
 import { ring, norppa, levelTag, toast } from './common.js';
 
@@ -39,6 +41,21 @@ export function startSkills(tags, onDone) {
   const steps = skillPlan(lessonsList(), store.state, tags, makeRng(randomSeed()));
   if (!steps.length) { toast('Finish a few lessons first, then your weak spots appear here.', 'target'); return; }
   openPlayer({ kind: 'weak', steps, lessons: lessonMap(), title: `Practice: ${tags.map((t) => SKILLS[t] || t).join(', ')}`, onDone });
+}
+
+/** "Use it in real life": the situations that use a unit's words, once a lesson of the unit is done. */
+function realLife(u, doneN) {
+  if (!doneN) return null;
+  const list = situations().filter((s) => (s.units || []).includes(u.id));
+  if (!list.length) return null;
+  const state = store.state;
+  return h('div.reallife', h('span.small', { html: `${iconSvg('talk', 16)} Use it in real life:` }),
+    list.map((s) => {
+      const rec = state.situations[s.id];
+      const due = isSitDue(rec, now());
+      return h(`a.chip${due ? '.chip--recent' : ''}`, { href: `#/situations/${s.id}` }, s.title,
+        rec && rec.runs ? h('span.chip-stars', ' ', '★'.repeat(starsFor(rec.best)) || '·') : null, due ? h('span.tiny', ' · replay') : null);
+    }));
 }
 
 // ------------------------------------------------------------ page
@@ -111,7 +128,8 @@ export function learnPage(el) {
               s === 'done' ? h('span.flames', { title: 'Memory: learned, next day, one week' }, [1, 2, 3].map((n) => h(`span${n <= fl ? '.on' : ''}`, { html: iconSvg('flame', 13) }))) : null,
               due ? h('span.tag.tag--due', 'check due') : null,
               s === 'done' && c ? h('span.tiny.muted', `${Math.round(strength(c, t) * 100)}% strong`) : null));
-        })));
+        })),
+        realLife(u, doneN));
     }));
 
   const nl = nextLesson(us, state);

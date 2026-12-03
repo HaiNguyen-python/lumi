@@ -1,7 +1,7 @@
 /** App-wide settings: the name, version and the HaiEduTech backend (shared with Adaptive Programming Lab). */
 export const APP = {
   name: 'Lumi',
-  version: '1.1.0',
+  version: '1.2.0',
   mascot: 'Norppa',
   /** The public address (GitHub Pages with a custom domain, see docs/DOMAIN.md). */
   url: 'https://lumi.haiedutech.com/',

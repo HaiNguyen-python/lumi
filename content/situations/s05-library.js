@@ -41,7 +41,7 @@ export default {
       replies: [
         { fi: 'Joo, tässä on passi.', en: 'Yes, here’s my passport.', q: 'best', next: 'pin' },
         { fi: 'On, tässä ajokortti.', en: 'Yes, here’s my driving licence.', q: 'best', why: 'On answers onks sulla … : yes, I have.', next: 'pin' },
-        { fi: 'Minulla on vain Kela-kortti.', en: 'I only have a Kela card.', q: 'bad', react: 'Kela-kortti ei valitettavasti käy, siinä ei oo kuvaa. Onks sulla passia tai henkilökorttia?', reactEn: 'Sorry, a Kela card won’t do, it has no photo. Do you have a passport or an ID card?', why: 'The Kela card is a health insurance card, not ID. Show a passport, an ID card or a driving licence.' },
+        { fi: 'Minulla on vain Kela-kortti.', en: 'I only have a Kela card.', q: 'bad', react: 'Kela-kortti ei valitettavasti käy, se ei oo henkilöllisyystodistus. Onks sulla passia tai henkilökorttia?', reactEn: 'Sorry, a Kela card won’t do, it isn’t an ID. Do you have a passport or an ID card?', why: 'The Kela card is a health insurance card, not ID. Show a passport, an ID card or a driving licence.' },
       ],
     },
     pin: {
@@ -67,8 +67,8 @@ export default {
       ],
     },
     borrow: {
-      say: 'Kortti on valmis! Kirjat voit lainata tuolla automaatilla. Laina-aika on neljä viikkoa.',
-      en: 'The card is ready! You can borrow the books at that machine over there. The loan period is four weeks.',
+      say: 'Kortti on valmis! Kirjat voit lainata tuolla lainausautomaatilla. Laina-aika on neljä viikkoa.',
+      en: 'The card is ready! You can borrow the books at the self-service machine over there. The loan period is four weeks.',
       skills: ['understand', 'request'],
       keys: ['uusia|uusi|jatkaa'],
       check: { q: 'How long can you keep the books?', options: ['Four weeks', 'Four days', 'One week'], answer: 0, explain: '`Laina-aika` = loan period; `neljä viikkoa` = four weeks.' },

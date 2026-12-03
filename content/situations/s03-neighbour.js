@@ -33,8 +33,8 @@ export default {
       ],
     },
     name: {
-      say: 'Kiva! Mä oon Pirjo, asun tossa viereisessä asunnossa.',
-      en: 'Nice! I’m Pirjo, I live in the flat next door.',
+      say: 'Kiva! Mä oon Pirjo, asun tossa vieressä.',
+      en: 'Nice! I’m Pirjo, I live right next door.',
       skills: ['greet', 'details'],
       keys: ['olen|nimeni'],
       replies: [
@@ -45,14 +45,14 @@ export default {
       ],
     },
     weather: {
-      say: 'Onpa taas harmaata. Koko viikon on satanut.',
+      say: 'Onpa taas harmaata. Koko viikon on satanu.',
       en: 'Grey again. It has rained all week.',
       skills: ['smalltalk', 'opinion'],
       keys: ['niin|harmaa|kurja|pimeä|sade|sata'],
       replies: [
         { fi: 'Niin on. Ja tosi pimeää.', en: 'It sure is. And really dark.', q: 'best', why: 'Niin on agrees, one short addition, done. That is Finnish weather talk.', next: 'sauna' },
         { fi: 'Joo, aika kurja ilma.', en: 'Yeah, pretty miserable weather.', q: 'best', next: 'sauna' },
-        { fi: 'Joo, tosi kaunis ilma!', en: 'Yeah, really beautiful weather!', q: 'bad', react: 'Kaunis? No, sä taidat tykätä sateesta!', reactEn: 'Beautiful? Well, you must like rain!', why: 'Harmaa = grey, satanut = it has rained: Pirjo is complaining a little. Agree: Niin on.' },
+        { fi: 'Joo, tosi kaunis ilma!', en: 'Yeah, really beautiful weather!', q: 'bad', react: 'Kaunis? No, sä taidat tykätä sateesta!', reactEn: 'Beautiful? Well, you must like rain!', why: 'Harmaa = grey, satanu (= satanut) = it has rained: Pirjo is complaining a little. Agree: Niin on.' },
       ],
     },
     sauna: {

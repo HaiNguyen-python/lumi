@@ -41,8 +41,8 @@ export default {
       ],
     },
     what: {
-      say: 'Kyllä. Mikä teillä on hätänä?',
-      en: 'Yes. What seems to be the problem?',
+      say: 'Selvä. Millaisia oireita teillä on?',
+      en: 'All right. What kind of symptoms do you have?',
       skills: ['explain', 'details'],
       keys: ['kuume|kuumetta', 'kurkku|kurkkua'],
       replies: [
@@ -86,8 +86,8 @@ export default {
       ],
     },
     confirm: {
-      say: 'Kyllä, tänään puoli kolme. Ottakaa Kela-kortti mukaan. Tulkaa sisään pääovesta.',
-      en: 'Yes, today at half past two. Bring your Kela card. Please come in through the health centre’s main door.',
+      say: 'Kyllä, tänään puoli kolme. Ottakaa Kela-kortti mukaan, ja ilmoittautukaa aulassa, kun tulette.',
+      en: 'Yes, today at half past two. Bring your Kela card, and check in at the lobby when you arrive.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|selvä'],
       check: { q: 'What should you bring?', options: ['Your Kela card', 'A urine sample', 'Your passport photo'], answer: 0, explain: '`Ottakaa Kela-kortti mukaan` = bring your Kela card with you.' },

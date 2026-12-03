@@ -16,7 +16,7 @@ export default {
   tips: [
     '112 is the one emergency number in Finland for ambulance, fire and police. The operator leads the call: answer the questions, do what you are told, and hang up only when you hear `Voitte lopettaa puhelun`.',
     'Say what happened and where at once, and always the municipality too: the same street name exists in many towns. `Naapurini kaatui, eikä hän herää. Osoite on Koivukuja 3 B, Espoo.`',
-    'If you don’t understand an instruction, say so straight away: `Anteeksi, en ymmärrä`. Operators work in Finnish and Swedish and can often continue in English: `Puhutteko englantia?`',
+    'If you don’t understand an instruction, say so straight away: `Anteeksi, en ymmärrä`. Calls are answered in Finnish and Swedish, and English usually works too: `Puhutteko englantia?`',
   ],
   start: 'answer',
   turns: {
@@ -55,8 +55,8 @@ export default {
       ],
     },
     wake: {
-      say: 'Apu on matkalla. Älkää lopettako puhelua ennen kuin annan luvan. Menkää hänen luokseen, puhutelkaa häntä kovalla äänellä ja ravistelkaa olkapäästä. Herääkö hän?',
-      en: 'Help is on the way. Don’t hang up before I tell you to. Go to him, speak to him loudly and shake him by the shoulder. Does he wake up?',
+      say: 'Apu on matkalla. Älkää lopettako puhelua ennen kuin annan luvan. Menkää hänen luokseen, puhutelkaa häntä kovalla äänellä ja ravistelkaa olkapäistä. Herääkö hän?',
+      en: 'Help is on the way. Don’t hang up before I tell you to. Go to him, speak to him loudly and shake him by the shoulders. Does he wake up?',
       skills: ['understand'],
       keys: ['ei', 'herää|vastaa|reagoi|liiku'],
       check: { q: 'What must you NOT do?', options: ['Hang up before the operator says so', 'Speak to the man', 'Touch the man’s shoulder'], answer: 0, explain: '`Älkää lopettako puhelua ennen kuin annan luvan` = don’t end the call before I give permission.' },
@@ -73,7 +73,7 @@ export default {
       keys: ['hengit'],
       replies: [
         { fi: 'Kyllä, hän hengittää. Rintakehä nousee.', en: 'Yes, he is breathing. His chest is rising.', q: 'best', why: 'A clear answer to the question the operator asked.', next: 'side' },
-        { fi: 'Hengittää, mutta aika hitaasti.', en: 'He is breathing, but quite slowly.', q: 'best', why: 'Extra detail like this helps the operator.', next: 'side' },
+        { fi: 'Hengittää. Hänellä on haava päässä.', en: 'He is breathing. He has a wound on his head.', q: 'best', why: 'Answer first, then one important detail: it helps the operator.', next: 'side' },
         { fi: 'Kyllä, hänen päänsä on nyt taaksepäin.', en: 'Yes, his head is now tilted back.', q: 'bad', react: 'Hyvä. Mutta hengittääkö hän? Nouseeko rintakehä?', reactEn: 'Good. But is he breathing? Is his chest rising?', why: 'You did the first part. Now answer the question: hengittääkö hän? = is he breathing? Say Kyllä, hän hengittää or Ei hengitä.' },
       ],
     },
@@ -89,13 +89,13 @@ export default {
       ],
     },
     explain: {
-      say: 'Kääntäkää hänet kyljelleen niin, että pää on vähän taaksepäin ja suu osoittaa lattiaan päin.',
-      en: 'Turn him onto his side so that his head is tilted back a little and his mouth points towards the floor.',
+      say: 'Kääntäkää hänet kyljelleen niin, että pää on vähän taaksepäin ja suu on lattiaa kohti.',
+      en: 'Turn him onto his side so that his head is tilted back a little and his mouth faces the floor.',
       skills: ['understand'],
       keys: ['kylje|selvä|käänsin|käännän'],
       replies: [
         { fi: 'Selvä. Nyt hän on kyljellään.', en: 'Okay. Now he is on his side.', q: 'best', why: 'You say when it is done, so the operator knows.', next: 'door' },
-        { fi: 'Pää lattiaan?', en: 'The head on the floor?', q: 'bad', react: 'Hän makaa kyljellään, ja suu on lattiaan päin. Silloin hän voi hengittää.', reactEn: 'He lies on his side, with his mouth towards the floor. Then he can breathe.', why: 'He lies on his side (kyljellään) and only the mouth faces the floor. Say Selvä when it is done.' },
+        { fi: 'Pää lattiaan?', en: 'The head on the floor?', q: 'bad', react: 'Ei, vaan hän makaa kyljellään, ja suu on lattiaa kohti. Silloin hän voi hengittää vapaasti.', reactEn: 'No: he lies on his side, with his mouth facing the floor. Then he can breathe freely.', why: 'He lies on his side (kyljellään) and only the mouth faces the floor. Say Selvä when it is done.' },
       ],
     },
     door: {

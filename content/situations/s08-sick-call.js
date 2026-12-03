@@ -60,13 +60,13 @@ export default {
       skills: ['details', 'understand'],
       keys: ['eilen|eilis|yöllä|aamu'],
       replies: [
-        { fi: 'Eilisillasta asti. Minulla on kuumetta ja kurkku on kipeä.', en: 'Since last night. I have a fever and a sore throat.', q: 'best', why: 'Since when, and the main symptoms in a few words. No need for more detail.', next: 'howlong' },
+        { fi: 'Eilen illasta asti. Minulla on kuumetta ja kurkku on kipeä.', en: 'Since yesterday evening. I have a fever and a sore throat.', q: 'best', why: 'Since when, and the main symptoms in a few words. No need for more detail.', next: 'howlong' },
         { fi: 'Tänä aamuna heräsin kuumeeseen.', en: 'This morning I woke up with a fever.', q: 'best', next: 'howlong' },
-        { fi: 'Huomiseen asti.', en: 'Until tomorrow.', q: 'bad', react: 'Okei, siitä puhutaan kohta. Mut milloin sä sairastuit?', reactEn: 'Okay, we’ll talk about that in a moment. But when did you fall ill?', why: 'Mistä asti asks since when. Kipeenä is the spoken form of kipeänä. Answer: Eilisillasta asti.' },
+        { fi: 'Huomiseen asti.', en: 'Until tomorrow.', q: 'bad', react: 'Okei, siitä puhutaan kohta. Mut milloin sä sairastuit?', reactEn: 'Okay, we’ll talk about that in a moment. But when did you fall ill?', why: 'Mistä asti asks since when. Kipeenä is the spoken form of kipeänä. Answer: Eilen illasta asti.' },
       ],
     },
     howlong: {
-      say: 'Kuinka pitkään luulet olevasi poissa?',
+      say: 'Kuinka pitkään luulet, että oot poissa?',
       en: 'How long do you think you’ll be away?',
       skills: ['details', 'explain'],
       keys: ['päivä|huomi|viikko|tänään'],
@@ -89,11 +89,11 @@ export default {
       ],
     },
     note: {
-      say: 'Hyvä. Muista, että meillä riittää kolmena ensimmäisenä päivänä oma ilmoitus. Jos oot pidempään poissa, tarvitaan sairauslomatodistus.',
-      en: 'Good. Remember that here your own notice is enough for the first three days. If you are away longer, we need a sick note.',
+      say: 'Okei. Muista, että meillä oma ilmoitus riittää kolmeksi päiväksi. Jos oot pidempään poissa, tarvitaan sairauslomatodistus.',
+      en: 'Okay. Remember that here your own notice is enough for three days. If you are away longer, we need a sick note.',
       skills: ['understand', 'details'],
       keys: ['kolme|3|pidempään|yli', 'todistu'],
-      check: { q: 'At this workplace, when do you need a sick note?', options: ['If you are away more than three days', 'From the first day', 'Never'], answer: 0, explain: '`Kolmena ensimmäisenä päivänä oma ilmoitus riittää` = for the first three days your own notice is enough. Rules differ between workplaces: check yours.' },
+      check: { q: 'At this workplace, when do you need a sick note?', options: ['If you are away more than three days', 'From the first day', 'Never'], answer: 0, explain: '`Oma ilmoitus riittää kolmeksi päiväksi` = your own notice is enough for three days. Rules differ between workplaces: check yours.' },
       replies: [
         { fi: 'Selvä. Eli jos olen poissa yli kolme päivää, tarvitsen todistuksen.', en: 'Okay. So if I’m away more than three days, I need a note.', q: 'best', why: 'Repeating the rule in your own words checks that you got it.', next: 'tasks' },
         { fi: 'Okei. Haen todistuksen, jos olen pidempään kipeänä.', en: 'Okay. I’ll get a note if I’m ill for longer.', q: 'best', next: 'tasks' },
@@ -132,7 +132,7 @@ export default {
   phrases: [
     { fi: 'Moi, täällä …', en: 'Hi, this is … (on the phone)' },
     { fi: 'Olen kipeänä, enkä pääse tänään töihin.', en: 'I’m ill, and I can’t come to work today.' },
-    { fi: 'Eilisillasta asti.', en: 'Since last night.' },
+    { fi: 'Eilen illasta asti.', en: 'Since yesterday evening.' },
     { fi: 'Luulen, että pari päivää.', en: 'A couple of days, I think.' },
     { fi: 'Kello kymmenen on palaveri asiakkaan kanssa.', en: 'At ten there’s a meeting with a customer.' },
     { fi: 'Laitan viestin huomenna aamulla.', en: 'I’ll send a message tomorrow morning.' },

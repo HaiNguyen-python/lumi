@@ -3,7 +3,7 @@
  * modes as they master them. The engine is js/engine/situations.js; the content is content/situations/.
  */
 import { h, md, clear, relDay } from '../lib/dom.js';
-import { iconSvg } from '../lib/icons.js';
+import { iconSvg, personSvg } from '../lib/icons.js';
 import { speak, stop as stopSpeech, supported as canSpeakAloud } from '../lib/speech.js';
 import { canRecognise, recognise, micError } from '../lib/mic.js';
 import { sound, confetti } from '../lib/effects.js';
@@ -21,6 +21,14 @@ import { prefillTutor } from './tutor.js';
 const RANK = { A1: 1, A2: 2, B1: 3 };
 const PITCH = { A: 1.08, B: 0.86 };
 const pct = (x) => `${Math.round((x || 0) * 100)}%`;
+/** Each kind of situation has its colour (as the units on the path). */
+const CTX_COLOR = { everyday: 'aurora', shopping: 'cloudberry', home: 'aurora', city: 'blue', health: 'lingon', work: 'blue', officials: 'grape', freetime: 'cloudberry', opinions: 'grape' };
+/** A phone call starts with a phone turn. */
+export const isCall = (sit) => ((sit.turns[sit.start] || {}).skills || []).includes('phone');
+const face = (sit, size) => personSvg({ seed: sit.id, voice: sit.partner.voice, role: sit.partner.role, phone: isCall(sit), size });
+/** 1 to 3 stars for a score. */
+export const starsFor = (score) => (score >= 0.9 ? 3 : score >= 0.75 ? 2 : score >= 0.5 ? 1 : 0);
+const starRow = (n, size = 14) => h('span.stars', { 'aria-label': `${n} of 3 stars` }, [1, 2, 3].map((i) => h(`span${i <= n ? '.on' : ''}`, { html: iconSvg('star', size) })));
 
 // ------------------------------------------------------------ page
 
@@ -75,12 +83,12 @@ export function situationsPage(el, openId = null) {
 function sitCard(sit, r, why, onClose, featured = false) {
   const rec = store.state.situations[sit.id];
   const due = isSitDue(rec, now());
-  return h(`button.sit-card${featured ? '.is-rec' : ''}`, { type: 'button', onclick: () => openSituation(sit.id, onClose) },
-    h('span.sit-ic', { html: iconSvg(sit.icon, 24) }),
+  return h(`button.sit-card.ctx--${CTX_COLOR[sit.context] || 'blue'}${featured ? '.is-rec' : ''}`, { type: 'button', onclick: () => openSituation(sit.id, onClose) },
+    h('span.sit-face', { html: face(sit, 48) }, h('span.sit-badge', { html: iconSvg(isCall(sit) ? 'phone' : sit.icon, 14) })),
     h('span.sit-text', h('b', sit.title), h('span.small.muted.fi', sit.fi), why ? h('span.small.sit-why', why) : null),
     h('span.sit-meta', levelTag(sit.level),
       due ? h('span.tag.tag--due', 'replay due') : null,
-      rec && rec.runs ? h('span.tiny.muted', `best ${pct(rec.best)}`) : h('span.tiny.muted', 'new'),
+      rec && rec.runs ? starRow(starsFor(rec.best)) : h('span.tiny.muted', 'new'),
       rec && Number.isInteger(rec.mode) ? h('span.tiny.muted', MODES[rec.mode].label) : null));
 }
 
@@ -119,10 +127,10 @@ export function openSituation(id, onClose) {
     drawModes();
     clear(body);
     body.append(h('div.ex.stack-l',
-      h('div.sit-scene',
-        h('span.sit-ic.sit-ic--big', { html: iconSvg(sit.icon, 34) }),
+      h(`div.sit-scene.ctx--${CTX_COLOR[sit.context] || 'blue'}`,
+        h('span.sit-face.sit-face--big', { html: face(sit, 96) }, h('span.sit-badge', { html: iconSvg(isCall(sit) ? 'phone' : sit.icon, 18) })),
         h('div.stack', h('h2', sit.title), h('p.fi.muted', sit.fi),
-          h('div.row.row--wrap', levelTag(sit.level), h('span.tag', `You talk with ${sit.partner.role}`), h('span.tag', te ? 'te: formal' : 'sinä: casual')))),
+          h('div.row.row--wrap', levelTag(sit.level), h('span.tag', isCall(sit) ? `A phone call with ${sit.partner.role}` : `You talk with ${sit.partner.role}`), h('span.tag', te ? 'te: formal' : 'sinä: casual')))),
       h('p', sit.setting),
       h('p.sit-goal', h('span', { html: iconSvg('target', 18) }), h('span', h('b', 'Your goal: '), sit.goal)),
       h('section.stack', h('h3', 'How do you want to practise?'), modeBtns, h('p.tiny.muted', why)),
@@ -139,8 +147,20 @@ export function openSituation(id, onClose) {
     title.textContent = `${sit.title} · ${MODES[mode].label}`;
     const log = h('div.sit-log', { 'aria-live': 'polite' });
     const act = h('div.sit-act.stack');
+    // A phone call shows a call bar with the time running, as on a phone.
+    let callBar = null;
+    if (isCall(sit)) {
+      const clock = h('span.calltime', '00:00');
+      const t0 = Date.now();
+      const timer = setInterval(() => {
+        if (!clock.isConnected) { clearInterval(timer); return; }
+        const sec = Math.floor((Date.now() - t0) / 1000);
+        clock.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }, 1000);
+      callBar = h('div.callbar', h('span.callbar-face', { html: face(sit, 36) }), h('div.stack', h('b', sit.partner.fi), h('span.tiny', 'Puhelu · phone call')), clock, h('span.callbar-ic', { html: iconSvg('phone', 18) }));
+    }
     clear(body);
-    body.append(h('div.ex.sit-talk', log, act));
+    body.append(h('div.ex.sit-talk', callBar, log, act));
     clear(foot);
     foot.className = 'pfoot';
 
@@ -161,7 +181,7 @@ export function openSituation(id, onClose) {
         tools.append(h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: (e) => { text.hidden = false; placeholder.remove(); e.currentTarget.remove(); if (onReveal) onReveal(); } }, 'Show text'));
       }
       if (!showEn) tools.append(h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: (e) => { enEl.hidden = false; e.currentTarget.remove(); if (onReveal) onReveal(); } }, 'English'));
-      const bubble = h('div.msg.msg--assistant', h('div.msg-pic.sit-who', h('span', { html: iconSvg('user', 20) }), h('span.tiny', sit.partner.fi)),
+      const bubble = h('div.msg.msg--assistant', h('div.msg-pic.sit-who', h('span', { html: face(sit, 40) }), h('span.tiny', sit.partner.fi)),
         h('div.msg-body', placeholder, text, enEl, tools));
       log.append(bubble);
       scroll();
@@ -319,7 +339,7 @@ export function openSituation(id, onClose) {
         : res.modeAfter < res.modeBefore ? `Next time: “${MODES[res.modeAfter].label}”, with a little more support.` : `Next time: “${MODES[res.modeAfter].label}” again.`;
       clear(body);
       body.append(h('div.ex.stack-l',
-        h('div.row', ring(res.score, pct(res.score), { size: 84 }), h('div.stack',
+        h('div.row.result-head', h('div.stack.center-col', ring(res.score, pct(res.score), { size: 84 }), starRow(starsFor(res.score), 22)), h('div.stack',
           h('h2', res.score >= 0.85 ? 'Hienoa! The conversation worked.' : res.score >= 0.6 ? 'Hyvä! You got it done.' : 'You got through it. Let’s try again soon.'),
           h('p.small.muted', `+${res.xp} XP · ${res.firstBest} of ${res.turns} replies natural on the first try${res.repairs ? ` · asked to repeat ${res.repairs}×` : ''}`))),
         h('ul.skill-list',

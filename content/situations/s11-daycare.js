@@ -14,7 +14,7 @@ export default {
   setting: 'It is Wednesday afternoon. You come to pick up your four-year-old son Leo from daycare (päiväkoti). A teacher you have not met before is in the hall.',
   goal: 'Introduce yourself, hear how Leo’s day went, and make sure you understand what to bring for Friday’s outing.',
   tips: [
-    'Daycare staff use sinä with parents, often in puhekieli: `mä oon` = minä olen, `sulla` = sinulla. Answer with sinä too.',
+    'Daycare staff use sinä with parents, often in puhekieli: `mä oon` = minä olen, `sulla` = sinulla, and `se` often means he or she. Answer with sinä too.',
     'A short question shows you care and gets you the facts: `Oliko hänellä kuumetta?` `Mihin aikaan retki alkaa?`',
     'Don’t know a word? Ask at once: `Anteeksi, mitä kurahousut ovat?` Teachers are used to it, and it saves a wet child on Friday.',
   ],
@@ -33,7 +33,7 @@ export default {
       ],
     },
     day: {
-      say: 'Kiva tavata! Leolla oli ihan hyvä päivä. Hän söi hyvin ja nukkui päiväunet, mutta iltapäivällä hän oli vähän väsynyt ja sanoi, että korvaan sattuu.',
+      say: 'Kiva tavata! Leolla oli ihan hyvä päivä. Se söi hyvin ja nukkui päiväunet, mut iltapäivällä se oli vähän väsyny ja sano, että korvaan sattuu.',
       en: 'Nice to meet you! Leo had quite a good day. He ate well and had his nap, but in the afternoon he was a bit tired and said his ear hurts.',
       skills: ['understand', 'request'],
       keys: ['kuume'],
@@ -41,24 +41,24 @@ export default {
       replies: [
         { fi: 'Voi ei! Oliko hänellä kuumetta?', en: 'Oh no! Did he have a fever?', q: 'best', why: 'A short follow-up question: you show you care and you get the key fact.', next: 'fever' },
         { fi: 'Ahaa. Mittasitteko kuumeen?', en: 'I see. Did you take his temperature?', q: 'best', why: 'Asking about the staff as a group (mittasitteko) is natural here.', next: 'fever' },
-        { fi: 'Kiva, kiitos! Nähdään huomenna.', en: 'Nice, thanks! See you tomorrow.', q: 'bad', react: 'Joo… mut hei, hän siis valitti korvaa. Kannattaa seurata vähän illalla.', reactEn: 'Yeah… but hey, he complained about his ear. It’s worth keeping an eye on it this evening.', why: 'Sanna told you Leo’s ear hurts: react to it and ask a question, for example Oliko hänellä kuumetta?' },
+        { fi: 'Kiva, kiitos! Nähdään huomenna.', en: 'Nice, thanks! See you tomorrow.', q: 'bad', react: 'Joo… mut hei, se siis valitti korvaa. Kannattaa seurata vähän illalla.', reactEn: 'Yeah… but hey, he complained about his ear. It’s worth keeping an eye on it this evening.', why: 'Sanna told you Leo’s ear hurts: react to it and ask a question, for example Oliko hänellä kuumetta?' },
       ],
     },
     fever: {
-      say: 'Mitattiin, ei ollut kuumetta. Mut jos hän on huomenna kipeä, hänen pitää jäädä kotiin. Ilmoitathan sitten aamulla sovelluksessa.',
+      say: 'Mitattiin, ei ollu kuumetta. Mut jos se on huomenna kipeä, sen pitää jäädä kotiin. Ilmoitathan sit aamulla sovelluksessa.',
       en: 'We took it, there was no fever. But if he is ill tomorrow, he has to stay at home. Please let us know in the app in the morning then.',
       skills: ['understand', 'details'],
       keys: ['ilmoit|kerron|viesti|laitan'],
-      check: { q: 'What should you do if Leo is ill tomorrow?', options: ['Keep him at home and tell the daycare in the app', 'Bring him to daycare with medicine', 'Call Sanna in the evening'], answer: 0, explain: '`Hänen pitää jäädä kotiin` = he has to stay home; `ilmoitathan sovelluksessa` = please tell us in the app.' },
+      check: { q: 'What should you do if Leo is ill tomorrow?', options: ['Keep him at home and tell the daycare in the app', 'Bring him to daycare with medicine', 'Call Sanna in the evening'], answer: 0, explain: '`Sen pitää jäädä kotiin` (= hänen pitää jäädä kotiin) = he has to stay home; `ilmoitathan sovelluksessa` = please tell us in the app.' },
       replies: [
         { fi: 'Selvä. Jos hän on kipeä, ilmoitan aamulla sovelluksessa.', en: 'Okay. If he is ill, I’ll let you know in the app in the morning.', q: 'best', why: 'You repeat what you will do: Sanna knows you understood.', next: 'outing' },
         { fi: 'Okei, laitan viestin, jos hän jää kotiin.', en: 'Okay, I’ll send a message if he stays home.', q: 'best', next: 'outing' },
-        { fi: 'Selvä, tuon hänet huomenna, vaikka hän on kipeä.', en: 'Okay, I’ll bring him tomorrow even if he is ill.', q: 'bad', react: 'Ei, kipeänä hänen pitää olla kotona. Ilmoita vaan sovelluksessa, jos hän jää kotiin.', reactEn: 'No, when he is ill he has to stay at home. Just tell us in the app if he stays home.', why: 'An ill child stays at home in Finland, and the parent tells the daycare (usually in the app) in the morning.' },
+        { fi: 'Selvä, tuon hänet huomenna, vaikka hän on kipeä.', en: 'Okay, I’ll bring him tomorrow even if he is ill.', q: 'bad', react: 'Ei, kipeenä sen pitää olla kotona. Ilmoita vaan sovelluksessa, jos hän jää kotiin.', reactEn: 'No, when he is ill he has to stay at home. Just tell us in the app if he stays home.', why: 'An ill child stays at home in Finland, and the parent tells the daycare (usually in the app) in the morning.' },
       ],
     },
     outing: {
-      say: 'Ai niin, vielä yks juttu: perjantaina mennään retkelle metsään. Tuokaa sinä päivänä kurahousut ja kumisaappaat.',
-      en: 'Oh yes, one more thing: on Friday we’re going on an outing to the forest. Bring rain trousers and rubber boots that day.',
+      say: 'Ai niin, vielä yks juttu: perjantaina mennään retkelle metsään. Tuo Leolle silloin kurahousut ja kumisaappaat.',
+      en: 'Oh yes, one more thing: on Friday we’re going on an outing to the forest. Bring rain trousers and rubber boots for Leo that day.',
       skills: ['understand', 'repair'],
       keys: ['kura|kumisaap'],
       check: { q: 'What do you need to bring, and when?', options: ['Rain trousers and rubber boots on Friday', 'A packed lunch on Thursday', 'Swimming trunks on Friday'], answer: 0, explain: '`Perjantaina` = on Friday; `kurahousut` = waterproof “mud trousers”; `kumisaappaat` = rubber boots.' },
@@ -75,7 +75,7 @@ export default {
       keys: ['perjantai'],
       replies: [
         { fi: 'Ai, ne! Selvä, eli perjantaina kurahousut ja kumisaappaat.', en: 'Oh, those! Okay, so rain trousers and rubber boots on Friday.', q: 'best', why: 'Now you know the word, and you check the day too.', next: 'food' },
-        { fi: 'Ai, eli uimahousut?', en: 'Oh, so swimming trunks?', q: 'bad', react: 'Ei uimahousut, vaan kurahousut: ne pitää vedet ja kurat poissa. Ne tarvitaan perjantaina.', reactEn: 'Not swimming trunks, rain trousers: they keep the water and mud out. They’re needed on Friday.', why: 'Uimahousut are for swimming. Kurahousut are waterproof trousers for rain and mud (kura = mud).' },
+        { fi: 'Ai, eli uimahousut?', en: 'Oh, so swimming trunks?', q: 'bad', react: 'Ei uimahousut, vaan kurahousut: ne pitää veden ja kuran poissa. Ne tarvitaan perjantaina.', reactEn: 'Not swimming trunks, rain trousers: they keep the water and mud out. They’re needed on Friday.', why: 'Uimahousut are for swimming. Kurahousut are waterproof trousers for rain and mud (kura = mud).' },
       ],
     },
     food: {

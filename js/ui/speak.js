@@ -10,7 +10,7 @@ import { sound } from '../lib/effects.js';
 import { phraseSyllables, tipsFor, compareSpeech } from '../engine/pronounce.js';
 import { makeRng, randomSeed, pick, shuffle } from '../engine/rng.js';
 import { store } from '../store.js';
-import { units } from '../catalog.js';
+import { units, situations } from '../catalog.js';
 import { audioButtons, sayIt } from './common.js';
 
 /** Pairs that differ only in length or in a front vowel: the contrasts that change meaning in Finnish. */
@@ -149,6 +149,14 @@ function phrasebookSection() {
           sayIt(s.fi),
           h('div', h('b.fi', s.fi), h('span.small.muted', s.en), s.spoken && state.settings.showSpoken ? h('span.small.spoken-inline', `Puhekieli: ${s.spoken}`) : null),
           h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: () => { coachText = s.fi; window.scrollTo(0, 0); speakPage(document.getElementById('main')); } }, 'Practise'))))));
+    }
+    const sits = situations().filter((s) => !onlyLearned || (state.situations[s.id] && state.situations[s.id].runs));
+    if (sits.length) {
+      list.append(h('details.phrase-unit', h('summary', h('span', { html: iconSvg('talk', 18) }), h('b', 'Real conversations'), h('span.muted.small.fi', ' Tilanteet')),
+        h('ul.phrases', sits.flatMap((s) => s.phrases.map((p) => ({ ...p, from: s.title }))).map((p) => h('li',
+          sayIt(p.fi),
+          h('div', h('b.fi', p.fi), h('span.small.muted', `${p.en} · ${p.from}`)),
+          h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: () => { coachText = p.fi.replace(/…/g, '').trim(); window.scrollTo(0, 0); speakPage(document.getElementById('main')); } }, 'Practise'))))));
     }
     if (!list.children.length) list.append(h('p.muted', 'Finish a lesson and its phrases appear here.'));
   };

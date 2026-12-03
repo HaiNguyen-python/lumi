@@ -66,8 +66,8 @@ export default {
       ],
     },
     docs: {
-      say: 'Kiitos. Asumistukea voi hakea, mutta en voi sanoa etukäteen, saatteko sitä. Kela ratkaisee sen hakemuksen perusteella. Hakemukseen tarvitaan ainakin vuokrasopimus ja tiedot tuloista.',
-      en: 'Thank you. You can apply for housing allowance, but I can’t say in advance whether you will get it. Kela decides that based on the application. The application needs at least the rental agreement and information about your income.',
+      say: 'Kiitos. Asumistukea voi hakea, mutta en voi sanoa etukäteen, saatteko sitä. Kela ratkaisee sen hakemuksen perusteella. Hakemukseen tarvitaan yleensä vuokrasopimus ja tiedot tuloista.',
+      en: 'Thank you. You can apply for housing allowance, but I can’t say in advance whether you will get it. Kela decides that based on the application. The application usually needs the rental agreement and information about your income.',
       skills: ['understand', 'repair'],
       keys: ['vuokrasopim'],
       check: { q: 'What do you need for the application?', options: ['The rental agreement and information about your income', 'Your passport and a photo', 'A letter from your landlord and your Kela card'], answer: 0, explain: '`Vuokrasopimus` = rental agreement; `tiedot tuloista` = information about your income.' },

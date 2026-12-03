@@ -8,7 +8,9 @@ import { sourceByKey } from '../engine/exercises.js';
 import { SKILLS } from '../../content/skills.js';
 import { store } from '../store.js';
 import { now } from '../app.js';
-import { lessonsList, lessonById, lessonMap } from '../catalog.js';
+import { lessonsList, lessonById, lessonMap, situations } from '../catalog.js';
+import { isSitDue, MODES } from '../engine/situations.js';
+import { personSvg } from '../lib/icons.js';
 import { openPlayer } from './player.js';
 import { startReview, startSkills, dueCount } from './learn.js';
 import { bar, norppa, sayIt, toast } from './common.js';
@@ -66,5 +68,21 @@ export function reviewPage(el) {
   el.replaceChildren(h('div.page.stack-l',
     h('h1', 'Memory', h('span.fi-sub', 'Kertaus')),
     !learned.length ? norppa('Finish your first lesson. Tomorrow I will check if you still remember it!', 'happy') : null,
-    dueCard, h('div.grid2', skillCard, mistakeCard), strengthCard));
+    dueCard, sitCard(state, t), h('div.grid2', skillCard, mistakeCard), strengthCard));
+}
+
+/** Conversations to replay: a situation comes back after 2 days, a week, 3 weeks and 2 months, in a harder mode. */
+function sitCard(state, t) {
+  const due = situations().filter((s) => isSitDue(state.situations[s.id], t));
+  if (!due.length) return null;
+  return h('section.card.stack',
+    h('h2', `${due.length} conversation${due.length === 1 ? '' : 's'} to replay`),
+    h('p.muted.small', 'Remembering what to say a few days later is what makes it work in real life. Each replay is a step harder.'),
+    h('div.replay-list', due.map((s) => {
+      const rec = state.situations[s.id];
+      return h('a.replay', { href: `#/situations/${s.id}` },
+        h('span', { html: personSvg({ seed: s.id, voice: s.partner.voice, role: s.partner.role, size: 40 }) }),
+        h('span.stack', h('b', s.title), h('span.tiny.muted', `Next mode: ${MODES[rec.mode || 0].label}`)),
+        h('span', { html: iconSvg('arrow', 18) }));
+    })));
 }

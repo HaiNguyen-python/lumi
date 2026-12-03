@@ -16,7 +16,7 @@ export default {
   tips: [
     'Say the symptoms first: `Minulla on yskä ja nuha.` The pharmacist will ask about fever, allergies and other medicines: that is for your safety, so answer all of them.',
     'Check how to take a medicine: `Eli annostus lukee pakkausselosteessa?` Always follow the leaflet or what the pharmacist or doctor tells you.',
-    'An e-prescription needs no paper. Show your Kela card (or ID) at the pharmacy; with the Kela card the reimbursement is taken off the price at once.',
+    'An e-prescription needs no paper. Show your Kela card or an ID at the pharmacy, and the Kela reimbursement is usually taken off the price at once.',
   ],
   start: 'hello',
   turns: {
@@ -34,16 +34,16 @@ export default {
       ],
     },
     questions: {
-      say: 'Onko teillä kuumetta? Ja onko yskä kuivaa vai limaista?',
+      say: 'Onko teillä kuumetta? Ja onko yskä kuiva vai limainen?',
       en: 'Do you have a fever? And is the cough dry or chesty?',
       skills: ['details', 'understand'],
       keys: ['ei|kuume', 'kuiva|lima'],
-      check: { q: 'What two things does the pharmacist ask?', options: ['If you have a fever, and what kind of cough you have', 'Your age and your address', 'If you have a Kela card and a prescription'], answer: 0, explain: '`Kuumetta` = fever. `Kuivaa vai limaista` = dry or with mucus (chesty).' },
+      check: { q: 'What two things does the pharmacist ask?', options: ['If you have a fever, and what kind of cough you have', 'Your age and your address', 'If you have a Kela card and a prescription'], answer: 0, explain: '`Kuumetta` = fever. `Kuiva vai limainen` = dry or with mucus (chesty).' },
       replies: [
-        { fi: 'Kuumetta ei ole. Yskä on kuivaa.', en: 'There’s no fever. The cough is dry.', q: 'best', why: 'Both questions answered, short and clear.', next: 'allergies' },
+        { fi: 'Kuumetta ei ole. Yskä on kuiva.', en: 'There’s no fever. The cough is dry.', q: 'best', why: 'Both questions answered, short and clear.', next: 'allergies' },
         { fi: 'Ei ole kuumetta, ja yskä on aika kuiva.', en: 'No fever, and the cough is quite dry.', q: 'best', next: 'allergies' },
-        { fi: 'Ei ole.', en: 'No, I don’t.', q: 'ok', issue: 'unclear', why: 'You answered the fever question but not the cough question. Add: Yskä on kuivaa.', next: 'allergies' },
-        { fi: 'Kyllä.', en: 'Yes.', q: 'bad', react: 'Kyllä… kuumetta? Ja onko yskä kuiva vai limainen?', reactEn: 'Yes… you have a fever? And is the cough dry or chesty?', why: 'A vai question (this or that?) needs one of the two as the answer, and there were two questions. Say: Kuumetta ei ole. Yskä on kuivaa.' },
+        { fi: 'Ei ole.', en: 'No, I don’t.', q: 'ok', issue: 'unclear', why: 'You answered the fever question but not the cough question. Add: Yskä on kuiva.', next: 'allergies' },
+        { fi: 'Kyllä.', en: 'Yes.', q: 'bad', react: 'Kyllä… kuumetta? Ja onko yskä kuiva vai limainen?', reactEn: 'Yes… you have a fever? And is the cough dry or chesty?', why: 'A vai question (this or that?) needs one of the two as the answer, and there were two questions. Say: Kuumetta ei ole. Yskä on kuiva.' },
       ],
     },
     allergies: {
@@ -82,8 +82,8 @@ export default {
       ],
     },
     more: {
-      say: 'Kyllä. Tuleeko vielä muuta?',
-      en: 'Yes. Anything else?',
+      say: 'Kyllä, juuri niin. Tuleeko vielä muuta?',
+      en: 'Yes, exactly. Anything else?',
       skills: ['understand', 'request'],
       keys: ['resepti|e-resepti'],
       replies: [
@@ -105,7 +105,7 @@ export default {
       ],
     },
     bye: {
-      say: 'Kiitos. Lääkärin annosohje on tässä tarrassa pakkauksen kyljessä. Parempaa vointia!',
+      say: 'Kiitos. Lääkärin annostusohje on tässä tarrassa, pakkauksen kyljessä. Parempaa vointia!',
       en: 'Thank you. The doctor’s dosage instructions are on this label on the side of the package. Get well soon!',
       skills: ['understand', 'greet'],
       keys: ['kiitos|kiitti'],

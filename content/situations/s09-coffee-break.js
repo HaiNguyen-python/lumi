@@ -11,7 +11,7 @@ export default {
   units: ['u04', 'u07', 'u09'],
   yki: false,
   partner: { role: 'a colleague', fi: 'Työkaveri', register: 'sinä', voice: 'B' },
-  setting: 'Monday morning in early December, the coffee room at work. A colleague you know a little sits down next to you with a cup of coffee.',
+  setting: 'Monday morning in mid-December, the coffee room at work. A colleague you know a little sits down next to you with a cup of coffee.',
   goal: 'Talk about the weekend, ask back, show interest in your colleague’s story and end the break in a friendly way.',
   tips: [
     'Small talk goes both ways: after you answer, ask back with `Entä sinulla?` or `Entä sinä?`. Short answers are fine, add one detail, and a quiet moment is normal.',
@@ -51,19 +51,30 @@ export default {
       check: { q: 'What did your colleague do at the weekend?', options: ['Went to the cottage, had a sauna and swam in a hole in the ice', 'Worked at the office', 'Went shopping in the city'], answer: 0, explain: '`Mökki` = (summer) cottage, `saunottiin` = we had a sauna (spoken passive = we), `avanto` = a hole in the ice for winter swimming.' },
       replies: [
         { fi: 'Vau, avannossa! Oliko tosi kylmä?', en: 'Wow, ice swimming! Was it really cold?', q: 'best', why: 'Picking up a word you heard and asking a short question shows real interest.', next: 'avanto' },
-        { fi: 'Kiva! Missä teidän mökki on?', en: 'Nice! Where is your cottage?', q: 'best', next: 'avanto' },
+        { fi: 'Kiva! Missä teidän mökki on?', en: 'Nice! Where is your cottage?', q: 'best', why: 'A short question about their story keeps the chat going.', next: 'where' },
         { fi: 'Hyvä. Entä sinulla?', en: 'Good. And you?', q: 'bad', react: 'Öö… mähän just kerroin. Mökillä!', reactEn: 'Um… I just told you. At the cottage!', why: 'You already asked back. Now react to what you heard: Vau, avannossa! Oliko kylmä?' },
       ],
     },
+    where: {
+      say: 'Kuopion lähellä, järven rannalla. Tosi ihana paikka. Ootsä koskaan käyny avannossa?',
+      en: 'Near Kuopio, on a lakeshore. A really lovely place. Have you ever been ice swimming?',
+      skills: ['smalltalk', 'understand'],
+      keys: ['en|olen|kerran'],
+      replies: [
+        { fi: 'En ole, mutta haluaisin kokeilla.', en: 'No, I haven’t, but I’d like to try.', q: 'best', why: 'En ole answers ootsä käyny (= oletko käynyt), and one more sentence keeps it friendly.', next: 'xmas' },
+        { fi: 'Olen, kerran. Vesi oli tosi kylmää!', en: 'Yes, once. The water was really cold!', q: 'best', next: 'xmas' },
+        { fi: 'Kyllä, käyn usein uimahallissa.', en: 'Yes, I often go to the swimming hall.', q: 'bad', react: 'Heh, uimahallissa on vähän lämpimämpää! Mä tarkotin avantoa, siis jäähän tehtyä reikää.', reactEn: 'Heh, the swimming hall is a bit warmer! I meant an avanto, a hole made in the ice.', why: 'Avanto is a hole in the ice for winter swimming, not a pool. Ootsä käyny = have you been: answer En ole or Olen, kerran.' },
+      ],
+    },
     avanto: {
-      say: 'Oli, mut sen jälkeen saunassa oli tosi hyvä olla. Ootsä koskaan käyny avannossa?',
+      say: 'Oli, mut sen jälkeen saunassa oli tosi hyvä olla. Ootsä ite koskaan käyny avannossa?',
       en: 'It was, but afterwards it felt really good in the sauna. Have you ever been ice swimming?',
       skills: ['smalltalk', 'understand'],
       keys: ['en|olen|kerran'],
       replies: [
         { fi: 'En ole, mutta haluaisin kokeilla.', en: 'No, I haven’t, but I’d like to try.', q: 'best', why: 'En ole answers ootsä käyny (= oletko käynyt), and one more sentence keeps it friendly.', next: 'xmas' },
-        { fi: 'Olen, kerran. Se oli tosi kylmää!', en: 'Yes, once. It was really cold!', q: 'best', next: 'xmas' },
-        { fi: 'Kyllä, käyn usein uimahallissa.', en: 'Yes, I often go to the swimming hall.', q: 'bad', react: 'Heh, uimahallissa on vähän lämpimämpää! Mä tarkotin avantoa, siis reikää järven jäässä.', reactEn: 'Heh, the swimming hall is a bit warmer! I meant an avanto, a hole in the ice of a lake.', why: 'Avanto is a hole in the ice for winter swimming, not a pool. Ootsä käyny = have you been: answer En ole or Olen, kerran.' },
+        { fi: 'Olen, kerran. Vesi oli tosi kylmää!', en: 'Yes, once. The water was really cold!', q: 'best', next: 'xmas' },
+        { fi: 'Kyllä, käyn usein uimahallissa.', en: 'Yes, I often go to the swimming hall.', q: 'bad', react: 'Heh, uimahallissa on vähän lämpimämpää! Mä tarkotin avantoa, siis jäähän tehtyä reikää.', reactEn: 'Heh, the swimming hall is a bit warmer! I meant an avanto, a hole made in the ice.', why: 'Avanto is a hole in the ice for winter swimming, not a pool. Ootsä käyny = have you been: answer En ole or Olen, kerran.' },
       ],
     },
     xmas: {
@@ -90,8 +101,8 @@ export default {
       ],
     },
     bye: {
-      say: 'Mä oon kotona perheen kanssa. … No niin, pitää kai palata hommiin.',
-      en: 'I’m staying home with the family. … Well, I guess we have to get back to work.',
+      say: 'Mä oon jouluna kotona perheen kanssa. … No niin, pitää kai palata hommiin.',
+      en: 'At Christmas I’m staying home with the family. … Well, I guess we have to get back to work.',
       skills: ['smalltalk', 'greet'],
       keys: ['joo|niin|totta|hommiin|töihin'],
       replies: [

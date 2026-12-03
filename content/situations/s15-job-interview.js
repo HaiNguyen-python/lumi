@@ -39,7 +39,7 @@ export default {
       keys: ['olin|työskentel|olen ollut|tein'],
       replies: [
         { fi: 'On. Olin kaksi vuotta töissä kahvilassa. Palvelin asiakkaita ja hoidin kassaa.', en: 'Yes. I worked in a café for two years. I served customers and ran the till.', q: 'best', why: 'Where, how long and what you did: concrete facts the manager can picture.', next: 'why' },
-        { fi: 'Kaupasta ei ole, mutta työskentelin vuoden ravintolassa asiakaspalvelussa.', en: 'Not from a shop, but I worked for a year in customer service in a restaurant.', q: 'best', why: 'An honest answer that still shows relevant experience.', next: 'why' },
+        { fi: 'Kaupan alalta ei ole, mutta työskentelin vuoden ravintolassa asiakaspalvelussa.', en: 'Not in retail, but I worked for a year in customer service in a restaurant.', q: 'best', why: 'An honest answer that still shows relevant experience.', next: 'why' },
         { fi: 'Ei ole.', en: 'No, I don’t.', q: 'ok', issue: 'unclear', why: 'Honest, but it ends the topic. Tell about any work that is close: another country, a summer job, volunteer work.', next: 'other' },
         { fi: 'Kyllä, käyn usein kaupassa.', en: 'Yes, I often go to the shop.', q: 'bad', react: 'Heh, niin varmaan kaikki! Mutta siis, oletko ollut töissä kaupassa tai asiakaspalvelussa?', reactEn: 'Heh, so does everyone! But I mean, have you worked in a shop or in customer service?', why: 'Kaupan ala means the retail trade as a job. Answer about work: Olin töissä …' },
       ],
@@ -97,13 +97,13 @@ export default {
       keys: ['millai|milloin|kuinka|miten|onko|tarvitse|saako'],
       replies: [
         { fi: 'On. Millainen perehdytys uusille työntekijöille on?', en: 'Yes. What kind of orientation do new employees get?', q: 'best', why: 'A practical question about starting the job shows you are already thinking about doing it well.', next: 'answer' },
-        { fi: 'Kyllä. Milloin kuulen, kuka valitaan?', en: 'Yes. When will I hear who is chosen?', q: 'best', why: 'A normal and useful question at the end of an interview.', next: 'answer' },
+        { fi: 'Kyllä. Milloin kuulen valinnasta?', en: 'Yes. When will I hear about the decision?', q: 'best', why: 'A normal and useful question at the end of an interview.', next: 'answer' },
         { fi: 'Ei ole, kiitos.', en: 'No, thanks.', q: 'ok', issue: 'blunt', why: 'Polite, but one question at the end shows real interest: Millainen perehdytys on?', next: 'noq' },
         { fi: 'Mikä on sun palkka?', en: 'What is your salary?', q: 'bad', react: 'Mun palkka? Heh, tarkoitit varmaan tämän työn palkkaa. Se menee kaupan alan työehtosopimuksen mukaan.', reactEn: 'My salary? Heh, you probably meant the pay for this job. It follows the retail sector’s collective agreement.', why: 'Sun palkka is the interviewer’s own salary. Ask about the job: Millainen palkka tässä työssä on?' },
       ],
     },
     answer: {
-      say: 'Hyvä kysymys. Ensimmäisellä viikolla oot aina kokeneen työkaverin kanssa. Ja ilmoitetaan valinnasta ensi viikon perjantaihin mennessä.',
+      say: 'Hyvä kysymys. Ensimmäisellä viikolla oot aina kokeneen työkaverin kanssa. Ja valinnasta ilmoitetaan ensi viikon perjantaihin mennessä.',
       en: 'Good question. In the first week you are always with an experienced colleague. And we’ll let you know about the decision by Friday next week.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|kiitti'],
@@ -115,7 +115,7 @@ export default {
       ],
     },
     noq: {
-      say: 'Okei. Ilmoitetaan valinnasta ensi viikon perjantaihin mennessä. Kiitos, kun tulit!',
+      say: 'Okei. Valinnasta ilmoitetaan ensi viikon perjantaihin mennessä. Kiitos, kun tulit!',
       en: 'Okay. We’ll let you know about the decision by Friday next week. Thanks for coming!',
       end: true,
     },

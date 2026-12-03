@@ -33,6 +33,7 @@ const P = {
   work: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3.5 12.5h17"/>',
   office: '<path d="M3 21h18"/><path d="M4.5 21V9.5L12 4l7.5 5.5V21"/><path d="M8.5 21v-7M12 21v-7M15.5 21v-7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  phone: '<path d="M5 4.5h3.5l1.8 4.6-2.3 1.6a12 12 0 0 0 5.3 5.3l1.6-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5z"/>',
   talk: '<path d="M3.5 4.5h11v8H8.5l-3.5 3v-3H3.5z"/><path d="M17.5 8.5h3v8h-1.5v3l-3.5-3H10v-1.5"/>',
   chat: '<path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
 };
@@ -67,4 +68,62 @@ export function norppaSvg(mood = 'happy', size = 96) {
     <g stroke="#5d6779" stroke-width="1.2" stroke-linecap="round"><path d="M50 58l-14-2M50 61l-13 3M70 58l14-2M70 61l13 3"/></g>
     <ellipse cx="40" cy="60" rx="5" ry="3" fill="#e0577c" opacity=".35"/><ellipse cx="80" cy="60" rx="5" ry="3" fill="#e0577c" opacity=".35"/>
   </svg>`;
+}
+
+// ---------------------------------------------------------------- people in situations
+
+const hashStr = (s) => { let x = 2166136261; for (const c of String(s)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
+const SKIN = ['#f3d2b8', '#e2b48f', '#c48a62', '#8d5b3e'];
+const HAIR = ['#2b211c', '#5a3b26', '#a8743f', '#d9b36c', '#8c8c94', '#b0472f'];
+const BG = ['#cfe3ff', '#ffe0c7', '#d9f2e6', '#f1dcff', '#ffd9e2', '#e5ecd2'];
+
+/** What the person wears, from their role. */
+function outfit(role) {
+  const r = String(role || '').toLowerCase();
+  if (/nurse|doctor|pharmac|hoitaja|lääkäri|farmaseut/.test(r)) return { shirt: '#f7f9fb', trim: '#13a27f', badge: 'cross' };
+  if (/barista|cashier|server|waiter|staff|reception|myyjä/.test(r)) return { shirt: '#3b4b5f', trim: '#f08a1c', badge: 'apron' };
+  if (/operator|emergency|112/.test(r)) return { shirt: '#24344d', trim: '#d23f63', badge: 'headset' };
+  if (/clerk|officer|bank|kela|dvv|interview|teacher|opettaja|boss|supervisor|esihenkilö/.test(r)) return { shirt: '#2f63e0', trim: '#e9eef8', badge: 'collar' };
+  return { shirt: ['#6b4fd8', '#13a27f', '#d23f63', '#f08a1c', '#2f63e0'][hashStr(r) % 5], trim: '#ffffff', badge: '' };
+}
+
+/**
+ * A friendly illustrated portrait for the other person in a situation (a flat drawing, made from the seed).
+ * voice 'A' draws a woman, 'B' a man. phone: adds a headset.
+ */
+export function personSvg({ seed = '', voice = 'A', role = '', phone = false, size = 56 } = {}) {
+  const n = hashStr(seed);
+  const skin = SKIN[n % SKIN.length];
+  const hair = HAIR[(n >>> 3) % HAIR.length];
+  const bg = BG[(n >>> 6) % BG.length];
+  const o = outfit(role);
+  const woman = voice !== 'B';
+  const glasses = (n >>> 9) % 4 === 0;
+  const beard = !woman && (n >>> 11) % 3 === 0;
+  const hairBack = woman ? ((n >>> 13) % 2 ? `<path d="M17 30c0-12 7-19 15-19s15 7 15 19v14c-3 2-6 3-8 3H25c-2 0-5-1-8-3z" fill="${hair}"/>` : `<circle cx="32" cy="12" r="6" fill="${hair}"/>`) : '';
+  const hairTop = woman
+    ? `<path d="M20 29c0-9 5-15 12-15s12 6 12 15c-3-5-8-7-12-7s-9 2-12 7z" fill="${hair}"/>`
+    : `<path d="M20 28c-1-9 5-14 12-14s13 5 12 14c-2-4-6-6-12-6s-10 2-12 6z" fill="${hair}"/>`;
+  const badge = o.badge === 'cross' ? '<path d="M41 52h6M44 49v6" stroke="#13a27f" stroke-width="2.4" stroke-linecap="round"/>'
+    : o.badge === 'apron' ? `<path d="M25 49h14v15H25z" fill="${o.trim}" opacity=".9"/>`
+    : o.badge === 'collar' ? `<path d="M27 47l5 6 5-6" fill="none" stroke="${o.trim}" stroke-width="2.4" stroke-linejoin="round"/>` : '';
+  const headset = phone || o.badge === 'headset'
+    ? '<path d="M19 30a13 13 0 0 1 26 0" fill="none" stroke="#1d2433" stroke-width="2.6"/><rect x="16.5" y="28" width="5" height="8" rx="2.5" fill="#1d2433"/><rect x="42.5" y="28" width="5" height="8" rx="2.5" fill="#1d2433"/><path d="M19 36q1 6 8 6" fill="none" stroke="#1d2433" stroke-width="2"/>' : '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+<clipPath id="pc${n}"><circle cx="32" cy="32" r="32"/></clipPath>
+<g clip-path="url(#pc${n})">
+<rect width="64" height="64" fill="${bg}"/>
+${hairBack}
+<path d="M10 64c0-12 9-19 22-19s22 7 22 19z" fill="${o.shirt}"/>
+<path d="M27 42h10v6c-2 2-8 2-10 0z" fill="${skin}"/>
+${badge}
+<ellipse cx="32" cy="30" rx="12" ry="13" fill="${skin}"/>
+${beard ? `<path d="M21 32c1 8 5 12 11 12s10-4 11-12c-3 3-7 4-11 4s-8-1-11-4z" fill="${hair}"/>` : ''}
+${hairTop}
+<circle cx="27.5" cy="31" r="1.6" fill="#1d2433"/><circle cx="36.5" cy="31" r="1.6" fill="#1d2433"/>
+${glasses ? '<g fill="none" stroke="#1d2433" stroke-width="1.4"><circle cx="27.5" cy="31" r="3.6"/><circle cx="36.5" cy="31" r="3.6"/><path d="M31 31h2"/></g>' : ''}
+<path d="M28.5 36.5q3.5 2.6 7 0" fill="none" stroke="#1d2433" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="24.5" cy="35" r="1.8" fill="#e0577c" opacity=".25"/><circle cx="39.5" cy="35" r="1.8" fill="#e0577c" opacity=".25"/>
+${headset}
+</g></svg>`;
 }

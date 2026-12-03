@@ -90,11 +90,11 @@ export default {
       ],
     },
     confirm: {
-      say: 'Hyvä, kirjaan sen. Laittakaa sillä välin kulho hanan alle. Jos vuoto pahenee yöllä, soittakaa päivystysnumeroon. Se on porraskäytävän ilmoitustaululla.',
-      en: 'Good, I’ll note it down. Meanwhile, put a bowl under the tap. If the leak gets worse at night, call the emergency number. It is on the notice board in the stairwell.',
+      say: 'Hyvä, kirjaan sen. Laittakaa sillä välin kulho tai pyyhe kaappiin. Jos vuoto pahenee illalla tai yöllä, soittakaa päivystysnumeroon. Se on porraskäytävän ilmoitustaululla.',
+      en: 'Good, I’ll note it down. Meanwhile, put a bowl or a towel in the cupboard. If the leak gets worse in the evening or at night, call the on-call number. It is on the notice board in the stairwell.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|selvä'],
-      check: { q: 'What should you do if the leak gets worse at night?', options: ['Call the emergency (on-call) number on the notice board', 'Call 112', 'Wait until the morning and call Mikko'], answer: 0, explain: '`Päivystysnumero` is the maintenance company’s on-call number for urgent faults outside office hours. 112 is only for emergencies where life, health or property is in danger.' },
+      check: { q: 'What should you do if the leak gets worse at night?', options: ['Call the emergency (on-call) number on the notice board', 'Call 112', 'Wait until the morning and call Mikko'], answer: 0, explain: '`Päivystysnumero` is the maintenance company’s on-call number for urgent faults outside office hours. 112 is only for real emergencies, when life, health, property or the environment is in danger.' },
       replies: [
         { fi: 'Selvä, kiitos paljon. Kuulemiin!', en: 'Okay, thank you very much. Goodbye!', q: 'best', why: 'Kuulemiin is the polite goodbye on the phone.', next: 'end' },
         { fi: 'Okei, moikka!', en: 'Okay, bye!', q: 'ok', issue: 'register', why: 'Understood, but with a company you call for the first time, kiitos and kuulemiin sound better.', next: 'end' },

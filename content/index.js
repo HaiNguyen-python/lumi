@@ -38,4 +38,10 @@ export const SITUATIONS = [
   { id: 's14', file: 's14-kela.js' },
   { id: 's15', file: 's15-job-interview.js' },
   { id: 's16', file: 's16-party-opinions.js' },
+  { id: 's17', file: 's17-restaurant.js' },
+  { id: 's18', file: 's18-moving-notice.js' },
+  { id: 's19', file: 's19-bank.js' },
+  { id: 's20', file: 's20-school-meeting.js' },
+  { id: 's21', file: 's21-gym.js' },
+  { id: 's22', file: 's22-doctor-visit.js' },
 ];

@@ -3,7 +3,8 @@ import { h } from './lib/dom.js';
 import { iconSvg } from './lib/icons.js';
 import { load, store } from './store.js';
 import { applyLook, onChange, now } from './app.js';
-import { loadCatalog } from './catalog.js';
+import { loadCatalog, situations } from './catalog.js';
+import { isSitDue } from './engine/situations.js';
 import { streak } from './engine/adapt.js';
 import { learnPage, dueCount } from './ui/learn.js';
 import { reviewPage } from './ui/review.js';
@@ -47,13 +48,15 @@ function render() {
   }
   const { route: r, arg } = route();
   const due = dueCount();
+  const sitDue = situations().filter((s) => isSitDue(state.situations[s.id], now())).length;
   const t = now();
   const main = h('main.main', { id: 'main' });
   const nav = h('nav.rail', { 'aria-label': 'Main' },
     h('a.brand', { href: '#/learn', 'aria-label': 'Lumi home' }, h('img.brand-mark', { src: 'assets/img/icon.svg', alt: '', width: 36, height: 36 }), h('b', 'Lumi', h('span', 'suomi'))),
     ROUTES.map((x) => h(`a.rail-link.rail-link--${x.id}${x.id === r.id ? '.is-on' : ''}`, { href: `#/${x.id}`, 'aria-current': x.id === r.id ? 'page' : null, html: iconSvg(x.icon) },
       h('span', x.label), h('span.rail-fi', x.fi),
-      x.id === 'review' && due ? h('span.dot', { 'aria-label': `${due} memory checks due` }, String(due)) : null)),
+      x.id === 'review' && due ? h('span.dot', { 'aria-label': `${due} memory checks due` }, String(due)) : null,
+      x.id === 'situations' && sitDue ? h('span.dot', { 'aria-label': `${sitDue} conversations to replay` }, String(sitDue)) : null)),
     h('div.rail-foot', h('span', { html: iconSvg('flame', 18) }), h('b', String(streak(state, t))), h('span.small.muted', 'day streak'),
       state.settings.clockOffset ? h('span.tag.tag--due', `clock +${state.settings.clockOffset}d`) : null));
   app.className = 'frame';

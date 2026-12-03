@@ -15,7 +15,7 @@ export default {
   goal: 'Explain the fault, stay polite when the first answer is no, and get the headphones replaced under the warranty.',
   tips: [
     'In shops both sides normally use sinä. Politeness comes from a calm tone, `kiitos` and the conditional: `Voisitko tarkistaa …?` `Olisiko mahdollista …?`',
-    'The 30-day return right is the shop’s own policy for products you simply don’t want. A product that breaks is a different matter: the warranty (`takuu`) and consumer law cover faults. If you can’t agree, the consumer advisory service (kuluttajaneuvonta) can help.',
+    'The 30-day return right is the shop’s own policy for products you simply don’t want. A product that breaks is a different matter: the warranty (`takuu`) covers faults, and under consumer law the seller is also responsible for faults (`virhevastuu`), sometimes even after the warranty has ended. If you can’t agree, the consumer advisory service (kuluttajaneuvonta) can help.',
     'Polite but firm: first show you understood (`Ymmärrän, mutta …`), then say the key fact again (`ne eivät toimi`) and ask for a solution.',
   ],
   start: 'hello',
@@ -55,7 +55,7 @@ export default {
       ],
     },
     policy: {
-      say: 'Okei. Meillä on kolmenkymmenen päivän palautusoikeus, ja se on valitettavasti jo mennyt. Rahoja en voi palauttaa.',
+      say: 'Okei. Meillä on kolmenkymmenen päivän palautusoikeus, ja se on valitettavasti jo mennyt. En voi palauttaa rahoja.',
       en: 'Okay. We have a 30-day return policy, and unfortunately that has already passed. I can’t give you a refund.',
       skills: ['understand', 'request'],
       polite: true,
@@ -77,7 +77,7 @@ export default {
       replies: [
         { fi: 'Haluaisin mieluummin vaihtaa ne uusiin, jos se onnistuu.', en: 'I’d rather swap them for new ones, if that’s possible.', q: 'best', why: 'Mieluummin (rather) says your choice politely, and jos se onnistuu softens it.', next: 'receipt' },
         { fi: 'Vaihto uusiin olisi kätevin, kiitos.', en: 'An exchange for new ones would be the most convenient, thanks.', q: 'best', next: 'receipt' },
-        { fi: 'Kiitos, minä korjaan ne itse kotona.', en: 'Thanks, I’ll repair them myself at home.', q: 'bad', react: 'Itse? Jos avaat ne, takuu ei enää ole voimassa. Kannattaa antaa ne meille.', reactEn: 'Yourself? If you open them, the warranty is no longer valid. Better to leave them with us.', why: 'Lähettää huoltoon means the shop sends them to be repaired. Choose repair (huoltoon) or new ones (vaihtaa uusiin).' },
+        { fi: 'Kiitos, minä korjaan ne itse kotona.', en: 'Thanks, I’ll repair them myself at home.', q: 'bad', react: 'Itse? Jos avaat ne, takuu ei ehkä enää ole voimassa. Kannattaa antaa ne meille.', reactEn: 'Yourself? If you open them, the warranty may no longer be valid. Better to leave them with us.', why: 'Lähettää huoltoon means the shop sends them to be repaired. Choose repair (huoltoon) or new ones (vaihtaa uusiin).' },
       ],
     },
     receipt: {
@@ -93,7 +93,7 @@ export default {
       ],
     },
     thanks: {
-      say: 'Kiitos. Ostit ne kolmantena syyskuuta, eli takuu on voimassa. Tässä uudet. Säilytä tämä vaihtokuitti, jos niissä tulee vielä jotain vikaa.',
+      say: 'Kiitos. Ostit ne kolmantena syyskuuta, eli takuu on voimassa. Tässä uudet. Säilytä tämä vaihtokuitti siltä varalta, että niihin tulee vielä jotain vikaa.',
       en: 'Thanks. You bought them on the third of September, so the warranty is valid. Here are the new ones. Keep this exchange receipt in case something else goes wrong with them.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|kiitti'],

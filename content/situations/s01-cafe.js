@@ -51,7 +51,7 @@ export default {
       replies: [
         { fi: 'Mukaan, kiitos.', en: 'To take away, please.', q: 'best', next: 'price' },
         { fi: 'Minä otan sen mukaan, jos se sopii teille.', en: 'I will take it with me, if that suits you.', q: 'ok', issue: 'register', why: 'Understood, but long and oddly formal for a café counter. Mukaan, kiitos is all you need.', next: 'price' },
-        { fi: 'Täällä, kiitos.', en: 'For here, please.', q: 'bad', react: 'Ai, täällä? Laitanko sittenkin mukiin?', reactEn: 'Oh, for here? Shall I put it in a mug after all?', why: 'Your goal was to take it away: that is mukaan. Täällä means you drink it here.' },
+        { fi: 'Täällä, kiitos.', en: 'For here, please.', q: 'bad', react: 'Ai, täällä? Laitanko sen siis mukiin?', reactEn: 'Oh, for here? So shall I put it in a mug?', why: 'Your goal was to take it away: that is mukaan. Täällä means you drink it here.' },
       ],
     },
     price: {
@@ -73,7 +73,7 @@ export default {
       keys: ['kiitos|kiitti|samoin'],
       replies: [
         { fi: 'Kiitos, samoin!', en: 'Thanks, you too!', q: 'best', why: '`Samoin` (the same to you) is the natural answer to a wish.', next: 'end' },
-        { fi: 'Kiitos, hyvää viikonloppua myös sinulle!', en: 'Thanks, have a nice weekend you too!', q: 'best', next: 'end' },
+        { fi: 'Kiitos, hyvää viikonloppua sinullekin!', en: 'Thanks, have a nice weekend too!', q: 'best', why: '-kin (too) makes the wish go back: sinullekin = to you too.', next: 'end' },
         { fi: 'Ei kiitos.', en: 'No thanks.', q: 'bad', react: 'Öö… okei. Hyvää viikonloppua kuitenkin!', reactEn: 'Um… okay. Have a nice weekend anyway!', why: 'Ei kiitos refuses an offer. To answer a wish, say kiitos, samoin!' },
       ],
     },
