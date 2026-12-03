@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumi: learn Finnish for daily life and the YKI test</title>
+  <meta name="description" content="Short, adaptive Finnish lessons in the style of Duolingo, for daily life in Finland and the YKI test (A2 and B1): Finnish voices, pronunciation practice, memory checks and exam-style tasks.">
+  <meta name="theme-color" content="#12161d">
+  <meta property="og:title" content="Lumi: learn Finnish for daily life and the YKI test">
+  <meta property="og:description" content="Short, adaptive Finnish lessons with Finnish voices, pronunciation practice, memory checks, YKI A2 and B1 practice and Norppa, an AI tutor.">
+  <meta property="og:url" content="https://lumi.haiedutech.com/">
+  <meta property="og:image" content="https://lumi.haiedutech.com/assets/img/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta name="apple-mobile-web-app-title" content="Lumi">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Set the theme before the first paint to avoid a flash.
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('afl.state') || 'null');
+        var t = (s && s.settings && s.settings.theme) || localStorage.getItem('afl.theme') || 'night';
+        if (t === 'auto') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+        document.documentElement.dataset.theme = t;
+        if (s && s.settings && s.settings.textSize) document.documentElement.dataset.size = s.settings.textSize;
+      } catch (e) { /* first visit */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"><p style="padding:24px;opacity:.7">Ladataan… (loading)</p></div>
+  <div id="layer"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Lumi needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

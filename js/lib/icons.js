@@ -1,0 +1,70 @@
+/** Line icons (24 x 24, stroke = currentColor) and Norppa, the Saimaa ringed seal who guides the learner. */
+
+const P = {
+  path: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+  memory: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/>',
+  yki: '<rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="m9 13 2 2 4-4.5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>',
+  turtle: '<path d="M4 15c0-4 3.5-7 8-7s8 3 8 7z"/><path d="M20 13.5h1.5a1.5 1.5 0 0 0 0-3H20"/><path d="M7 15v3M17 15v3"/><path d="M9.5 8.5 12 11l2.5-2.5"/>',
+  flame: '<path d="M12 21c-4 0-6.5-2.7-6.5-6.3 0-3.4 2.4-5.4 3.6-8.2.5 1.6 1.3 2.6 2.4 3.3.3-2.7 1.5-5 3.6-6.8-.2 3 1 4.9 2.2 6.6 1 1.4 1.7 2.9 1.7 5C19 18.3 16 21 12 21z"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.8-4.4 4.2 1.1 6.1L12 16.8l-5.5 2.9 1.1-6.1-4.4-4.2 6.1-.8z"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.3h.01"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+  record: '<circle cx="12" cy="12" r="6"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  bolt: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  // unit icons
+  wave: '<path d="M7.5 11.5V5.8a1.3 1.3 0 0 1 2.6 0v5"/><path d="M10.1 10.5V4.3a1.3 1.3 0 0 1 2.6 0v6.2"/><path d="M12.7 10.5V5.3a1.3 1.3 0 0 1 2.6 0v6.7"/><path d="M15.3 12V8.3a1.3 1.3 0 0 1 2.6 0V14a7 7 0 0 1-7 7h-.4a6.6 6.6 0 0 1-5.4-2.8l-2.3-3.4a1.4 1.4 0 0 1 2.2-1.7l2.5 2.6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  cart: '<path d="M3 4h2.5l2.2 11h10.6l2-7.5H6.6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+  bus: '<rect x="4.5" y="3.5" width="15" height="14" rx="2.5"/><path d="M4.5 11h15"/><path d="M7 17.5V20M17 17.5V20"/><circle cx="8" cy="14.3" r=".8"/><circle cx="16" cy="14.3" r=".8"/>',
+  health: '<path d="M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 6-8 10.6-8 10.6z"/><path d="M12 10.5v5M9.5 13h5"/>',
+  work: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3.5 12.5h17"/>',
+  office: '<path d="M3 21h18"/><path d="M4.5 21V9.5L12 4l7.5 5.5V21"/><path d="M8.5 21v-7M12 21v-7M15.5 21v-7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  talk: '<path d="M3.5 4.5h11v8H8.5l-3.5 3v-3H3.5z"/><path d="M17.5 8.5h3v8h-1.5v3l-3.5-3H10v-1.5"/>',
+  chat: '<path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+};
+
+export function iconSvg(name, size = 22) {
+  const body = P[name] || P.star;
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+/**
+ * Norppa, a Saimaa ringed seal (saimaannorppa), Finland's own endangered seal. mood: happy | think | cheer | sad
+ */
+export function norppaSvg(mood = 'happy', size = 96) {
+  const mouth = {
+    happy: '<path d="M54 63q6 5 12 0" stroke="#1d2433" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    cheer: '<path d="M52 61q8 10 16 0z" fill="#1d2433"/><path d="M56 66q4 2 8 0" fill="#e0577c"/>',
+    think: '<path d="M55 64h10" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"/>',
+    sad: '<path d="M54 66q6-5 12 0" stroke="#1d2433" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  }[mood] || '';
+  const eyes = mood === 'cheer'
+    ? '<path d="M42 48q5-6 10 0M68 48q5-6 10 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="47" cy="48" r="6.5" fill="#1d2433"/><circle cx="73" cy="48" r="6.5" fill="#1d2433"/><circle cx="49" cy="45.5" r="2.2" fill="#fff"/><circle cx="75" cy="45.5" r="2.2" fill="#fff"/>';
+  return `<svg class="norppa" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+    <ellipse cx="60" cy="108" rx="40" ry="6" fill="currentColor" opacity=".12"/>
+    <path d="M20 92c0-34 17-62 40-62s40 28 40 62c0 9-14 14-40 14S20 101 20 92z" fill="#8a94a6"/>
+    <path d="M32 96c0-20 12-34 28-34s28 14 28 34c0 5-11 7-28 7s-28-2-28-7z" fill="#c9d0dc"/>
+    <g fill="#5d6779" opacity=".8"><ellipse cx="34" cy="70" rx="4" ry="2.6"/><ellipse cx="86" cy="72" rx="4" ry="2.6"/><ellipse cx="40" cy="84" rx="3" ry="2"/><ellipse cx="82" cy="86" rx="3" ry="2"/><ellipse cx="60" cy="34" rx="4" ry="2.4"/></g>
+    <path d="M22 90q-10 2-12 10q10 0 16-5zM98 90q10 2 12 10q-10 0-16-5z" fill="#6f798b"/>
+    ${eyes}
+    <ellipse cx="60" cy="57" rx="5" ry="3.6" fill="#1d2433"/>
+    ${mouth}
+    <g stroke="#5d6779" stroke-width="1.2" stroke-linecap="round"><path d="M50 58l-14-2M50 61l-13 3M70 58l14-2M70 61l13 3"/></g>
+    <ellipse cx="40" cy="60" rx="5" ry="3" fill="#e0577c" opacity=".35"/><ellipse cx="80" cy="60" rx="5" ry="3" fill="#e0577c" opacity=".35"/>
+  </svg>`;
+}

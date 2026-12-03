@@ -1,0 +1,118 @@
+// Situation 16: opinions at a housewarming party. Agreeing with a "but", disagreeing politely, giving a reason
+// with koska, asking the other person's opinion back. Casual "sinä"; the guest speaks puhekieli.
+export default {
+  id: 's16',
+  title: 'Discussing at a party',
+  fi: 'Tupaantuliaisissa',
+  level: 'B1',
+  context: 'opinions',
+  icon: 'chat',
+  units: ['u09', 'u10'],
+  yki: true,
+  partner: { role: 'a guest at the party', fi: 'Tuomas', register: 'sinä', voice: 'B' },
+  setting: 'Your friend Anna has moved to a new flat in Tampere and is having a housewarming party (tupaantuliaiset). In the kitchen you end up next to a guest you don’t know.',
+  goal: 'Introduce yourself, give your opinion on what the guest says, agree or disagree politely with a reason, and ask his opinion too.',
+  tips: [
+    'Finns at a party introduce themselves with the first name and often ask `Mistä sä tunnet Annan?` (How do you know Anna?). A pause in the conversation is fine.',
+    'Soften a different opinion: `Olen samaa mieltä, mutta …`, `Olen vähän eri mieltä`, `Toisaalta …`. Always give a reason with `koska`. A flat `Ei pidä paikkaansa` sounds rude.',
+    'Ask back to keep the talk going: `Entä sinä?`, `Mitä mieltä sinä olet?` Tuomas speaks puhekieli: `mä` = minä, `sä` = sinä, `eiks` = eikö, `tarvii` = tarvitse, `kyl` = kyllä.',
+  ],
+  start: 'hello',
+  turns: {
+    hello: {
+      say: 'Moi! Mä oon Tuomas. Mistä sä tunnet Annan?',
+      en: 'Hi! I’m Tuomas. How do you know Anna?',
+      skills: ['greet', 'smalltalk'],
+      keys: ['olen|nimeni', 'naapuri|työkaveri|ystävä|kaveri|kurssi|opiskel|tunnen'],
+      replies: [
+        { fi: 'Moi! Minä olen {name}. Olimme naapureita Annan vanhassa talossa.', en: 'Hi! I’m {name}. We were neighbours in Anna’s old building.', q: 'best', why: 'Your name and how you know the host: the standard start of party small talk in Finland.', next: 'remote' },
+        { fi: 'Moi, olen {name}! Me olemme samalla suomen kurssilla.', en: 'Hi, I’m {name}! We’re on the same Finnish course.', q: 'best', next: 'remote' },
+        { fi: 'Moi! Helsingistä.', en: 'Hi! From Helsinki.', q: 'bad', react: 'Ai, okei. Mut siis, miten te ootte Annan kanssa tutustuneet? Ootteko työkavereita?', reactEn: 'Oh, okay. But I mean, how did you and Anna get to know each other? Are you colleagues?', why: 'Mistä sä tunnet Annan? asks how you know Anna, not where you come from. Say your name and how you know her: Anna on minun naapurini.' },
+      ],
+    },
+    remote: {
+      say: 'Ai, kiva. Mä just sanoin Annalle, et etätyö on kyl parasta ikinä. Ei tarvii istua bussissa joka aamu. Mitä mieltä sä oot?',
+      en: 'Oh, nice. I was just telling Anna that remote work is honestly the best thing ever. No need to sit on a bus every morning. What do you think?',
+      skills: ['opinion', 'understand'],
+      keys: ['mieltä|minusta|mielestä', 'koska|mutta|toisaalta'],
+      check: { q: 'What does Tuomas think about remote work?', options: ['It is the best, because there is no commute', 'It is lonely and boring', 'It is fine, but only one day a week'], answer: 0, explain: '`Parasta ikinä` = the best ever; `ei tarvii istua bussissa` = no need to sit on the bus.' },
+      replies: [
+        { fi: 'Olen samaa mieltä, mutta minusta toimistolla on kiva nähdä työkavereita.', en: 'I agree, but I think it’s nice to see colleagues at the office.', q: 'best', why: '`Olen samaa mieltä, mutta …` agrees and still adds your own view: very natural in Finnish.', next: 'transport' },
+        { fi: 'Minusta etätyö on hyvä, koska aikaa säästyy. Toisaalta kotona tulee joskus yksinäistä.', en: 'I think remote work is good, because you save time. On the other hand, at home it sometimes gets lonely.', q: 'best', why: 'An opinion, a reason with koska and another side with toisaalta: exactly how to discuss.', next: 'transport' },
+        { fi: 'Joo, samaa mieltä.', en: 'Yeah, I agree.', q: 'ok', issue: 'blunt', why: 'Fine, but it stops the conversation. Add a reason: Olen samaa mieltä, koska …', next: 'whyq' },
+        { fi: 'Minä menen töihin bussilla.', en: 'I go to work by bus.', q: 'bad', react: 'Ai, okei. Mut mitä mieltä sä oot etätyöstä? Onks se hyvä juttu?', reactEn: 'Oh, okay. But what do you think about remote work? Is it a good thing?', why: 'Tuomas asked your opinion of remote work (etätyö). Start with Minusta … or Olen samaa mieltä, mutta …' },
+      ],
+    },
+    whyq: {
+      say: 'Eiks? Miks sä tykkäät siitä?',
+      en: 'Right? Why do you like it?',
+      skills: ['opinion'],
+      keys: ['koska|siksi'],
+      replies: [
+        { fi: 'Koska aamulla ei tarvitse kiirehtiä, ja voin tehdä töitä rauhassa.', en: 'Because I don’t have to rush in the morning, and I can work in peace.', q: 'best', why: 'A concrete reason with koska keeps the conversation going.', next: 'transport' },
+        { fi: 'Kyllä, minä tykkään.', en: 'Yes, I like it.', q: 'bad', react: 'Okei, mut miks? Mikä siinä on parasta?', reactEn: 'Okay, but why? What’s the best thing about it?', why: 'Miks (miksi) asks why. Answer with a reason: Koska …' },
+      ],
+    },
+    transport: {
+      say: 'No joo. Mut mun mielestä julkinen liikenne täällä on ihan surkeeta. Bussit on aina myöhässä.',
+      en: 'Well, yeah. But in my opinion public transport here is really awful. The buses are always late.',
+      skills: ['opinion'],
+      keys: ['eri mieltä|en ole', 'koska|minusta|mielestäni'],
+      check: { q: 'What does Tuomas say about public transport?', options: ['It is awful: the buses are always late', 'It is good but expensive', 'He never uses it'], answer: 0, explain: '`Surkeeta` (puhekieli for surkeaa) = awful; `bussit on aina myöhässä` = the buses are always late.' },
+      replies: [
+        { fi: 'Olen vähän eri mieltä. Minusta bussit kulkevat aika hyvin, koska niitä menee tosi usein.', en: 'I disagree a bit. I think the buses run quite well, because they go really often.', q: 'best', why: '`Vähän eri mieltä` softens the disagreement, and koska gives the reason. Polite and clear.', next: 'winter' },
+        { fi: 'En ole ihan samaa mieltä, koska minä ehdin aina ajoissa töihin ratikalla.', en: 'I don’t quite agree, because I always get to work on time by tram.', q: 'best', why: '`En ole ihan samaa mieltä` is a friendly way to disagree; your own experience is a good reason.', next: 'winter' },
+        { fi: 'Ei pidä paikkaansa. Bussit ovat hyviä.', en: 'That’s not true. The buses are good.', q: 'ok', issue: 'blunt', why: 'Clear, but it sounds harsh to someone you just met. Soften it: Olen vähän eri mieltä, koska …', next: 'winter' },
+        { fi: 'Kyllä, minulla on bussikortti.', en: 'Yes, I have a bus card.', q: 'bad', react: 'Joo, niin mullakin, mut toimiiks bussit sun mielestä?', reactEn: 'Yeah, me too, but do you think the buses work?', why: 'Tuomas gave an opinion and wants yours. Agree or disagree with a reason: Olen vähän eri mieltä, koska …' },
+      ],
+    },
+    winter: {
+      say: 'Heh, voi olla, että mulla on vaan huono tuuri. No, entä talvi? Tykkäätsä Suomen talvesta?',
+      en: 'Heh, maybe I’m just unlucky. Well, what about winter? Do you like the Finnish winter?',
+      skills: ['opinion', 'smalltalk'],
+      keys: ['entä|mitä mieltä|mitä sinä|mitä sä|tykkäätkö|tykkäät sinä|tykkäät sä', 'talv|lumi|lunta|pimeä|kylmä'],
+      replies: [
+        { fi: 'Minusta talvi on vähän liian pimeä, mutta lumi on kaunis. Entä sinä?', en: 'I think the winter is a bit too dark, but the snow is beautiful. What about you?', q: 'best', why: 'Your opinion with two sides, then `Entä sinä?` gives the turn back. That is how a conversation keeps going.', next: 'ski' },
+        { fi: 'Tykkään, kun on lunta. Pimeys on vaikeaa. Mitä mieltä sinä olet talvesta?', en: 'I like it when there is snow. The darkness is hard. What do you think about winter?', q: 'best', next: 'ski' },
+        { fi: 'Minusta talvi on liian pimeä.', en: 'I think winter is too dark.', q: 'ok', issue: 'blunt', why: 'A fine opinion, but now the conversation stops. Ask back: Entä sinä?', next: 'ski' },
+        { fi: 'Kyllä, minä tykkään sinusta.', en: 'Yes, I like you.', q: 'bad', react: 'Heh, kiitos! Mut kysyin talvesta. Tykkäätsä Suomen talvesta?', reactEn: 'Heh, thanks! But I asked about winter. Do you like the Finnish winter?', why: 'Tykätä takes the elative: tykkään talvesta = I like winter; tykkään sinusta = I like you. Answer about the winter and ask back: Entä sinä?' },
+      ],
+    },
+    ski: {
+      say: 'Mä rakastan talvea! Varsinkin kun on pakkasta ja aurinko paistaa. Silloin mä lähden heti hiihtämään.',
+      en: 'I love winter! Especially when it’s freezing and the sun is shining. Then I go skiing straight away.',
+      skills: ['understand', 'smalltalk'],
+      keys: ['hiih'],
+      check: { q: 'When does Tuomas like winter most?', options: ['When it is freezing and sunny', 'When it is dark and rainy', 'When the snow melts'], answer: 0, explain: '`Pakkanen` = frost, below zero; `aurinko paistaa` = the sun is shining.' },
+      replies: [
+        { fi: 'Kuulostaa kivalta! Minä en ole koskaan hiihtänyt, mutta haluaisin kokeilla.', en: 'Sounds nice! I have never skied, but I’d like to try.', q: 'best', why: 'You react to what he said and add something about yourself. Easy small talk.', next: 'bye' },
+        { fi: 'Kiva! Missä täällä voi hiihtää?', en: 'Nice! Where can you ski around here?', q: 'best', why: 'A question about his topic shows interest.', next: 'bye' },
+        { fi: 'Ai, pakkanen on kiva, koska on lämmin.', en: 'Oh, frost is nice, because it’s warm.', q: 'bad', react: 'Lämmin? Pakkanen tarkoittaa, että on kylmä, alle nolla astetta!', reactEn: 'Warm? Pakkanen means it’s cold, below zero degrees!', why: 'Pakkanen is frost: the temperature is below zero. React to what he said about skiing (hiihtää).' },
+      ],
+    },
+    bye: {
+      say: 'Lähde joskus mukaan, mä voin lainata sukset! Mut mä käyn nyt hakemassa lisää syötävää. Oli kiva jutella!',
+      en: 'Come along sometime, I can lend you skis! But I’ll go and get some more food now. It was nice talking!',
+      skills: ['greet', 'understand'],
+      keys: ['kiva|mukava|samoin|kiitos'],
+      replies: [
+        { fi: 'Kiitos, mielelläni! Oli kiva jutella.', en: 'Thanks, I’d love to! It was nice talking.', q: 'best', why: 'Accepting the offer and returning the closing phrase: a warm end.', next: 'end' },
+        { fi: 'Samoin, oli mukava tutustua!', en: 'Same here, it was nice to meet you!', q: 'best', next: 'end' },
+        { fi: 'Joo, minulla on nälkä.', en: 'Yeah, I’m hungry.', q: 'bad', react: 'Ai, no tuun kohta takaisin, haen sullekin jotain! Mut oli kiva jutella.', reactEn: 'Oh, well I’ll be right back, I’ll get you something too! But it was nice talking.', why: 'Tuomas is ending the chat politely. Answer the closing phrase: Samoin, oli kiva jutella!' },
+      ],
+    },
+    end: {
+      say: 'Moikka, nähdään!',
+      en: 'Bye, see you!',
+      end: true,
+    },
+  },
+  phrases: [
+    { fi: 'Olen samaa mieltä, mutta …', en: 'I agree, but …' },
+    { fi: 'Olen vähän eri mieltä, koska …', en: 'I disagree a bit, because …' },
+    { fi: 'Minusta … / Mun mielestä …', en: 'I think … / In my opinion …' },
+    { fi: 'Toisaalta …', en: 'On the other hand …' },
+    { fi: 'Entä sinä? Mitä mieltä sinä olet?', en: 'What about you? What do you think?' },
+    { fi: 'Oli kiva jutella!', en: 'It was nice talking!' },
+  ],
+};

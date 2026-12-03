@@ -1,0 +1,126 @@
+// Situation 13: calling the emergency number 112. What happened and where first, the municipality, answering
+// the operator's questions, following instructions, asking what a word means, not hanging up. Formal "te".
+export default {
+  id: 's13',
+  title: 'Calling the emergency number 112',
+  fi: 'Hätäpuhelu 112',
+  level: 'A2',
+  context: 'city',
+  life: ['newcomer'],
+  icon: 'health',
+  units: ['u05', 'u06'],
+  yki: false,
+  partner: { role: 'the emergency operator', fi: 'Hätäkeskuspäivystäjä', register: 'te', voice: 'B' },
+  setting: 'You live at Koivukuja 3 B in Espoo. Coming home, you find your elderly neighbour lying on the floor of the stairwell at the bottom of the stairs. He does not answer when you speak to him. You call 112.',
+  goal: 'Say what happened and where, answer the operator’s questions, follow the instructions and stay on the line until you are told you can hang up.',
+  tips: [
+    '112 is the one emergency number in Finland for ambulance, fire and police. The operator leads the call: answer the questions, do what you are told, and hang up only when you hear `Voitte lopettaa puhelun`.',
+    'Say what happened and where at once, and always the municipality too: the same street name exists in many towns. `Naapurini kaatui, eikä hän herää. Osoite on Koivukuja 3 B, Espoo.`',
+    'If you don’t understand an instruction, say so straight away: `Anteeksi, en ymmärrä`. Operators work in Finnish and Swedish and can often continue in English: `Puhutteko englantia?`',
+  ],
+  start: 'answer',
+  turns: {
+    answer: {
+      say: 'Hätäkeskus. Mitä on tapahtunut?',
+      en: 'Emergency Response Centre. What has happened?',
+      skills: ['phone', 'explain'],
+      keys: ['kaatu', 'herä|tajuton|vastaa'],
+      replies: [
+        { fi: 'Naapurini kaatui portaissa, eikä hän herää.', en: 'My neighbour fell on the stairs, and he doesn’t wake up.', q: 'best', why: 'What happened and how the person is now, in one sentence: the operator can send help at once.', next: 'where' },
+        { fi: 'Vanha mies kaatui rappukäytävässä. Hän ei vastaa, kun puhun hänelle.', en: 'An old man fell in the stairwell. He doesn’t answer when I talk to him.', q: 'best', next: 'where' },
+        { fi: 'Apua! Tarvitsen ambulanssin!', en: 'Help! I need an ambulance!', q: 'ok', issue: 'unclear', why: 'Many people start like this, and the operator will help you. But say what happened: Naapurini kaatui, eikä hän herää.', next: 'where' },
+        { fi: 'Hän nukkuu lattialla.', en: 'He is sleeping on the floor.', q: 'bad', react: 'Nukkuuko hän, vai onko hän tajuton? Mitä on tapahtunut?', reactEn: 'Is he sleeping, or is he unconscious? What has happened?', why: 'Nukkua means to sleep. Say what happened (kaatui = fell) and that he does not wake up (ei herää) or does not answer (ei vastaa).' },
+      ],
+    },
+    where: {
+      say: 'Mikä on osoite ja kunta?',
+      en: 'What is the address and the municipality?',
+      skills: ['details'],
+      keys: ['koivukuj', 'espoo'],
+      replies: [
+        { fi: 'Koivukuja 3 B, Espoo. Hän on rappukäytävässä, alakerrassa.', en: 'Koivukuja 3 B, Espoo. He is in the stairwell, downstairs.', q: 'best', why: 'Street, number, staircase and town, then where exactly the person is.', next: 'wake' },
+        { fi: 'Osoite on Koivukuja 3 B, Espoo.', en: 'The address is Koivukuja 3 B, Espoo.', q: 'best', next: 'wake' },
+        { fi: 'Koivukuja 3 B.', en: 'Koivukuja 3 B.', q: 'ok', issue: 'unclear', why: 'Good, but the operator also asked for the municipality: the same street name is in many towns. Add Espoo.', next: 'city' },
+        { fi: 'Me olemme kotona.', en: 'We are at home.', q: 'bad', react: 'Mikä on katuosoite? Ja missä kunnassa?', reactEn: 'What is the street address? And in which municipality?', why: 'Kotona does not tell the ambulance where to go. Give the street address and the town: Koivukuja 3 B, Espoo.' },
+      ],
+    },
+    city: {
+      say: 'Missä kunnassa?',
+      en: 'In which municipality?',
+      skills: ['details', 'understand'],
+      keys: ['espoo'],
+      replies: [
+        { fi: 'Espoossa.', en: 'In Espoo.', q: 'best', next: 'wake' },
+        { fi: 'Alakerrassa, portaiden vieressä.', en: 'Downstairs, next to the stairs.', q: 'bad', react: 'Hyvä tietää, mutta missä kaupungissa olette? Espoossa, Helsingissä…?', reactEn: 'Good to know, but which town are you in? Espoo, Helsinki…?', why: 'Kunta means municipality: the town or city. Answer Espoossa.' },
+      ],
+    },
+    wake: {
+      say: 'Apu on matkalla. Älkää lopettako puhelua ennen kuin annan luvan. Menkää hänen luokseen, puhutelkaa häntä kovalla äänellä ja ravistelkaa olkapäästä. Herääkö hän?',
+      en: 'Help is on the way. Don’t hang up before I tell you to. Go to him, speak to him loudly and shake him by the shoulder. Does he wake up?',
+      skills: ['understand'],
+      keys: ['ei', 'herää|vastaa|reagoi|liiku'],
+      check: { q: 'What must you NOT do?', options: ['Hang up before the operator says so', 'Speak to the man', 'Touch the man’s shoulder'], answer: 0, explain: '`Älkää lopettako puhelua ennen kuin annan luvan` = don’t end the call before I give permission.' },
+      replies: [
+        { fi: 'Ei herää. Hän ei vastaa ollenkaan.', en: 'He doesn’t wake up. He doesn’t answer at all.', q: 'best', why: 'Exactly the answer to the question. Short is right in an emergency.', next: 'breath' },
+        { fi: 'Ravistelin häntä, mutta hän ei herää.', en: 'I shook him, but he doesn’t wake up.', q: 'best', next: 'breath' },
+        { fi: 'Selvä, lopetan nyt puhelun ja menen hänen luokseen.', en: 'Okay, I’ll hang up now and go to him.', q: 'bad', react: 'Ei! Älkää lopettako puhelua. Pitäkää puhelin mukana. Herääkö hän, kun puhutte hänelle?', reactEn: 'No! Don’t hang up. Keep the phone with you. Does he wake up when you speak to him?', why: 'Älkää lopettako = don’t end (the call). Keep the phone with you, ideally on speaker, and stay on the line.' },
+      ],
+    },
+    breath: {
+      say: 'Kallistakaa hänen päätään varovasti taaksepäin ja katsokaa, nouseeko rintakehä. Hengittääkö hän normaalisti?',
+      en: 'Tilt his head gently backwards and see whether his chest rises. Is he breathing normally?',
+      skills: ['understand', 'details'],
+      keys: ['hengit'],
+      replies: [
+        { fi: 'Kyllä, hän hengittää. Rintakehä nousee.', en: 'Yes, he is breathing. His chest is rising.', q: 'best', why: 'A clear answer to the question the operator asked.', next: 'side' },
+        { fi: 'Hengittää, mutta aika hitaasti.', en: 'He is breathing, but quite slowly.', q: 'best', why: 'Extra detail like this helps the operator.', next: 'side' },
+        { fi: 'Kyllä, hänen päänsä on nyt taaksepäin.', en: 'Yes, his head is now tilted back.', q: 'bad', react: 'Hyvä. Mutta hengittääkö hän? Nouseeko rintakehä?', reactEn: 'Good. But is he breathing? Is his chest rising?', why: 'You did the first part. Now answer the question: hengittääkö hän? = is he breathing? Say Kyllä, hän hengittää or Ei hengitä.' },
+      ],
+    },
+    side: {
+      say: 'Hyvä. Kääntäkää hänet kylkiasentoon ja seuratkaa hengitystä. Jos hengitys muuttuu, kertokaa heti.',
+      en: 'Good. Turn him into the recovery position and watch his breathing. If his breathing changes, tell me at once.',
+      skills: ['understand', 'repair'],
+      keys: ['kylki|kyljel|käännän|käänsin'],
+      replies: [
+        { fi: 'Selvä, käännän hänet kylkiasentoon.', en: 'Okay, I’ll turn him into the recovery position.', q: 'best', why: 'Saying what you do lets the operator follow along.', next: 'door' },
+        { fi: 'Anteeksi, mikä on kylkiasento?', en: 'Sorry, what is kylkiasento?', q: 'best', why: 'Asking at once is right: the operator will explain, and you lose no time doing the wrong thing.', next: 'explain' },
+        { fi: 'Kyllä, hän hengittää.', en: 'Yes, he is breathing.', q: 'bad', react: 'Hyvä. Nyt kääntäkää hänet kylkiasentoon. Ymmärsittekö?', reactEn: 'Good. Now turn him into the recovery position. Did you understand?', why: 'That answered the last question. Now the operator gives an instruction: kääntäkää hänet kylkiasentoon (turn him on his side). Say Selvä, or ask if you don’t understand.' },
+      ],
+    },
+    explain: {
+      say: 'Kääntäkää hänet kyljelleen niin, että pää on vähän taaksepäin ja suu osoittaa lattiaan päin.',
+      en: 'Turn him onto his side so that his head is tilted back a little and his mouth points towards the floor.',
+      skills: ['understand'],
+      keys: ['kylje|selvä|käänsin|käännän'],
+      replies: [
+        { fi: 'Selvä. Nyt hän on kyljellään.', en: 'Okay. Now he is on his side.', q: 'best', why: 'You say when it is done, so the operator knows.', next: 'door' },
+        { fi: 'Pää lattiaan?', en: 'The head on the floor?', q: 'bad', react: 'Hän makaa kyljellään, ja suu on lattiaan päin. Silloin hän voi hengittää.', reactEn: 'He lies on his side, with his mouth towards the floor. Then he can breathe.', why: 'He lies on his side (kyljellään) and only the mouth faces the floor. Say Selvä when it is done.' },
+      ],
+    },
+    door: {
+      say: 'Hyvä. Ambulanssi on kohta perillä. Voiko joku mennä ulos näyttämään tietä?',
+      en: 'Good. The ambulance will be there soon. Can someone go outside to show the way?',
+      skills: ['understand', 'details'],
+      keys: ['kyllä|joo|voi|menee|en voi|ei ole'],
+      check: { q: 'What does the operator ask?', options: ['If someone can go out and guide the ambulance', 'If you can drive him to hospital', 'If you can unlock his flat'], answer: 0, explain: '`Voiko joku mennä ulos näyttämään tietä?` = can someone go outside to show the way?' },
+      replies: [
+        { fi: 'Kyllä, toinen naapuri voi mennä ulos.', en: 'Yes, another neighbour can go outside.', q: 'best', why: 'Someone guiding the ambulance saves minutes, and you can stay with the patient.', next: 'end' },
+        { fi: 'Täällä ei ole ketään muuta. Pitääkö minun jäädä hänen luokseen?', en: 'There is nobody else here. Should I stay with him?', q: 'best', why: 'Saying the facts and asking what to do is exactly right: the operator decides.', next: 'end' },
+        { fi: 'Kiitos, hei hei!', en: 'Thanks, bye-bye!', q: 'bad', react: 'Älkää vielä lopettako puhelua! Voiko joku mennä ulos ambulanssia vastaan?', reactEn: 'Don’t end the call yet! Can someone go outside to meet the ambulance?', why: 'The operator has not said you can hang up. Answer the question and wait for Voitte lopettaa puhelun.' },
+      ],
+    },
+    end: {
+      say: 'Hyvä. Ambulanssi on nyt pihalla. Voitte lopettaa puhelun.',
+      en: 'Good. The ambulance is in the yard now. You can end the call.',
+      end: true,
+    },
+  },
+  phrases: [
+    { fi: 'Naapurini kaatui, eikä hän herää.', en: 'My neighbour fell, and he doesn’t wake up.' },
+    { fi: 'Osoite on Koivukuja 3 B, Espoo.', en: 'The address is Koivukuja 3 B, Espoo.' },
+    { fi: 'Hän hengittää.', en: 'He is breathing.' },
+    { fi: 'Anteeksi, en ymmärrä.', en: 'Sorry, I don’t understand.' },
+    { fi: 'Älkää lopettako puhelua.', en: 'Don’t end the call.' },
+  ],
+};

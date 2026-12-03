@@ -1,0 +1,93 @@
+// Situation 1: ordering at a café. Short, friendly service talk; saisinko; asking to repeat a price.
+export default {
+  id: 's01',
+  title: 'Ordering at a café',
+  fi: 'Kahvilassa',
+  level: 'A1',
+  context: 'shopping',
+  life: ['newcomer'],
+  icon: 'cart',
+  units: ['u01', 'u03'],
+  yki: false,
+  partner: { role: 'the barista', fi: 'Myyjä', register: 'sinä', voice: 'A' },
+  setting: 'A small café in Tampere on a Saturday morning. There is a short queue behind you.',
+  goal: 'Order a coffee and a cinnamon bun to take away, and pay by card.',
+  tips: [
+    'Service talk in Finland is short and friendly: greet, say what you want, thank. Nobody expects “How are you?”.',
+    'The conditional makes a request polite: `Saisinko kahvin?` (Could I have a coffee?). `Ottaisin …` (I’d take …) works too.',
+    'Didn’t catch a price? `Anteeksi, paljonko?` is a perfectly normal thing to ask.',
+  ],
+  start: 'hello',
+  turns: {
+    hello: {
+      say: 'Moi! Mitäs sulle saisi olla?',
+      en: 'Hi! What can I get you?',
+      skills: ['greet', 'request'],
+      polite: true,
+      keys: ['kahvi|kahvin|kahvia', 'korvapuusti|pulla'],
+      replies: [
+        { fi: 'Moi! Saisinko kahvin ja korvapuustin?', en: 'Hi! Could I have a coffee and a cinnamon bun?', q: 'best', why: 'A greeting and saisinko: friendly and polite, and the order is clear.', next: 'size' },
+        { fi: 'Kahvi ja korvapuusti.', en: 'Coffee and a cinnamon bun.', q: 'ok', issue: 'blunt', why: 'Understood, but with no greeting and no kiitos it sounds curt. Start with moi and ask with saisinko.', next: 'size' },
+        { fi: 'Hyvää yötä! Kahvi, kiitos.', en: 'Good night! Coffee, please.', q: 'bad', react: 'Öö… hyvää yötä? Nythän on aamu! Mitä saisi olla?', reactEn: 'Um… good night? It’s morning! What would you like?', why: 'Hyvää yötä is said at bedtime. In the morning say moi, hei or huomenta.' },
+      ],
+    },
+    size: {
+      say: 'Iso vai pieni kahvi?',
+      en: 'A large or a small coffee?',
+      skills: ['request'],
+      keys: ['iso|ison|pieni|pienen'],
+      replies: [
+        { fi: 'Iso, kiitos.', en: 'A large one, please.', q: 'best', why: 'Short is fine when you answer a question. Kiitos keeps it friendly.', next: 'here' },
+        { fi: 'Pieni kahvi, kiitos.', en: 'A small coffee, please.', q: 'best', why: 'Clear and friendly.', next: 'here' },
+        { fi: 'Kyllä, kiitos.', en: 'Yes, please.', q: 'bad', react: 'Joo, mutta kumpi: iso vai pieni?', reactEn: 'Yes, but which one: large or small?', why: 'A “vai” question (this or that?) needs one of the two as the answer, not kyllä.' },
+      ],
+    },
+    here: {
+      say: 'Täällä vai mukaan?',
+      en: 'For here or to take away?',
+      skills: ['understand', 'request'],
+      keys: ['mukaan'],
+      check: { q: 'What does the barista want to know?', options: ['If you drink it here or take it with you', 'If you want milk', 'If you have a bonus card'], answer: 0, explain: '`Täällä` = here, `mukaan` = with you (to take away).' },
+      replies: [
+        { fi: 'Mukaan, kiitos.', en: 'To take away, please.', q: 'best', next: 'price' },
+        { fi: 'Minä otan sen mukaan, jos se sopii teille.', en: 'I will take it with me, if that suits you.', q: 'ok', issue: 'register', why: 'Understood, but long and oddly formal for a café counter. Mukaan, kiitos is all you need.', next: 'price' },
+        { fi: 'Täällä, kiitos.', en: 'For here, please.', q: 'bad', react: 'Ai, täällä? Laitanko sittenkin mukiin?', reactEn: 'Oh, for here? Shall I put it in a mug after all?', why: 'Your goal was to take it away: that is mukaan. Täällä means you drink it here.' },
+      ],
+    },
+    price: {
+      say: 'Selvä. Se tekee yhteensä seitsemän kahdeksankymmentä.',
+      en: 'Okay. That comes to seven eighty in total.',
+      skills: ['understand', 'repair'],
+      keys: ['kortti|kortilla|maksan'],
+      check: { q: 'How much do you pay?', options: ['€7.80', '€8.70', '€17.80'], answer: 0, explain: '`Seitsemän` = 7, `kahdeksankymmentä` = 80 (cents). Prices are said as euros and cents: seitsemän kahdeksankymmentä = 7,80 €.' },
+      replies: [
+        { fi: 'Maksan kortilla.', en: 'I’ll pay by card.', q: 'best', why: 'Clear. Most places in Finland take cards, and contactless is normal.', next: 'bye' },
+        { fi: 'Anteeksi, paljonko? Maksan kortilla.', en: 'Sorry, how much? I’ll pay by card.', q: 'best', why: 'Checking a price you did not catch is good communication, not a weakness.', next: 'bye' },
+        { fi: 'Seitsemän, kiitos.', en: 'Seven, please.', q: 'bad', react: 'Siis… seitsemän mitä? Hinta on seitsemän kahdeksankymmentä.', reactEn: 'I mean… seven what? The price is seven eighty.', why: 'The barista told you the price; now say how you pay: Maksan kortilla.' },
+      ],
+    },
+    bye: {
+      say: 'Kiitos! Hyvää viikonloppua!',
+      en: 'Thanks! Have a nice weekend!',
+      skills: ['greet'],
+      keys: ['kiitos|kiitti|samoin'],
+      replies: [
+        { fi: 'Kiitos, samoin!', en: 'Thanks, you too!', q: 'best', why: '`Samoin` (the same to you) is the natural answer to a wish.', next: 'end' },
+        { fi: 'Kiitos, hyvää viikonloppua myös sinulle!', en: 'Thanks, have a nice weekend you too!', q: 'best', next: 'end' },
+        { fi: 'Ei kiitos.', en: 'No thanks.', q: 'bad', react: 'Öö… okei. Hyvää viikonloppua kuitenkin!', reactEn: 'Um… okay. Have a nice weekend anyway!', why: 'Ei kiitos refuses an offer. To answer a wish, say kiitos, samoin!' },
+      ],
+    },
+    end: {
+      say: 'Moikka!',
+      en: 'Bye!',
+      end: true,
+    },
+  },
+  phrases: [
+    { fi: 'Saisinko kahvin?', en: 'Could I have a coffee?' },
+    { fi: 'Mukaan, kiitos.', en: 'To take away, please.' },
+    { fi: 'Anteeksi, paljonko?', en: 'Sorry, how much?' },
+    { fi: 'Maksan kortilla.', en: 'I’ll pay by card.' },
+    { fi: 'Kiitos, samoin!', en: 'Thanks, you too!' },
+  ],
+};

@@ -1,0 +1,113 @@
+// Situation 6: phoning the health centre. Name first, symptoms clearly, checking the time, formal "te".
+export default {
+  id: 's06',
+  title: 'Phoning the health centre',
+  fi: 'Soitto terveysasemalle',
+  level: 'A2',
+  context: 'health',
+  life: ['newcomer', 'kids'],
+  icon: 'health',
+  units: ['u02', 'u06'],
+  yki: true,
+  partner: { role: 'the nurse', fi: 'Hoitaja', register: 'te', voice: 'A' },
+  setting: 'You have had a fever and a sore throat for three days. You call your health centre (terveysasema) in the morning.',
+  goal: 'Explain your symptoms, get an appointment, and make sure you understood the time.',
+  tips: [
+    'On the phone, say your name first: `Hei, täällä on …` or `Hei, nimeni on …`. Finns get to the point quickly.',
+    'Give the key facts at once: what, since when, how bad. `Minulla on ollut kuumetta kolme päivää.`',
+    'Repeat times and dates back to check them: `Eli torstaina kello 10.15?` This is normal and polite.',
+  ],
+  start: 'answer',
+  turns: {
+    answer: {
+      say: 'Terveysasema, hoitaja Laine, hyvää huomenta.',
+      en: 'Health centre, nurse Laine, good morning.',
+      skills: ['phone', 'greet'],
+      keys: ['nimeni|täällä|olen'],
+      replies: [
+        { fi: 'Huomenta, täällä on {name}. Haluaisin varata ajan lääkärille.', en: 'Good morning, this is {name}. I would like to book an appointment with a doctor.', q: 'best', why: 'Name first, then why you call: exactly how Finns start a phone call.', next: 'what' },
+        { fi: 'Haluaisin varata ajan lääkärille.', en: 'I would like to book an appointment with a doctor.', q: 'ok', issue: 'unclear', why: 'Polite, but on the phone you should say who you are first: Täällä on … or Nimeni on …', next: 'askname' },
+        { fi: 'Hyvää yötä, kiitos.', en: 'Good night, thank you.', q: 'bad', react: 'Anteeksi? Täällä on terveysasema. Miten voin auttaa?', reactEn: 'Sorry? This is the health centre. How can I help?', why: 'The nurse greeted you with hyvää huomenta. Greet back with huomenta, then say your name.' },
+      ],
+    },
+    askname: {
+      say: 'Selvä. Kenen kanssa puhun?',
+      en: 'All right. Who am I speaking with?',
+      skills: ['phone', 'details'],
+      keys: ['nimeni|olen|täällä'],
+      replies: [
+        { fi: 'Anteeksi, nimeni on {name}.', en: 'Sorry, my name is {name}.', q: 'best', next: 'what' },
+        { fi: 'Minä olen sairas.', en: 'I am ill.', q: 'bad', react: 'Ymmärrän, mutta mikä teidän nimenne on?', reactEn: 'I understand, but what is your name?', why: 'Kenen kanssa puhun? asks who you are. Answer with your name.' },
+      ],
+    },
+    what: {
+      say: 'Kyllä. Mikä teillä on hätänä?',
+      en: 'Yes. What seems to be the problem?',
+      skills: ['explain', 'details'],
+      keys: ['kuume|kuumetta', 'kurkku|kurkkua'],
+      replies: [
+        { fi: 'Minulla on ollut kuumetta kolme päivää, ja kurkku on tosi kipeä.', en: 'I have had a fever for three days, and my throat is really sore.', q: 'best', why: 'What, since when and how bad, in one sentence. The nurse can decide at once.', next: 'fever' },
+        { fi: 'Minulla on kuumetta ja kurkku on kipeä.', en: 'I have a fever and my throat is sore.', q: 'ok', issue: 'unclear', why: 'Clear symptoms, but the nurse will need to know since when. Add kolme päivää.', next: 'since' },
+        { fi: 'Minulla on kova nälkä.', en: 'I am very hungry.', q: 'bad', react: 'Nälkä? Onko teillä muita oireita?', reactEn: 'Hungry? Do you have any other symptoms?', why: 'Nälkä means hunger. Fever is kuume (minulla on kuumetta) and a sore throat is kurkku on kipeä.' },
+      ],
+    },
+    since: {
+      say: 'Kuinka kauan oireet ovat jatkuneet?',
+      en: 'How long have the symptoms lasted?',
+      skills: ['details', 'understand'],
+      keys: ['kolme|3', 'päivä|päivää'],
+      replies: [
+        { fi: 'Kolme päivää.', en: 'Three days.', q: 'best', next: 'fever' },
+        { fi: 'Kello kolme.', en: 'At three o’clock.', q: 'bad', react: 'Siis kuinka monta päivää olette ollut sairaana?', reactEn: 'I mean, how many days have you been ill?', why: 'Kuinka kauan asks how long, not what time. Answer with days: kolme päivää.' },
+      ],
+    },
+    fever: {
+      say: 'Kuinka korkea kuume on ollut?',
+      en: 'How high has the fever been?',
+      skills: ['details'],
+      keys: ['39|kolmekymmentäyhdeksän|38|kolmekymmentäkahdeksan'],
+      replies: [
+        { fi: 'Noin 39 astetta.', en: 'About 39 degrees.', q: 'best', why: 'A number is what the nurse needs.', next: 'time' },
+        { fi: 'Se on ollut aika korkea, noin 38 tai 39.', en: 'It has been quite high, about 38 or 39.', q: 'best', next: 'time' },
+        { fi: 'Tosi kuuma.', en: 'Really hot.', q: 'ok', issue: 'unclear', why: 'Understood, but the nurse asked for a number. Say the temperature: noin 39 astetta.', next: 'time' },
+        { fi: 'Kolme päivää.', en: 'Three days.', q: 'bad', react: 'Niin, mutta montako astetta kuumetta on ollut?', reactEn: 'Yes, but how many degrees has the fever been?', why: 'Kuinka korkea asks how high: give the temperature in degrees (astetta).' },
+      ],
+    },
+    time: {
+      say: 'Selvä. Lääkärille on vapaa aika tänään kello 14.30. Sopiiko se?',
+      en: 'All right. There is a free doctor’s appointment today at 14:30. Does that suit you?',
+      skills: ['understand', 'repair'],
+      keys: ['sopii|käy|kello|14'],
+      check: { q: 'When is the appointment?', options: ['Today at 14:30', 'Tomorrow at 14:30', 'Today at 4:30'], answer: 0, explain: '`Tänään` = today. `Kello 14.30` (neljätoista kolmekymmentä) is half past two in the afternoon: Finland uses the 24-hour clock.' },
+      replies: [
+        { fi: 'Sopii hyvin. Eli tänään kello 14.30?', en: 'That suits me well. So today at 14:30?', q: 'best', why: 'Saying yes and repeating the time back to check it: good phone communication.', next: 'confirm' },
+        { fi: 'Kyllä, se sopii. Kiitos.', en: 'Yes, that suits me. Thank you.', q: 'best', next: 'confirm' },
+        { fi: 'Ei, minulla on kuumetta.', en: 'No, I have a fever.', q: 'bad', react: 'Niin, siksi varaan teille ajan. Sopiiko kello 14.30?', reactEn: 'Yes, that is why I am booking you an appointment. Does 14:30 suit you?', why: 'Sopiiko se? asks if the time is good for you. Answer sopii (it suits) or ei sovi (it doesn’t).' },
+      ],
+    },
+    confirm: {
+      say: 'Kyllä, tänään puoli kolme. Ottakaa Kela-kortti mukaan. Tulkaa sisään pääovesta.',
+      en: 'Yes, today at half past two. Bring your Kela card. Please come in through the health centre’s main door.',
+      skills: ['understand', 'greet'],
+      keys: ['kiitos|selvä'],
+      check: { q: 'What should you bring?', options: ['Your Kela card', 'A urine sample', 'Your passport photo'], answer: 0, explain: '`Ottakaa Kela-kortti mukaan` = bring your Kela card with you.' },
+      replies: [
+        { fi: 'Selvä, kiitos paljon. Näkemiin!', en: 'Okay, thank you very much. Goodbye!', q: 'best', why: 'Näkemiin is the polite goodbye; on the phone you may also hear kuulemiin.', next: 'end' },
+        { fi: 'Okei. Moikka moikka!', en: 'Okay. Bye-bye!', q: 'ok', issue: 'register', why: 'Understood, and many Finns do say moikka on the phone, but with a nurse you have just met, kiitos and näkemiin or kuulemiin sound better.', next: 'end' },
+        { fi: 'Puoli kolme? Eli kello 3.30?', en: 'Half three? So at 3:30?', q: 'bad', react: 'Ei, vaan kello 14.30. Puoli kolme tarkoittaa puolta tuntia ennen kolmea.', reactEn: 'No, at 14:30. Half three means half an hour before three.', why: 'In Finnish puoli kolme means half past TWO (half way to three), 14.30. Good that you checked!' },
+      ],
+    },
+    end: {
+      say: 'Kuulemiin, ja parempaa vointia!',
+      en: 'Goodbye, and get well soon!',
+      end: true,
+    },
+  },
+  phrases: [
+    { fi: 'Hei, täällä on …', en: 'Hi, this is … (on the phone)' },
+    { fi: 'Haluaisin varata ajan lääkärille.', en: 'I would like to book a doctor’s appointment.' },
+    { fi: 'Minulla on ollut kuumetta kolme päivää.', en: 'I have had a fever for three days.' },
+    { fi: 'Eli tänään kello 14.30?', en: 'So today at 14:30?' },
+    { fi: 'Kuulemiin!', en: 'Goodbye! (on the phone)' },
+  ],
+};
