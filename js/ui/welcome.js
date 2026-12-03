@@ -26,7 +26,7 @@ export function openWelcome({ onDone }) {
 
   function hello() {
     const voiceNote = h('p.tiny.muted');
-    const checkVoice = () => { voiceNote.textContent = !canSpeakAloud() ? 'This browser cannot speak; try Chrome or Edge for Finnish audio.' : hasFinnishVoice() ? 'A Finnish voice is ready.' : 'No Finnish voice found yet: Microsoft Edge has natural Finnish voices. You can change this later in Settings.'; };
+    const checkVoice = () => { voiceNote.textContent = !canSpeakAloud() ? 'This browser cannot speak; try Microsoft Edge for Finnish audio.' : hasFinnishVoice() ? 'A Finnish voice is ready.' : 'No Finnish voice on this device yet, so Lumi stays silent instead of reading Finnish with an English accent. After you start, the top of the page shows how to add a Finnish voice.'; };
     checkVoice();
     onVoices(checkVoice);
     screen(

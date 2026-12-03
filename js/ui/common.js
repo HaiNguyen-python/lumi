@@ -1,8 +1,8 @@
 /** Shared UI pieces: audio buttons, overlays, toasts, the Finnish keyboard helper, puhekieli notes. */
 import { h } from '../lib/dom.js';
 import { iconSvg, norppaSvg } from '../lib/icons.js';
-import { speak, supported as canSpeakAloud } from '../lib/speech.js';
-import { store } from '../store.js';
+import { speak, supported as canSpeakAloud, voiceStatus } from '../lib/speech.js';
+import { store, save } from '../store.js';
 
 /** A round "play" button that reads Finnish aloud; a second, smaller one plays it slowly. */
 export function audioButtons(text, { big = false, slow = true } = {}) {
@@ -104,3 +104,39 @@ export function bar(value, cls = '') {
 
 export const LEVEL_CLASS = { A1: 'lv-a1', A2: 'lv-a2', B1: 'lv-b1' };
 export const levelTag = (lv) => h(`span.level.${LEVEL_CLASS[lv] || 'lv-a1'}`, lv);
+
+// ------------------------------------------------------------ no Finnish voice on this device
+
+const platform = () => {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  if (/Mac OS X/i.test(ua)) return 'mac';
+  if (/Windows/i.test(ua)) return 'windows';
+  return 'other';
+};
+
+/** How to get a real Finnish voice on this device (steps for the learner). */
+export function voiceSteps() {
+  return {
+    windows: ['Open Windows Settings › Time & language › Speech.', 'Under “Manage voices”, choose Add voices, tick Finnish (suomi) and install it.', 'Close and reopen the browser. Lumi then reads Finnish with Microsoft Heidi. Or open Lumi in Microsoft Edge, which has natural Finnish voices (Noora, Harri).'],
+    mac: ['Open System Settings › Accessibility › Spoken Content › System voice › Manage voices.', 'Add the Finnish voice Satu, then reload Lumi (Safari or Chrome).'],
+    ios: ['Open Settings › Accessibility › Spoken Content › Voices › Finnish, and download Satu.', 'Then reload Lumi.'],
+    android: ['Open Settings › Text-to-speech output › Speech Services by Google › Install voice data › Finnish (suomi).', 'Then reload Lumi in Chrome.'],
+    other: ['Install a Finnish (fi-FI) text-to-speech voice for your system, or open Lumi in Microsoft Edge, which has natural Finnish voices.'],
+  }[platform()];
+}
+
+/** A banner shown while this device has no Finnish voice (null when it has one, or the learner hid it). */
+let voiceBannerHidden = false;
+export function voiceBanner(onChange) {
+  const s = store.state && store.state.settings;
+  if (voiceBannerHidden || !s || s.allowOtherVoice || voiceStatus() !== 'missing') return null;
+  return h('section.voice-banner', { role: 'alert' },
+    h('div.voice-banner-head', h('span', { html: iconSvg('speaker', 22) }), h('b', 'No Finnish voice on this device, so Lumi is not reading Finnish aloud.')),
+    h('p.small', 'This browser would read Finnish with an English accent, which teaches the wrong sounds. Add a real Finnish voice (5 minutes, free):'),
+    h('ol.small', voiceSteps().map((x) => h('li', x))),
+    h('div.row.row--wrap',
+      h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: () => { voiceBannerHidden = true; if (onChange) onChange(); } }, 'Hide for now'),
+      h('button.btn.btn--ghost.btn--small', { type: 'button', onclick: () => { s.allowOtherVoice = true; save(); if (onChange) onChange(); } }, 'Read with another voice anyway (wrong accent)')));
+}

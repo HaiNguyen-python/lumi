@@ -15,7 +15,8 @@ import { openWelcome } from './ui/welcome.js';
 import { tutorPage } from './ui/tutor.js';
 import { situationsPage } from './ui/situations.js';
 import { finishEmailLink, startCloudSync, onAccountChange, checkCloud, account } from './account.js';
-import { toast } from './ui/common.js';
+import { toast, voiceBanner } from './ui/common.js';
+import { onVoices, onNoFinnishVoice, voiceStatus } from './lib/speech.js';
 
 const ROUTES = [
   { id: 'learn', label: 'Learn', fi: 'Opi', icon: 'path', page: learnPage },
@@ -58,6 +59,8 @@ function render() {
   app.className = 'frame';
   app.replaceChildren(nav, main);
   r.page(main, arg);
+  const vb = voiceBanner(render);
+  if (vb) main.prepend(vb);
   main.focus({ preventScroll: true });
 }
 
@@ -77,6 +80,11 @@ async function boot() {
   let signedIn = !!account();
   onAccountChange(() => { const now = !!account(); if (now !== signedIn) { signedIn = now; if (!document.querySelector('.overlay')) render(); } });
   window.addEventListener('hashchange', render);
+  // Voices load late in some browsers: show or hide the "no Finnish voice" banner when they arrive.
+  let vs = voiceStatus();
+  onVoices(() => { const n = voiceStatus(); if (n !== vs) { vs = n; if (!document.querySelector('.overlay')) render(); } });
+  let told = false;
+  onNoFinnishVoice(() => { if (!told) { told = true; toast('No Finnish voice on this device, so audio is off. See the steps at the top of the page or in Settings.', 'speaker'); } });
   onChange(() => { if (!document.querySelector('.overlay')) render(); });
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

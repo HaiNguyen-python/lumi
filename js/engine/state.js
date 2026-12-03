@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS = {
   voice: '',               // voiceURI of the chosen Finnish voice ('' = the best one available)
   rate: 0.95,              // normal speaking rate
   slowRate: 0.65,          // the turtle button
+  allowOtherVoice: false,  // read Finnish with a non-Finnish voice when the device has none (wrong accent)
   autoplay: true,          // read Finnish aloud when an exercise opens
   canListen: true,         // listening exercises (off: "I can't listen right now")
   canSpeak: true,          // speaking exercises (needs a microphone and speech recognition)

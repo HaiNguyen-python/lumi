@@ -2,12 +2,19 @@
  * Finnish voice: the browser's own speech synthesis, always in Finnish (fi-FI).
  *
  * Nothing is sent anywhere by the app. Voice quality depends on the device: Edge has natural Finnish voices
- * (Microsoft Noora, Harri, Selma), Windows has Microsoft Heidi, Chrome has Google suomi, Apple devices have Satu.
- * pickVoice() prefers natural/online voices, then local ones. When no Finnish voice exists, the app says so in
- * Settings and still asks the browser to speak with lang fi-FI (many browsers then fetch one).
+ * (Microsoft Noora, Harri, Selma); Windows has Microsoft Heidi once Finnish speech is added in Windows settings;
+ * Android has Google's Finnish voice; Apple devices have Satu. Desktop Chrome has no Finnish voice of its own: it
+ * uses the Windows / macOS voices. pickVoice() prefers natural/online voices, then local ones.
+ *
+ * Without a Finnish voice a browser reads Finnish with another voice (an English accent), which teaches the wrong
+ * sounds. So the app stays silent instead and explains how to get a Finnish voice (onNoFinnishVoice), unless the
+ * learner chose in Settings to hear another voice anyway (allowOther).
  */
 
-let cfg = { voice: '', rate: 0.95, slowRate: 0.65 };
+let cfg = { voice: '', rate: 0.95, slowRate: 0.65, allowOther: false };
+const missing = new Set();
+/** Called when Finnish should be read but the device has no Finnish voice. */
+export function onNoFinnishVoice(fn) { missing.add(fn); return () => missing.delete(fn); }
 let token = 0;
 let speaking = false;
 const watchers = new Set();
@@ -33,6 +40,24 @@ export function finnishVoices() {
 }
 
 export const hasFinnishVoice = () => finnishVoices().length > 0;
+
+/** 'ready' (a Finnish voice exists), 'missing' (voices are loaded and none is Finnish) or 'unknown' (not loaded yet). */
+export function voiceStatus() {
+  const s = synth();
+  if (!supported()) return 'missing';
+  const all = (s.getVoices && s.getVoices()) || [];
+  if (!all.length) return 'unknown';
+  return all.some(isFinnish) ? 'ready' : 'missing';
+}
+
+/** Wait (up to ms) for the browser to load its voices; some browsers load them late. */
+function voicesLoaded(ms = 1500) {
+  if (voiceStatus() !== 'unknown') return Promise.resolve();
+  return new Promise((resolve) => {
+    const off = onVoices(() => { off(); resolve(); });
+    setTimeout(() => { off(); resolve(); }, ms);
+  });
+}
 
 export function pickVoice(wanted = cfg.voice) {
   const list = finnishVoices();
@@ -63,10 +88,16 @@ export function stop() {
  * (or at once when speech is not available).
  */
 export function speak(text, { slow = false, pitch = 1, rate = null, onend = null } = {}) {
-  return new Promise((resolve) => {
+  const mine0 = ++token;
+  return voicesLoaded().then(() => new Promise((resolve) => {
     const done = () => { if (onend) onend(); resolve(); };
     const t = String(text || '').replace(/___/g, '...').trim();
-    if (!supported() || !t) { done(); return; }
+    if (!supported() || !t || token !== mine0) { done(); return; }
+    if (!pickVoice() && !cfg.allowOther) {
+      for (const fn of [...missing]) { try { fn(); } catch { /* ignore */ } }
+      done();
+      return;
+    }
     stop();
     const mine = ++token;
     const u = new window.SpeechSynthesisUtterance(t);
@@ -80,7 +111,7 @@ export function speak(text, { slow = false, pitch = 1, rate = null, onend = null
     speaking = true;
     tell();
     synth().speak(u);
-  });
+  }));
 }
 
 /** Read a list of lines one after another (listening tasks). Two speakers get different pitches. */

@@ -21,7 +21,7 @@ export function applyLook() {
   root.dataset.size = s ? s.textSize : 'm';
   root.dataset.motion = s && s.reduceMotion ? 'reduce' : 'full';
   if (s) {
-    configureSpeech({ voice: s.voice, rate: s.rate, slowRate: s.slowRate });
+    configureSpeech({ voice: s.voice, rate: s.rate, slowRate: s.slowRate, allowOther: !!s.allowOtherVoice });
     setEffects({ sound: s.sound, motion: !s.reduceMotion });
   }
 }

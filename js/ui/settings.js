@@ -5,7 +5,7 @@ import { canRecognise } from '../lib/mic.js';
 import { GOALS, INTERESTS, DAILY_GOALS } from '../engine/state.js';
 import { store, save, exportJson, importJson, reset } from '../store.js';
 import { applyLook, emitChange } from '../app.js';
-import { ask, toast } from './common.js';
+import { ask, toast, voiceSteps } from './common.js';
 import { accountSection } from './account-ui.js';
 import { account, deleteCloudData } from '../account.js';
 
@@ -43,7 +43,8 @@ export function settingsPage(el) {
     h('section.card.stack', h('h2', 'Finnish voice'),
       canSpeakAloud() ? h('div.stack',
         voices.length ? h('p.small.muted', `${voices.length} Finnish voice${voices.length === 1 ? '' : 's'} found on this device.`)
-          : h('p.note', 'No Finnish voice found yet. Microsoft Edge has natural Finnish voices (Noora, Harri, Selma). On Windows: Settings > Time & language > Speech > Add voices > Suomi. On a Mac: System Settings > Accessibility > Spoken Content > Satu. On Android: Google text-to-speech > Finnish.'),
+          : h('div.note.stack', h('b', 'No Finnish voice on this device, so Lumi does not read Finnish aloud (another voice would give it an English accent).'), h('ol.small', voiceSteps().map((x) => h('li', x)))),
+        h('label.switch', h('input', { type: 'checkbox', checked: s.allowOtherVoice ? true : null, onchange: (e) => { set('allowOtherVoice', e.target.checked); } }), h('span', 'When there is no Finnish voice, read Finnish with another voice anyway (wrong accent)')),
         h('div.row', voiceSel, h('button.btn', { type: 'button', onclick: () => speak('Hyvää päivää! Tervetuloa oppimaan suomea.') }, 'Test')),
         h('label.stack', h('span.small', `Speed: ${Math.round(s.rate * 100)}%`), h('input', { type: 'range', min: 0.6, max: 1.2, step: 0.05, value: s.rate, onchange: (e) => { set('rate', Number(e.target.value)); rerender(); speak('Puhun nyt tällä nopeudella.'); } })),
         toggle('autoplay', 'Read Finnish aloud automatically')) : h('p.note', 'This browser cannot read text aloud. Try Chrome or Edge.')),

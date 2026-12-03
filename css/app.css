@@ -452,3 +452,9 @@ h2 .ic { display: inline-block; vertical-align: -4px; margin-right: 8px; }
   .me-settings { display: inline-flex; }
   .sit-scene { flex-direction: column; }
 }
+
+/* No Finnish voice on this device */
+.voice-banner { max-width: 860px; margin: 18px auto 0; padding: 14px 16px; border-radius: var(--r-l); border: 2px solid var(--reward); background: color-mix(in srgb, var(--reward) 12%, var(--surface)); display: flex; flex-direction: column; gap: 8px; }
+.voice-banner-head { display: flex; gap: 10px; align-items: center; color: var(--reward); }
+.voice-banner-head b { color: var(--text); }
+.voice-banner ol, .note ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
