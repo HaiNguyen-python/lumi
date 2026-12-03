@@ -84,7 +84,7 @@ function outfit(role) {
   if (/barista|cashier|server|waiter|staff|reception|myyjä/.test(r)) return { shirt: '#3b4b5f', trim: '#f08a1c', badge: 'apron' };
   if (/operator|emergency|112/.test(r)) return { shirt: '#24344d', trim: '#d23f63', badge: 'headset' };
   if (/clerk|officer|bank|kela|dvv|interview|teacher|opettaja|boss|supervisor|esihenkilö/.test(r)) return { shirt: '#2f63e0', trim: '#e9eef8', badge: 'collar' };
-  return { shirt: ['#6b4fd8', '#13a27f', '#d23f63', '#f08a1c', '#2f63e0'][hashStr(r) % 5], trim: '#ffffff', badge: '' };
+  return { shirt: ['#0ea5b7', '#13a27f', '#d23f63', '#f08a1c', '#2f63e0'][hashStr(r) % 5], trim: '#ffffff', badge: '' };
 }
 
 /**

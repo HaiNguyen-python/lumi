@@ -22,8 +22,8 @@ export function flakePaths(cx, cy, r) {
 export function markSvg(size = 64, id = 'lm', { square = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512" role="img" aria-label="Lumi">
 <defs>
-<linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23295e"/><stop offset=".62" stop-color="#14245a"/><stop offset="1" stop-color="#0b1a3a"/></linearGradient>
-<linearGradient id="${id}-au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee0a8" stop-opacity="0"/><stop offset=".3" stop-color="#3ee0a8"/><stop offset=".72" stop-color="#8b7bff"/><stop offset="1" stop-color="#8b7bff" stop-opacity="0"/></linearGradient>
+<linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f56c4"/><stop offset=".6" stop-color="#2a84ec"/><stop offset="1" stop-color="#5cb3f8"/></linearGradient>
+<linearGradient id="${id}-au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee0a8" stop-opacity="0"/><stop offset=".3" stop-color="#3ee0a8"/><stop offset=".72" stop-color="#8ff3ff"/><stop offset="1" stop-color="#8ff3ff" stop-opacity="0"/></linearGradient>
 <filter id="${id}-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
 <clipPath id="${id}-clip"><rect width="512" height="512" rx="${square ? 0 : 116}"/></clipPath>
 </defs>

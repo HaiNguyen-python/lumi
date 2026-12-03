@@ -19,12 +19,12 @@ import { sceneryEl } from './scenery.js';
 export function openWelcome({ onDone }) {
   const o = overlay('welcome');
   const box = h('div.welcome-box.stack-l');
-  // The scene: the blue hour over a snowy lake and forest, with falling snow (scenery.js). The questions sit on a sheet of snow
+  // The scene: a bright frosty day over a snowy lake and forest, with falling snow (scenery.js). The questions sit on a sheet of snow
   // (a light panel) with Norppa resting on its top edge.
   const seal = h('div.wl-norppa', { html: norppaSvg('happy', 112) });
   const mood = (m) => { seal.innerHTML = norppaSvg(m, 112); };
   o.el.append(
-    sceneryEl({ theme: 'night', always: true }),
+    sceneryEl({ theme: 'day', always: true }),
     h('div.wl-stage',
       h('header.wl-brand', { html: lockupHtml({ mark: 44, word: 30 }) }),
       h('p.wl-tagline', 'Opi suomea. Finnish for your life in Finland.'),

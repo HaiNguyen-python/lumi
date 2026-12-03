@@ -1,5 +1,6 @@
 /** Shared app services: the clock (with the testing offset), look and feel, and change notifications. */
 import { store } from './store.js';
+import { syncScenery } from './ui/scenery.js';
 import { configureSpeech } from './lib/speech.js';
 import { setEffects } from './lib/effects.js';
 
@@ -18,6 +19,7 @@ export function applyLook() {
   let theme = s ? s.theme : 'night';
   if (theme === 'auto') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
   root.dataset.theme = theme;
+  syncScenery(theme);
   root.dataset.size = s ? s.textSize : 'm';
   root.dataset.motion = s && s.reduceMotion ? 'reduce' : 'full';
   if (s) {

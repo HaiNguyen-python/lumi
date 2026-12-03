@@ -6,11 +6,11 @@
 
 :root {
   --font-ui: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --blue: #2f63e0;
+  --blue: #1f74ec;
   --aurora: #13a27f;
-  --lingon: #d23f63;
-  --cloudberry: #f08a1c;
-  --grape: #6b4fd8;
+  --lingon: #e23d55;
+  --cloudberry: #ff9419;
+  --grape: #0ea5b7; /* järvi (lake) teal; the old name stays */
   --r-s: 8px;
   --r-m: 12px;
   --r-l: 16px;
@@ -21,35 +21,35 @@
 
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #1a2550;
-  --surface: #212e5c;
-  --surface-2: #2b3a6e;
-  --line: #35457c;
-  --line-2: #485b98;
-  --text: #f1f4fb;
-  --text-2: #bcc6e6;
-  --halo: 0 1px 3px rgba(12, 18, 48, .85), 0 0 10px rgba(12, 18, 48, .45);
-  --glass: rgba(26, 37, 80, .9);
-  --accent: #4f7ff0;
-  --accent-deep: #2f5ccc;
+  --bg: #0f2a33;
+  --surface: #15363f;
+  --surface-2: #1c434e;
+  --line: #27525e;
+  --line-2: #376675;
+  --text: #eef7f8;
+  --text-2: #a9c7cd;
+  --halo: 0 1px 3px rgba(5, 24, 30, .85), 0 0 10px rgba(5, 24, 30, .45);
+  --glass: rgba(15, 42, 51, .9);
+  --accent: #3d8bff;
+  --accent-deep: #1f63cc;
   --accent-ink: #ffffff;
-  --accent-text: #8fb0ff;
+  --accent-text: #8cc2ff;
   --ok: #19ad90;
   --ok-deep: #0f7d67;
   --ok-text: #4fd1ae;
-  --ok-bg: #173f4a;
+  --ok-bg: #134a3e;
   --bad: #e0577c;
   --bad-deep: #b23558;
   --bad-text: #ff8aa4;
-  --bad-bg: #44264b;
+  --bad-bg: #4a2230;
   --reward: #f59e4b;
-  --info-bg: #273b78;
-  --shade: 0 16px 40px rgba(6, 10, 32, .5);
+  --info-bg: #16465a;
+  --shade: 0 16px 40px rgba(3, 15, 20, .5);
 }
 
 [data-theme="day"] {
   color-scheme: light;
-  --bg: #eaf3fc;
+  --bg: #eaf5ff;
   --surface: #ffffff;
   --surface-2: #edf3fa;
   --line: #d5e1ee;
@@ -57,11 +57,11 @@
   --halo: 0 0 3px rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .55);
   --glass: rgba(240, 247, 255, .9);
   --text: #171c27;
-  --text-2: #535c6d;
-  --accent: #2f63e0;
-  --accent-deep: #1f47ab;
+  --text-2: #44526a;
+  --accent: #1f6fe5;
+  --accent-deep: #1553b8;
   --accent-ink: #ffffff;
-  --accent-text: #2552c4;
+  --accent-text: #175ccc;
   --ok: #13a27f;
   --ok-deep: #0c7a5f;
   --ok-text: #0b7a62;
@@ -168,7 +168,7 @@ svg { display: block; }
 .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); font-size: .72rem; font-weight: 700; }
 .tag--soft { background: transparent; border: 1px dashed var(--line-2); }
 .tag--star { background: color-mix(in srgb, var(--reward) 20%, transparent); color: var(--reward); }
-.tag--due { background: color-mix(in srgb, var(--grape) 25%, transparent); color: #b9a8ff; }
+.tag--due { background: color-mix(in srgb, var(--grape) 25%, transparent); color: #7fe3ee; }
 [data-theme="day"] .tag--due { color: var(--grape); }
 .level { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: .7rem; font-weight: 800; color: #fff; }
 .lv-a1 { background: var(--aurora); }
@@ -382,19 +382,19 @@ h2 .ic { display: inline-block; vertical-align: -4px; margin-right: 8px; }
 
 /* ------------------------------------------------------------ welcome */
 /* The polar night: sky, aurora, snowdrifts. The questions sit on a sheet of snow with Norppa resting on it. */
-.welcome { overflow-y: auto; background: linear-gradient(180deg, #23295e 0%, #14245a 48%, #0b1a3a 100%); color: #f4f8ff; }
+.welcome { overflow-y: auto; background: linear-gradient(180deg, #3f9cf2 0%, #bfe3fd 70%); color: #ffffff; }
 @keyframes aurora-drift { from { transform: translateX(-6%) skewX(-6deg) scaleY(.9); } to { transform: translateX(6%) skewX(6deg) scaleY(1.1); } }
 .wl-stage { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 18vh; }
 .wl-brand { align-self: stretch; max-width: 980px; margin: 0 auto; width: 100%; display: flex; align-items: center; gap: 12px; color: #f4f8ff; transition: transform .5s var(--ease); }
 .wl-brand svg { display: block; }
 .wl-brand .logo-mark svg { border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
-.wl-tagline { display: none; margin: 10px 0 0; color: #b9d4f2; font-size: 1.05rem; text-align: center; }
+.wl-tagline { display: none; margin: 10px 0 0; color: #ffffff; text-shadow: 0 1px 2px rgba(10, 60, 120, .45); font-size: 1.05rem; text-align: center; }
 .welcome.is-hello .wl-brand { flex-direction: column; justify-content: center; gap: 18px; margin-top: 4vh; }
 .welcome.is-hello .wl-brand .logo-mark svg { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 18px 50px rgba(62, 224, 168, .25), 0 0 0 1px rgba(255,255,255,.2); }
 .welcome.is-hello .wl-brand .logo-word svg { width: 190px; height: 76px; }
 .welcome.is-hello .wl-tagline { display: block; }
 .wl-panel { position: relative; width: 100%; max-width: 560px; margin-top: 92px; padding: 30px 26px 26px; border-radius: 28px;
-  background: #f4f8ff; color: var(--text); box-shadow: 0 30px 80px rgba(3, 8, 30, .55), inset 0 -6px 0 #dce8f8; }
+  background: #f4f8ff; color: var(--text); box-shadow: 0 30px 80px rgba(10, 60, 120, .3), inset 0 -6px 0 #dce8f8; }
 .wl-panel[data-theme="day"] { --surface: #ffffff; --bg: #f4f8ff; }
 .welcome.is-hello .wl-panel { margin-top: 84px; }
 .wl-norppa { position: absolute; top: -78px; right: 30px; width: 112px; height: 112px; }
@@ -539,46 +539,62 @@ h2 .ic { display: inline-block; vertical-align: -4px; margin-right: 8px; }
 .wl-say .audio--slow { width: 42px; height: 42px; }
 
 /* ------------------------------------------------------------ scenery */
-/* The Finnish winter behind the app (js/ui/scenery.js). Day: a frosty sunny day, the low sun over the lake.
-   Night: the blue hour of the polar night, with the moon, a soft aurora and a warm window in the red cottage. */
+/* The Finnish winter behind the app (js/ui/scenery.js), in flat poster colours.
+   Day: a bright frosty day, blue sky, low sun. Night: the pink dusk of kaamos, the aurora coming out. */
 body { background: var(--bg); }
 .scenery { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .scenery > * { position: absolute; inset: 0; }
 .sc-snow { width: 100%; height: 100%; }
-.sc-landwrap { top: auto; height: clamp(190px, 36vh, 400px); }
+.sc-landwrap { top: auto; height: clamp(230px, 44vh, 480px); }
 .sc-landwrap svg { width: 100%; height: 100%; display: block; }
-.sc-ice { fill: none; stroke-width: 3; stroke-linecap: round; }
-.sc-smoke { fill: none; stroke-width: 5; stroke-linecap: round; }
+.sc-ice, .sc-ripple, .sc-track, .sc-plank, .sc-mullion, .sc-logline, .sc-ladder, .sc-runner, .sc-twig, .sc-pole { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-ice { stroke-width: 3; } .sc-ripple { stroke-width: 2; } .sc-track { stroke-width: 2.5; } .sc-plank { stroke-width: 1.5; }
+.sc-mullion { stroke-width: 2; } .sc-logline { stroke-width: 1.5; } .sc-ladder { stroke-width: 2.5; } .sc-runner { stroke-width: 3; }
+.sc-twig { stroke-width: 2.2; } .sc-pole { stroke-width: 3; }
+.sc-smoke circle { transform-box: fill-box; transform-origin: center; animation: sc-smoke 6s ease-in infinite; }
+.sc-smoke circle:nth-child(2) { animation-delay: -2s; } .sc-smoke circle:nth-child(3) { animation-delay: -4s; }
+@keyframes sc-smoke { 0% { transform: translateY(14px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-18px) scale(1.3); opacity: 0; } }
+.sc-flagcloth { transform-box: fill-box; transform-origin: left center; animation: sc-flag 3.2s ease-in-out infinite alternate; }
+@keyframes sc-flag { from { transform: skewY(-3deg) scaleX(.97); } to { transform: skewY(4deg) scaleX(1); } }
+.sc-clouds { animation: sc-clouds 90s ease-in-out infinite alternate; }
+@keyframes sc-clouds { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+[data-motion="reduce"] :is(.sc-smoke circle, .sc-flagcloth, .sc-clouds, .sc-aurora) { animation: none; }
 
-[data-theme="day"] .sc-sky { background: linear-gradient(180deg, #8dc3ef 0%, #bfdff8 36%, #e2f0fc 66%, #fff2e2 100%); }
-[data-theme="day"] .sc-glow { background: radial-gradient(circle at 80% 70%, rgba(255, 236, 196, .95) 0 34px, rgba(255, 220, 160, .45) 36px, transparent 220px); }
-[data-theme="day"] .sc-aurora, [data-theme="day"] .sc-stars { display: none; }
-[data-theme="day"] .sc-fell { fill: #c8dcf0; } [data-theme="day"] .sc-fell2 { fill: #dde9f6; }
-[data-theme="day"] .sc-far { fill: #7895ad; } [data-theme="day"] .sc-farsnow { fill: #f4f8fd; }
-[data-theme="day"] .sc-lake { fill: #e2eefa; } [data-theme="day"] .sc-ice { stroke: #ffffff; }
-[data-theme="day"] .sc-near { fill: #2f5c63; } [data-theme="day"] .sc-nearsnow { fill: #ffffff; }
-[data-theme="day"] .sc-bank { fill: #eef5fd; } [data-theme="day"] .sc-bank2 { fill: #ffffff; }
-[data-theme="day"] .sc-red { fill: #b23a30; } [data-theme="day"] .sc-roof { fill: #6b2a24; } [data-theme="day"] .sc-roofsnow { fill: #ffffff; }
-[data-theme="day"] .sc-window { fill: #ffe3a3; } [data-theme="day"] .sc-smoke { stroke: rgba(255, 255, 255, .8); }
-
-[data-theme="night"] .sc-sky { background: linear-gradient(180deg, #1b2860 0%, #2f4290 40%, #6268b4 70%, #b892c6 100%); }
-[data-theme="night"] .sc-glow { background: radial-gradient(circle at 84% 13%, #fffbe6 0 22px, rgba(255, 249, 225, .3) 24px, transparent 120px); }
-[data-theme="night"] .sc-stars { display: block; bottom: 45%; opacity: .75; background-image:
-  radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 8%, #fff 50%, transparent 51%),
-  radial-gradient(1.2px 1.2px at 41% 26%, #dfe8ff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
-  radial-gradient(1.6px 1.6px at 73% 32%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 92% 34%, #dfe8ff 50%, transparent 51%),
-  radial-gradient(1px 1px at 6% 36%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 66% 6%, #fff 50%, transparent 51%); }
-[data-theme="night"] .sc-aurora { display: block; left: -20%; right: -20%; bottom: auto; height: 50%; top: 0; filter: blur(42px); opacity: .55; mix-blend-mode: screen;
-  background: radial-gradient(55% 34% at 30% 55%, rgba(62, 224, 168, .8), transparent 70%), radial-gradient(42% 28% at 66% 40%, rgba(139, 123, 255, .7), transparent 70%);
+/* Day: pakkaspäivä */
+.scenery[data-theme="day"] .sc-sky { background: linear-gradient(180deg, #3f9cf2 0%, #79c0fa 34%, #bfe3fd 62%, #fff3d6 100%); }
+.scenery[data-theme="day"] .sc-aurora { display: none; }
+.scenery[data-theme="day"] { --sun: #ffd23f; --sunring: rgba(255, 238, 160, .5); --cloud: #ffffff;
+  --fell: #e9f4fd; --fellshade: #c7def3; --tyk: #ffffff; --tykshade: #b9d3ea; --shore: #f4f9fe;
+  --far: #2f7d6d; --near0: #11654f; --near1: #1b7f60; --near2: #0d4f45; --snow: #ffffff;
+  --lake: #cfe8fa; --ice: #f2f9ff; --hole: #1d6fb8; --ripple: #74b6ea;
+  --red: #d23a2f; --trim: #ffffff; --window: #ffe7a6; --door: #8e2a22; --roof: #6e2620; --roofsnow: #ffffff; --smoke: rgba(255, 255, 255, .9);
+  --log: #7a4a2e; --logline: #5b3520; --jetty: #b98352; --plank: #8b5c34; --ladder: #c9d3dc;
+  --bank: #ffffff; --bankshade: #d9e9f7; --track: #c7dcef; --sledmetal: #4a5868; --seat: #e0452f;
+  --birch: #fbfaf5; --birchmark: #2a2a2a; --twig: #6b4f3f; --crown: #a9776a; --pole: #f4f6f8; --flagblue: #1f5fbf; --flagwhite: #ffffff; }
+/* Night: kaamos dusk */
+.scenery[data-theme="night"] .sc-sky { background: linear-gradient(180deg, #0f3f5c 0%, #1f6f8a 30%, #6fa3b0 50%, #f2a08f 72%, #ffcf96 100%); }
+.scenery[data-theme="night"] .sc-aurora { left: -20%; right: -20%; bottom: auto; height: 42%; filter: blur(40px); opacity: .55; mix-blend-mode: screen;
+  background: radial-gradient(55% 30% at 30% 50%, rgba(80, 240, 170, .85), transparent 70%), radial-gradient(40% 24% at 70% 36%, rgba(90, 230, 210, .6), transparent 70%);
   animation: aurora-drift 30s ease-in-out infinite alternate; }
-[data-theme="night"] .sc-fell { fill: #7f8fcb; } [data-theme="night"] .sc-fell2 { fill: #97a7dc; }
-[data-theme="night"] .sc-far { fill: #34437f; } [data-theme="night"] .sc-farsnow { fill: #aebbe8; }
-[data-theme="night"] .sc-lake { fill: #b4c1ec; } [data-theme="night"] .sc-ice { stroke: #dbe3f8; }
-[data-theme="night"] .sc-near { fill: #1c285a; } [data-theme="night"] .sc-nearsnow { fill: #c9d4f3; }
-[data-theme="night"] .sc-bank { fill: #c6d2f1; } [data-theme="night"] .sc-bank2 { fill: #e4eafb; }
-[data-theme="night"] .sc-red { fill: #9c332d; } [data-theme="night"] .sc-roof { fill: #4e1f1c; } [data-theme="night"] .sc-roofsnow { fill: #dbe3f8; }
-[data-theme="night"] .sc-window { fill: #ffcc66; filter: drop-shadow(0 0 6px rgba(255, 196, 90, .95)); } [data-theme="night"] .sc-smoke { stroke: rgba(225, 232, 252, .45); }
-[data-motion="reduce"] .sc-aurora { animation: none; }
+.scenery[data-theme="night"] { --sun: #ff9e5e; --sunring: rgba(255, 170, 110, .45); --cloud: #ffd2c0;
+  --fell: #f7dfe0; --fellshade: #d9a9b8; --tyk: #fff0ee; --tykshade: #d9b0c0; --shore: #f8e7e6;
+  --far: #2a5f63; --near0: #0f3f43; --near1: #17504f; --near2: #0b3236; --snow: #fde9e6;
+  --lake: #e9c9cf; --ice: #fbe6e6; --hole: #1d4f75; --ripple: #5f8fb8;
+  --red: #c2352c; --trim: #fff4ef; --window: #ffc95e; --door: #7a241e; --roof: #561e1a; --roofsnow: #fff0ec; --smoke: rgba(255, 240, 235, .75);
+  --log: #5e3a26; --logline: #43281a; --jetty: #a06f44; --plank: #74492a; --ladder: #e2d6d6;
+  --bank: #fff4f1; --bankshade: #e8cfd6; --track: #e3c4cc; --sledmetal: #3d4752; --seat: #d8432e;
+  --birch: #fff7f2; --birchmark: #2b2326; --twig: #4f3a33; --crown: #8a5560; --pole: #fff2ec; --flagblue: #1f5fbf; --flagwhite: #ffffff; }
+.scenery[data-theme="night"] .sc-window { filter: drop-shadow(0 0 7px rgba(255, 190, 80, .95)); }
+.sc-sundisc { fill: var(--sun); } .sc-sunring { fill: var(--sunring); } .sc-cloud { fill: var(--cloud); }
+.sc-fell { fill: var(--fell); } .sc-fellshade { fill: var(--fellshade); opacity: .55; } .sc-tyk { fill: var(--tyk); } .sc-tykshade { fill: var(--tykshade); }
+.sc-shore { fill: var(--shore); } .sc-far { fill: var(--far); } .sc-near0 { fill: var(--near0); } .sc-near1 { fill: var(--near1); } .sc-near2 { fill: var(--near2); }
+.sc-snowcap { fill: var(--snow); } .sc-crown { fill: var(--crown); opacity: .26; } .sc-lake { fill: var(--lake); } .sc-ice { stroke: var(--ice); } .sc-hole { fill: var(--hole); } .sc-ripple { stroke: var(--ripple); }
+.sc-red { fill: var(--red); } .sc-trim { fill: var(--trim); } .sc-window { fill: var(--window); } .sc-mullion { stroke: var(--trim); } .sc-door { fill: var(--door); }
+.sc-roof { fill: var(--roof); } .sc-roofsnow { fill: var(--roofsnow); } .sc-smoke { fill: var(--smoke); }
+.sc-log { fill: var(--log); } .sc-logline { stroke: var(--logline); } .sc-jetty { fill: var(--jetty); } .sc-plank { stroke: var(--plank); } .sc-ladder { stroke: var(--ladder); }
+.sc-bank { fill: var(--bank); } .sc-bankshade { fill: var(--bankshade); } .sc-track { stroke: var(--track); } .sc-runner { stroke: var(--sledmetal); } .sc-seat { fill: var(--seat); }
+.sc-birch { fill: var(--birch); } .sc-birchmark { fill: var(--birchmark); } .sc-twig { stroke: var(--twig); } .sc-pole { stroke: var(--pole); }
+.sc-flagwhite { fill: var(--flagwhite); } .sc-flagblue { fill: var(--flagblue); }
 
 /* Lessons and dialogs keep a calm, solid page; the mobile tab bar is frosted glass. */
 @media (max-width: 860px) { .rail { background: var(--glass); } }
