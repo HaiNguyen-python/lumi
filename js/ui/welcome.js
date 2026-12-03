@@ -14,17 +14,17 @@ import { units } from '../catalog.js';
 import { overlay, audioButtons } from './common.js';
 import { signInForm } from './account-ui.js';
 import { LIFE } from '../engine/situations.js';
+import { sceneryEl } from './scenery.js';
 
 export function openWelcome({ onDone }) {
   const o = overlay('welcome');
   const box = h('div.welcome-box.stack-l');
-  // The scene: the polar night with the aurora, snowdrifts below. The questions sit on a sheet of snow
+  // The scene: the blue hour over a snowy lake and forest, with falling snow (scenery.js). The questions sit on a sheet of snow
   // (a light panel) with Norppa resting on its top edge.
   const seal = h('div.wl-norppa', { html: norppaSvg('happy', 112) });
   const mood = (m) => { seal.innerHTML = norppaSvg(m, 112); };
   o.el.append(
-    h('div.wl-scene', { 'aria-hidden': 'true' }, h('div.wl-stars'), h('div.wl-aurora'), h('div.wl-aurora.wl-aurora--2'),
-      h('div.wl-drifts', { html: '<svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 120C240 60 420 70 660 104S1080 150 1440 80V220H0z" fill="#b9d4f2"/><path d="M0 170C260 120 520 130 760 156S1180 180 1440 140V220H0z" fill="#f4f8ff"/></svg>' })),
+    sceneryEl({ theme: 'night', always: true }),
     h('div.wl-stage',
       h('header.wl-brand', { html: lockupHtml({ mark: 44, word: 30 }) }),
       h('p.wl-tagline', 'Opi suomea. Finnish for your life in Finland.'),

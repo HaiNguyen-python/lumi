@@ -21,7 +21,7 @@ export const DAILY_GOALS = [
 ];
 
 export const DEFAULT_SETTINGS = {
-  theme: 'night',          // night | day | auto
+  theme: 'day',            // day | night | auto
   sound: true,
   reduceMotion: false,
   textSize: 'm',           // s | m | l

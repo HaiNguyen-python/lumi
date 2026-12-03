@@ -21,13 +21,15 @@
 
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #12161d;
-  --surface: #1a1f28;
-  --surface-2: #232a35;
-  --line: #2d3542;
-  --line-2: #3c4555;
-  --text: #edf0f5;
-  --text-2: #aab2c0;
+  --bg: #1a2550;
+  --surface: #212e5c;
+  --surface-2: #2b3a6e;
+  --line: #35457c;
+  --line-2: #485b98;
+  --text: #f1f4fb;
+  --text-2: #bcc6e6;
+  --halo: 0 1px 3px rgba(12, 18, 48, .85), 0 0 10px rgba(12, 18, 48, .45);
+  --glass: rgba(26, 37, 80, .9);
   --accent: #4f7ff0;
   --accent-deep: #2f5ccc;
   --accent-ink: #ffffff;
@@ -35,23 +37,25 @@
   --ok: #19ad90;
   --ok-deep: #0f7d67;
   --ok-text: #4fd1ae;
-  --ok-bg: #12352f;
+  --ok-bg: #173f4a;
   --bad: #e0577c;
   --bad-deep: #b23558;
   --bad-text: #ff8aa4;
-  --bad-bg: #3d1e29;
+  --bad-bg: #44264b;
   --reward: #f59e4b;
-  --info-bg: #1d2a48;
-  --shade: 0 16px 40px rgba(0, 0, 0, .45);
+  --info-bg: #273b78;
+  --shade: 0 16px 40px rgba(6, 10, 32, .5);
 }
 
 [data-theme="day"] {
   color-scheme: light;
-  --bg: #f3f5f8;
+  --bg: #eaf3fc;
   --surface: #ffffff;
-  --surface-2: #edf0f5;
-  --line: #dde2ea;
-  --line-2: #c6cdd8;
+  --surface-2: #edf3fa;
+  --line: #d5e1ee;
+  --line-2: #bccbdf;
+  --halo: 0 0 3px rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .55);
+  --glass: rgba(240, 247, 255, .9);
   --text: #171c27;
   --text-2: #535c6d;
   --accent: #2f63e0;
@@ -129,8 +133,9 @@ svg { display: block; }
 .icon-btn:hover { background: var(--surface-2); }
 
 /* ------------------------------------------------------------ frame */
+#app { position: relative; z-index: 1; }
 #app.frame { display: grid; grid-template-columns: var(--rail-w) 1fr; min-height: 100vh; }
-.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 18px 14px; border-right: 1px solid var(--line); background: var(--bg); }
+.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 18px 14px; border-right: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; color: var(--text); text-decoration: none; }
 .brand svg { display: block; }
 .brand .logo-mark svg { border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
@@ -141,7 +146,8 @@ svg { display: block; }
 .rail-link.is-on { background: var(--info-bg); color: var(--accent-text); border-color: var(--accent); }
 .dot { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--grape); color: #fff; font-size: .75rem; display: grid; place-items: center; }
 .rail-foot { margin-top: auto; display: flex; align-items: center; gap: 6px; padding: 10px 12px; color: var(--reward); flex-wrap: wrap; }
-.main { min-width: 0; outline: none; }
+.main { min-width: 0; outline: none; text-shadow: var(--halo); }
+.main :is(.card, .plan-card, .btn, .unit-head, .node, .node-start, .tag, .stat-pill, .choice, .tabs, .opt, .dialog, .voice-banner, input, textarea, select, button) { text-shadow: none; }
 .page { max-width: 880px; margin: 0 auto; padding: 32px 24px 120px; }
 
 @media (max-width: 860px) {
@@ -377,23 +383,7 @@ h2 .ic { display: inline-block; vertical-align: -4px; margin-right: 8px; }
 /* ------------------------------------------------------------ welcome */
 /* The polar night: sky, aurora, snowdrifts. The questions sit on a sheet of snow with Norppa resting on it. */
 .welcome { overflow-y: auto; background: linear-gradient(180deg, #23295e 0%, #14245a 48%, #0b1a3a 100%); color: #f4f8ff; }
-.wl-scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-.wl-stars { position: absolute; inset: 0 0 40% 0; background-image:
-  radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 8%, #fff 50%, transparent 51%),
-  radial-gradient(1.2px 1.2px at 41% 26%, #dfe8ff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
-  radial-gradient(1.6px 1.6px at 73% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 86% 9%, #dfe8ff 50%, transparent 51%),
-  radial-gradient(1.2px 1.2px at 93% 31%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 36%, #fff 50%, transparent 51%),
-  radial-gradient(1px 1px at 34% 40%, #dfe8ff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 66% 38%, #fff 50%, transparent 51%);
-  opacity: .8; }
-.wl-aurora { position: absolute; left: -20%; right: -20%; top: 2%; height: 46%; filter: blur(38px); opacity: .7; mix-blend-mode: screen;
-  background: radial-gradient(60% 38% at 30% 60%, rgba(62, 224, 168, .85), transparent 70%), radial-gradient(48% 30% at 68% 42%, rgba(139, 123, 255, .8), transparent 70%);
-  animation: aurora-drift 26s ease-in-out infinite alternate; }
-.wl-aurora--2 { top: 10%; opacity: .45; animation-duration: 34s; animation-direction: alternate-reverse;
-  background: radial-gradient(50% 26% at 55% 55%, rgba(62, 224, 168, .7), transparent 70%), radial-gradient(40% 24% at 20% 40%, rgba(120, 200, 255, .6), transparent 70%); }
 @keyframes aurora-drift { from { transform: translateX(-6%) skewX(-6deg) scaleY(.9); } to { transform: translateX(6%) skewX(6deg) scaleY(1.1); } }
-[data-motion="reduce"] .wl-aurora { animation: none; }
-.wl-drifts { position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; min-height: 120px; }
-.wl-drifts svg { width: 100%; height: 100%; display: block; }
 .wl-stage { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 18vh; }
 .wl-brand { align-self: stretch; max-width: 980px; margin: 0 auto; width: 100%; display: flex; align-items: center; gap: 12px; color: #f4f8ff; transition: transform .5s var(--ease); }
 .wl-brand svg { display: block; }
@@ -547,3 +537,48 @@ h2 .ic { display: inline-block; vertical-align: -4px; margin-right: 8px; }
 .wl-say .audio-pair { display: flex; gap: 8px; align-items: center; flex: none; }
 .wl-say .audio { width: 60px; height: 60px; border-radius: 50%; }
 .wl-say .audio--slow { width: 42px; height: 42px; }
+
+/* ------------------------------------------------------------ scenery */
+/* The Finnish winter behind the app (js/ui/scenery.js). Day: a frosty sunny day, the low sun over the lake.
+   Night: the blue hour of the polar night, with the moon, a soft aurora and a warm window in the red cottage. */
+body { background: var(--bg); }
+.scenery { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scenery > * { position: absolute; inset: 0; }
+.sc-snow { width: 100%; height: 100%; }
+.sc-landwrap { top: auto; height: clamp(190px, 36vh, 400px); }
+.sc-landwrap svg { width: 100%; height: 100%; display: block; }
+.sc-ice { fill: none; stroke-width: 3; stroke-linecap: round; }
+.sc-smoke { fill: none; stroke-width: 5; stroke-linecap: round; }
+
+[data-theme="day"] .sc-sky { background: linear-gradient(180deg, #8dc3ef 0%, #bfdff8 36%, #e2f0fc 66%, #fff2e2 100%); }
+[data-theme="day"] .sc-glow { background: radial-gradient(circle at 80% 70%, rgba(255, 236, 196, .95) 0 34px, rgba(255, 220, 160, .45) 36px, transparent 220px); }
+[data-theme="day"] .sc-aurora, [data-theme="day"] .sc-stars { display: none; }
+[data-theme="day"] .sc-fell { fill: #c8dcf0; } [data-theme="day"] .sc-fell2 { fill: #dde9f6; }
+[data-theme="day"] .sc-far { fill: #7895ad; } [data-theme="day"] .sc-farsnow { fill: #f4f8fd; }
+[data-theme="day"] .sc-lake { fill: #e2eefa; } [data-theme="day"] .sc-ice { stroke: #ffffff; }
+[data-theme="day"] .sc-near { fill: #2f5c63; } [data-theme="day"] .sc-nearsnow { fill: #ffffff; }
+[data-theme="day"] .sc-bank { fill: #eef5fd; } [data-theme="day"] .sc-bank2 { fill: #ffffff; }
+[data-theme="day"] .sc-red { fill: #b23a30; } [data-theme="day"] .sc-roof { fill: #6b2a24; } [data-theme="day"] .sc-roofsnow { fill: #ffffff; }
+[data-theme="day"] .sc-window { fill: #ffe3a3; } [data-theme="day"] .sc-smoke { stroke: rgba(255, 255, 255, .8); }
+
+[data-theme="night"] .sc-sky { background: linear-gradient(180deg, #1b2860 0%, #2f4290 40%, #6268b4 70%, #b892c6 100%); }
+[data-theme="night"] .sc-glow { background: radial-gradient(circle at 84% 13%, #fffbe6 0 22px, rgba(255, 249, 225, .3) 24px, transparent 120px); }
+[data-theme="night"] .sc-stars { display: block; bottom: 45%; opacity: .75; background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 8%, #fff 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 41% 26%, #dfe8ff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
+  radial-gradient(1.6px 1.6px at 73% 32%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 92% 34%, #dfe8ff 50%, transparent 51%),
+  radial-gradient(1px 1px at 6% 36%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 66% 6%, #fff 50%, transparent 51%); }
+[data-theme="night"] .sc-aurora { display: block; left: -20%; right: -20%; bottom: auto; height: 50%; top: 0; filter: blur(42px); opacity: .55; mix-blend-mode: screen;
+  background: radial-gradient(55% 34% at 30% 55%, rgba(62, 224, 168, .8), transparent 70%), radial-gradient(42% 28% at 66% 40%, rgba(139, 123, 255, .7), transparent 70%);
+  animation: aurora-drift 30s ease-in-out infinite alternate; }
+[data-theme="night"] .sc-fell { fill: #7f8fcb; } [data-theme="night"] .sc-fell2 { fill: #97a7dc; }
+[data-theme="night"] .sc-far { fill: #34437f; } [data-theme="night"] .sc-farsnow { fill: #aebbe8; }
+[data-theme="night"] .sc-lake { fill: #b4c1ec; } [data-theme="night"] .sc-ice { stroke: #dbe3f8; }
+[data-theme="night"] .sc-near { fill: #1c285a; } [data-theme="night"] .sc-nearsnow { fill: #c9d4f3; }
+[data-theme="night"] .sc-bank { fill: #c6d2f1; } [data-theme="night"] .sc-bank2 { fill: #e4eafb; }
+[data-theme="night"] .sc-red { fill: #9c332d; } [data-theme="night"] .sc-roof { fill: #4e1f1c; } [data-theme="night"] .sc-roofsnow { fill: #dbe3f8; }
+[data-theme="night"] .sc-window { fill: #ffcc66; filter: drop-shadow(0 0 6px rgba(255, 196, 90, .95)); } [data-theme="night"] .sc-smoke { stroke: rgba(225, 232, 252, .45); }
+[data-motion="reduce"] .sc-aurora { animation: none; }
+
+/* Lessons and dialogs keep a calm, solid page; the mobile tab bar is frosted glass. */
+@media (max-width: 860px) { .rail { background: var(--glass); } }

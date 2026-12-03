@@ -18,6 +18,7 @@ import { tutorPage } from './ui/tutor.js';
 import { situationsPage } from './ui/situations.js';
 import { finishEmailLink, startCloudSync, onAccountChange, checkCloud, account } from './account.js';
 import { toast, voiceBanner } from './ui/common.js';
+import { mountScenery } from './ui/scenery.js';
 import { onVoices, onNoFinnishVoice, voiceStatus, loadClips, hasRecordings } from './lib/speech.js';
 
 const ROUTES = [
@@ -71,6 +72,7 @@ function render() {
 async function boot() {
   load();
   applyLook();
+  mountScenery();
   await Promise.all([loadCatalog(), loadClips()]);
   // Back from an email link (account confirmation or password reset)?
   const link = await finishEmailLink().catch(() => null);
