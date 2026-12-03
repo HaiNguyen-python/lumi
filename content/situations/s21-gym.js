@@ -13,9 +13,9 @@ export default {
   setting: 'The reception of a city sports centre with a gym and a swimming hall in Lahti. You are a student and want to start going to the gym.',
   goal: 'Ask about the monthly card, get the student discount, check the weekend opening hours, and find out how to join a group class.',
   tips: [
-    'Many sports centres sell a monthly card (`kuukausikortti`) and a card for a number of visits (`sarjakortti`, for example 10 visits). Students, the unemployed and pensioners often get a discount (`alennus`): ask, and bring proof such as a student card.',
+    'Many sports centres sell a monthly card (`kuukausikortti`) and a card for a number of visits (`sarjakortti`, for example 10 visits). Prices vary a lot between cities and private gyms. Students, the unemployed and pensioners often get a discount (`alennus`): ask, and bring proof such as a student card.',
     'Ask about a discount simply: `Onko opiskelijoille alennusta?` or `Saako työtön alennusta?`',
-    'Check times by repeating them: `Eli lauantaina kahdeksasta kahdeksaan?` Times like `kahdeksasta kahdeksaan` mean from 8 to 20 (8 pm).',
+    'Check times by repeating them: `Eli lauantaina kahdeksasta kahdeksaan?` In speech, `kahdeksasta kahdeksaan` at a gym means from 8 am to 8 pm; in writing Finns use the 24-hour clock: 8–20.',
   ],
   start: 'hello',
   turns: {
@@ -33,8 +33,8 @@ export default {
       ],
     },
     price: {
-      say: 'Kuukausikortti maksaa 45 euroa. Meillä on myös sarjakortti, kymmenen kertaa 60 euroa.',
-      en: 'A monthly card costs 45 euros. We also have a ten-visit card: ten times for 60 euros.',
+      say: 'Kuukausikortti maksaa 45 euroa. Meillä on myös kymmenen kerran sarjakortti, se maksaa 60 euroa.',
+      en: 'A monthly card costs 45 euros. We also have a ten-visit card, which costs 60 euros.',
       skills: ['understand', 'request'],
       keys: ['alennus|alennusta|alennuksen'],
       check: { q: 'How much is the monthly card?', options: ['€45', '€60', '€54'], answer: 0, explain: '`Kuukausikortti maksaa 45 euroa` (neljäkymmentäviisi). The ten-visit card (`sarjakortti`) is 60 euros.' },
@@ -46,7 +46,7 @@ export default {
       ],
     },
     discount: {
-      say: 'Joo, opiskelijat ja työttömät saa alennusta. Kuukausikortti on silloin 35 euroa. Tarvitsen vaan opiskelijakortin.',
+      say: 'Joo, opiskelijat ja työttömät saa alennusta. Kuukausikortti on silloin 35 euroa. Mä tarviin vaan sun opiskelijakortin.',
       en: 'Yes, students and the unemployed get a discount. The monthly card is then 35 euros. I just need your student card.',
       skills: ['understand', 'details'],
       keys: ['opiskelijakortti|kortti', 'kuukausikortti|otan|ostan|ottaisin'],
@@ -58,7 +58,7 @@ export default {
       ],
     },
     more: {
-      say: 'Kiitti. Tässä on sun kortti. Onko muuta?',
+      say: 'Kiitti. Tässä on sun kortti. Oliko muuta?',
       en: 'Thanks. Here’s your card. Anything else?',
       skills: ['request'],
       keys: ['auki|aukeaa|ryhmä|tunti|tunteja'],
@@ -81,8 +81,8 @@ export default {
       ],
     },
     classes: {
-      say: 'Joo. Meillä on myös ryhmäliikuntaa, esimerkiksi joogaa ja zumbaa. Ne kuuluu kuukausikorttiin.',
-      en: 'Yes. We also have group classes, for example yoga and zumba. They are included in the monthly card.',
+      say: 'Meillä on myös ryhmäliikuntaa, esimerkiksi joogaa ja zumbaa. Ne kuuluu kuukausikorttiin.',
+      en: 'We also have group classes, for example yoga and zumba. They are included in the monthly card.',
       skills: ['understand', 'request'],
       polite: true,
       keys: ['jooga|zumba|tunti|tunnille'],

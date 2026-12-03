@@ -3,7 +3,7 @@ export default {
   id: 'b1',
   level: 'B1',
   title: 'YKI B1 practice (keskitaso)',
-  intro: 'Practice in the style of the YKI intermediate level (aiming at level 3, the level often needed for citizenship): longer notices, news and job ads, announcements and conversations, a formal complaint and an opinion text, and speaking about opinions and problems. This is our own practice material, not official exam material.',
+  intro: 'Practice in the style of the YKI intermediate level (aiming at level 3, the level often needed for citizenship): longer notices, news and job ads, announcements and conversations, the three writing types of the test (a formal complaint, an opinion text and an informal message), and speaking: giving opinions, handling a problem and telling about past events. This is our own practice material, not official exam material.',
   tasks: [
     // ------------------------------------------------------------ reading
     {
@@ -30,7 +30,7 @@ export default {
       id: 'b1-r2', skill: 'reading', title: 'Tiedote: jätekatos uudistuu',
       instruction: 'Lue taloyhtiön tiedote ja vastaa kysymyksiin.',
       instructionEn: "Read the housing company's notice and answer the questions.",
-      text: 'Hyvät asukkaat,\n\ntaloyhtiön jätekatos uudistetaan 6.–17. toukokuuta. Remontin aikana jäteastiat siirretään väliaikaisesti parkkipaikan päätyyn B-talon viereen. Tämän vuoksi autopaikat 1–4 eivät ole käytössä. Näiden paikkojen haltijat voivat pysäköidä vierasparkkiin remontin ajan. Pahoittelemme remontista aiheutuvaa haittaa.\n\nUuteen jätekatokseen tulee sekajätteen, biojätteen ja paperin lisäksi astiat myös muovipakkauksille, lasille ja metallille. Toivomme, että kaikki asukkaat lajittelevat jätteensä huolellisesti, sillä sekajätteen tyhjentäminen on taloyhtiölle kallista. Lajitteluohjeet jaetaan jokaiseen asuntoon toukokuun aikana.\n\nMuistutamme, että jätekatokseen ei saa jättää huonekaluja, sähkölaitteita tai vaarallisia jätteitä, kuten maaleja ja paristoja. Ne pitää viedä itse kierrätyskeskukseen tai jäteasemalle.\n\nTaloyhtiö järjestää pihatalkoot lauantaina 25.5. kello 10 alkaen. Silloin pihalle tuodaan jätelava, jolle voi viedä myös vanhoja huonekaluja. Talkoiden jälkeen hallitus tarjoaa kahvia ja makkaraa. Kaikki asukkaat, myös lapset, ovat tervetulleita mukaan!\n\nYstävällisin terveisin\nTaloyhtiön hallitus',
+      text: 'Hyvät asukkaat,\n\ntaloyhtiön jätekatos uudistetaan 6.–17. toukokuuta. Remontin aikana jäteastiat siirretään väliaikaisesti parkkipaikan päätyyn B-talon viereen. Tämän vuoksi autopaikat 1–4 eivät ole käytössä. Näiden paikkojen haltijat voivat pysäköidä vierasparkkiin remontin ajan. Pahoittelemme remontista aiheutuvaa haittaa.\n\nUudessa jätekatoksessa on sekajäte-, bio- ja paperiastioiden lisäksi omat astiat myös muovipakkauksille, kartongille, lasille ja metallille. Toivomme, että kaikki asukkaat lajittelevat jätteensä huolellisesti, sillä sekajätteen tyhjentäminen on taloyhtiölle kallista. Lajitteluohjeet jaetaan jokaiseen asuntoon toukokuun aikana.\n\nMuistutamme, että jätekatokseen ei saa jättää huonekaluja, sähkölaitteita tai vaarallisia jätteitä, kuten maaleja ja paristoja. Ne pitää viedä itse kierrätyskeskukseen tai jäteasemalle.\n\nTaloyhtiö järjestää pihatalkoot lauantaina 25.5. kello 10 alkaen. Silloin pihalle tuodaan jätelava, jolle voi viedä myös vanhoja huonekaluja. Talkoiden jälkeen hallitus tarjoaa kahvia ja makkaraa. Kaikki asukkaat, myös lapset, ovat tervetulleita mukaan!\n\nYstävällisin terveisin\nTaloyhtiön hallitus',
       questions: [
         { q: 'Missä jäteastiat ovat remontin aikana?', qEn: 'Where are the waste bins during the renovation?',
           options: ['Vierasparkissa', 'Parkkipaikan päädyssä B-talon vieressä', 'Vanhassa jätekatoksessa'], answer: 1,
@@ -103,7 +103,7 @@ export default {
         { who: 'B', fi: 'Päivää. Selkäni on ollut kipeä jo kolme viikkoa. Kipu alkoi, kun nostin töissä raskaan laatikon.' },
         { who: 'A', fi: 'Vai niin. Millaista työtä teette?' },
         { who: 'B', fi: 'Olen varastotyöntekijä. Olen käynyt koko ajan töissä, mutta kipu pahenee aina iltaa kohti, enkä nuku kunnolla.' },
-        { who: 'A', fi: 'Selän lihakset ovat hyvin jännittyneet, mutta mitään vakavaa en löydä. Kirjoitan teille viikon sairausloman ja reseptin kipulääkkeeseen. Lisäksi saatte lähetteen fysioterapeutille.' },
+        { who: 'A', fi: 'Selän lihakset ovat hyvin jännittyneet, mutta mitään vakavaa en löydä. Kirjoitan teille viikon sairausloman ja reseptin kipulääkettä varten. Lisäksi saatte lähetteen fysioterapeutille.' },
         { who: 'B', fi: 'Pitäisikö minun sitten levätä koko ajan?' },
         { who: 'A', fi: 'Ei, päinvastoin. Kevyt liikunta, esimerkiksi kävely, auttaa parhaiten. Jos kipu ei helpota kahdessa viikossa, varatkaa uusi aika.' },
       ],
@@ -113,7 +113,7 @@ export default {
           explain: '"Kipu alkoi, kun nostin töissä raskaan laatikon" (the pain started when I lifted a heavy box at work).' },
         { q: 'Mitä lääkäri antaa potilaalle?', qEn: 'What does the doctor give the patient?',
           options: ['Kahden viikon sairausloman ja reseptin', 'Pelkän reseptin ja ohjeen levätä kotona', 'Viikon sairausloman, reseptin ja lähetteen fysioterapeutille'], answer: 2,
-          explain: '"Kirjoitan teille viikon sairausloman ja reseptin kipulääkkeeseen. Lisäksi saatte lähetteen fysioterapeutille."' },
+          explain: '"Kirjoitan teille viikon sairausloman ja reseptin kipulääkettä varten. Lisäksi saatte lähetteen fysioterapeutille." Two weeks is only mentioned for when to book a new appointment.' },
         { q: 'Mitä lääkäri neuvoo?', qEn: 'What does the doctor advise?',
           options: ['Liikkumaan kevyesti, esimerkiksi kävelemään', 'Lepäämään koko ajan', 'Palaamaan heti töihin'], answer: 0,
           explain: '"Ei, päinvastoin. Kevyt liikunta, esimerkiksi kävely, auttaa parhaiten" (light exercise such as walking helps best).' },
@@ -127,7 +127,7 @@ export default {
       instruction: 'Kuuntele kahden ystävän keskustelu ja vastaa kysymyksiin. Voit kuunnella kaksi kertaa.',
       instructionEn: 'Listen to two friends talking (in everyday spoken Finnish) and answer the questions. You can listen twice.',
       script: [
-        { who: 'A', fi: 'Moi Sanna! Mitä sulle kuuluu? Sä näytät väsyneeltä.' },
+        { who: 'A', fi: 'Moi Sami! Mitä sulle kuuluu? Sä näytät väsyneeltä.' },
         { who: 'B', fi: 'No, mä en oo nukkunut kunnolla. Meidän yläkerran naapurit remontoi kylpyhuonetta, ja poraaminen alkaa joka aamu jo seitsemältä.' },
         { who: 'A', fi: 'Seitsemältä? Eikö teidän taloyhtiössä oo sääntöjä? Meillä remonttia saa tehdä arkisin vasta kahdeksasta alkaen.' },
         { who: 'B', fi: 'Niin meilläkin. Mä puhuin naapurin kanssa eilen, mutta se sanoi, että remonttifirma päättää aikataulun.' },
@@ -137,15 +137,15 @@ export default {
         { who: 'B', fi: 'Kiitti, ehkä mä tuunkin!' },
       ],
       questions: [
-        { q: 'Miksi Sanna on väsynyt?', qEn: 'Why is Sanna tired?',
+        { q: 'Miksi Sami on väsynyt?', qEn: 'Why is Sami tired?',
           options: ['Hän tekee itse remonttia.', 'Naapurin remontti alkaa aikaisin aamulla.', 'Hän on tehnyt paljon ylitöitä.'], answer: 1,
-          explain: 'Sanna says the neighbours are renovating and "poraaminen alkaa joka aamu jo seitsemältä" (the drilling starts at seven every morning).' },
-        { q: 'Mitä naapuri sanoi Sannalle?', qEn: 'What did the neighbour tell Sanna?',
+          explain: 'Sami says the neighbours are renovating and "poraaminen alkaa joka aamu jo seitsemältä" (the drilling starts at seven every morning).' },
+        { q: 'Mitä naapuri sanoi Samille?', qEn: 'What did the neighbour tell Sami?',
           options: ['Remonttifirma päättää aikataulun.', 'Remontti loppuu huomenna.', 'Remonttia tehdään vain viikonloppuisin.'], answer: 0,
           explain: '"Se sanoi, että remonttifirma päättää aikataulun" (he said the renovation company decides the schedule).' },
-        { q: 'Mitä Sanna aikoo tehdä?', qEn: 'What is Sanna going to do?',
+        { q: 'Mitä Sami aikoo tehdä?', qEn: 'What is Sami going to do?',
           options: ['Soittaa remonttifirmaan', 'Muuttaa ystävänsä luo kolmeksi viikoksi', 'Kirjoittaa isännöitsijälle'], answer: 2,
-          explain: '"Mä kirjoitan isännöitsijälle tänään sähköpostia" (I will email the property manager today). She may only visit her friend at the weekend.' },
+          explain: '"Mä kirjoitan isännöitsijälle tänään sähköpostia" (I will email the property manager today). He may only come to sleep at his friend’s at the weekend.' },
         { q: 'Kuinka kauan remontti vielä kestää?', qEn: 'How much longer will the renovation last?',
           options: ['Kolme viikkoa', 'Viikonlopun yli', 'Kolme kuukautta'], answer: 0,
           explain: '"Remontti kestää vielä kolme viikkoa" (the renovation lasts three more weeks).' },
@@ -165,7 +165,7 @@ export default {
         { label: 'What you want', any: ['pyydän', 'haluaisin', 'haluan', 'toivon', 'voisitte', 'voisitteko', 'palaut', 'hyvit', 'uuden', 'uusi', 'vaihto', 'vaihta', 'rahat takaisin', 'korvau', 'korvaa'] },
         { label: 'Formal closing', any: ['ystävällisin terveisin', 'terveisin', 'kunnioittaen', 'kiittäen'] },
       ],
-      model: 'Hyvä asiakaspalvelu,\n\ntilasin verkkokaupastanne kahvinkeittimen 3. maaliskuuta (tilausnumero 45821). Paketti saapui vasta eilen, vaikka toimitusajaksi luvattiin kolme arkipäivää. Kun avasin paketin, huomasin, että keittimen lasikannu oli rikki ja laitteen kyljessä oli syvä naarmu. Pakkaus oli ilmeisesti vaurioitunut kuljetuksen aikana.\n\nPyydän, että lähetätte minulle uuden kahvinkeittimen mahdollisimman pian. Jos se ei ole mahdollista, haluaisin saada rahat takaisin. Liitän viestiin kuvat rikkinäisestä kannusta. Kertokaa myös, miten voin palauttaa viallisen laitteen.\n\nYstävällisin terveisin\nElena Petrova',
+      model: 'Hyvä asiakaspalvelu\n\nTilasin verkkokaupastanne kahvinkeittimen 3. maaliskuuta (tilausnumero 45821). Paketti saapui vasta eilen, vaikka toimitusajaksi luvattiin kolme arkipäivää. Kun avasin paketin, huomasin, että keittimen lasikannu oli rikki ja laitteen kyljessä oli syvä naarmu. Pakkaus oli ilmeisesti vaurioitunut kuljetuksen aikana.\n\nPyydän, että lähetätte minulle uuden kahvinkeittimen mahdollisimman pian. Jos se ei ole mahdollista, haluaisin saada rahat takaisin. Liitän viestiin kuvat rikkinäisestä kannusta. Kertokaa myös, miten voin palauttaa viallisen laitteen.\n\nYstävällisin terveisin\nElena Petrova',
     },
     {
       id: 'b1-w2', skill: 'writing', title: 'Mielipidekirjoitus: kävelykatu',
@@ -179,6 +179,20 @@ export default {
         { label: 'Conclusion', any: ['lopuksi', 'siksi', 'yhteenveto', 'näin ollen', 'joten', 'toivon', 'pitäisi', 'kannattaa', 'kaiken kaikkiaan', 'ehdotan'] },
       ],
       model: 'Kävelykatu tekisi keskustasta viihtyisämmän\n\nOlen sitä mieltä, että pääkadun muuttaminen kävelykaduksi on hyvä ajatus. Nykyään keskustassa ei ole mukava kävellä lasten kanssa, koska siellä on paljon liikennettä, melua ja pakokaasuja. Ilman autoja kadulle voisi tuoda penkkejä, puita ja kahviloiden terasseja.\n\nToisaalta ymmärrän, että osa kauppiaista pelkää asiakkaiden vähenevän, jos autolla ei pääse oven eteen. Myös vanhusten ja liikuntarajoitteisten pitää päästä keskustaan helposti. Siksi kaupungin pitäisi rakentaa lähelle lisää pysäköintipaikkoja ja parantaa bussiyhteyksiä.\n\nKaiken kaikkiaan kävelykatu olisi mielestäni hyvä ratkaisu. Toivon, että päättäjät uskaltavat kokeilla kävelykatua ainakin yhden kesän ajan.\n\nKeskustan asukas',
+    },
+    {
+      id: 'b1-w3', skill: 'writing', title: 'Viesti ystävälle',
+      instruction: 'Ystäväsi muutti toiseen kaupunkiin. Kirjoita hänelle viesti. Kerro, mitä olet tehnyt viime aikoina. Kysy, miten hän on viihtynyt uudessa kaupungissa. Ehdota, milloin voisitte nähdä.',
+      instructionEn: 'Your friend has moved to another town. Write them a message: tell what you have been doing lately, ask how they like their new town, and suggest when you could meet. (The YKI intermediate writing test has an informal message, a formal message and an opinion text.)',
+      minWords: 60, maxWords: 120,
+      mustInclude: [
+        { label: 'Greeting', any: ['hei', 'moi', 'moikka', 'heippa', 'terve', 'hyvä', 'rakas'] },
+        { label: 'What you have been doing', any: ['olen', 'olin', 'kävin', 'aloitin', 'tein', 'teen', 'muutin', 'sain', 'viime', 'nykyään', 'tällä hetkellä', 'syksyllä', 'kesällä', 'keväällä', 'talvella'] },
+        { label: 'Ask how they are', any: ['miten', 'mitä', 'millainen', 'millaista', 'oletko', 'onko', 'viihdy', 'kuuluu'] },
+        { label: 'Suggest meeting', any: ['voisimme', 'voisimmeko', 'voisitko', 'tavata', 'tavataan', 'nähdä', 'nähdään', 'käymään', 'kylään', 'ehdotan', 'sopisiko', 'sopiiko', 'tulisitko', 'tule'] },
+        { label: 'Closing', any: ['terveisin', 'terkuin', 'halein', 'nähdään', 'moikka', 'moi', 'hei hei', 'kirjoittele', 'soittele'] },
+      ],
+      model: 'Hei Liisa!\n\nKiitos viestistäsi! Täällä kaikki on hyvin. Aloitin elokuussa uudessa työpaikassa päiväkodissa. Työ on mukavaa, mutta vähän raskasta, koska lapsia on paljon. Lisäksi kävin syksyllä suomen kielen kurssilla, ja nyt uskallan puhua työkavereiden kanssa enemmän.\n\nMiten sinä olet viihtynyt Oulussa? Oletko jo löytänyt uusia ystäviä?\n\nOlisi kiva nähdä pitkästä aikaa. Tulen jouluna Ouluun tapaamaan serkkuani. Voisimmeko silloin mennä yhdessä kahville? Kerro, mikä päivä sinulle sopisi.\n\nTerveisin\nMinh',
     },
 
     // ------------------------------------------------------------ speaking
@@ -197,6 +211,14 @@ export default {
       prepSec: 45, speakSec: 75,
       keywords: ['huone', 'kylmä', 'patteri|lämmitys|lämpö|lämmin', 'soitin|soitimme|ilmoitin', 'melu', 'nukkua', 'valitettavasti', 'hyvitys'],
       model: 'Hyvää huomenta. Yövyin huoneessa 214 viime yönä. Valitettavasti huone oli todella kylmä, koska patteri ei toiminut. Soitin vastaanottoon illalla, mutta kukaan ei tullut korjaamaan sitä. Lisäksi käytävällä oli kovaa melua puoleenyöhön asti, joten en pystynyt nukkumaan kunnolla. Ymmärrän, että tällaista voi sattua, mutta olen todella pettynyt. Voisitteko harkita jonkinlaista hyvitystä, esimerkiksi alennusta huoneen hinnasta? Kiitos.',
+    },
+    {
+      id: 'b1-s3', skill: 'speaking', title: 'Kertominen: ensimmäinen viikko Suomessa',
+      instruction: 'Kerro, millainen oli ensimmäinen viikkosi Suomessa. Mitä teit? Mikä oli helppoa tai vaikeaa? Mitä opit?',
+      instructionEn: 'Tell what your first week in Finland was like: what you did, what was easy or difficult, and what you learned. (Narrating past events in the past tense is a typical YKI speaking task.)',
+      prepSec: 45, speakSec: 75,
+      keywords: ['muutin|tulin', 'ensimmäinen|ensimmäisellä', 'kylmä|pimeä|talvi', 'vaikea|vaikeinta', 'koska', 'opin', 'nyt'],
+      model: 'Muutin Suomeen kolme vuotta sitten tammikuussa. Ensimmäisellä viikolla oli todella kylmää ja pimeää, ja olin aika väsynyt. Kävin heti Digi- ja väestötietovirastossa ja sain henkilötunnuksen. Sen jälkeen avasin pankkitilin, mutta verkkopankkitunnusten saaminen kesti melkein kuukauden. Vaikeinta oli, että en ymmärtänyt kaupassa mitään, koska kaikki puhuivat niin nopeasti. Toisaalta ihmiset olivat ystävällisiä ja auttoivat minua. Ensimmäisellä viikolla opin, että Suomessa ollaan ajoissa ja että talvella kannattaa pukeutua lämpimästi. Nyt viihdyn täällä tosi hyvin.',
     },
   ],
 };

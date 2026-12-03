@@ -3,7 +3,7 @@ export default {
   id: 'a2',
   level: 'A2',
   title: 'YKI A2 practice (perustaso)',
-  intro: 'Practice in the style of the YKI basic level (aiming at level 2): short everyday texts, messages and announcements, simple messages to write and everyday situations to speak in. This is our own practice material, not official exam material.',
+  intro: 'Practice in the style of the YKI basic level (aiming at level 2): short everyday texts, messages and announcements, an informal and a formal message to write, everyday situations to speak in and a short story about your own life. This is our own practice material, not official exam material.',
   tasks: [
     // ------------------------------------------------------------ reading
     {
@@ -44,7 +44,7 @@ export default {
       id: 'a2-r3', skill: 'reading', title: 'Sähköposti työkaverilta',
       instruction: 'Lue sähköposti ja vastaa kysymyksiin.',
       instructionEn: 'Read the email and answer the questions.',
-      text: 'Hei Ahmed!\n\nVoisitko vaihtaa työvuoroa kanssani ensi viikolla? Minulla on lauantaina aamuvuoro kello 7–15, mutta tyttäreni täyttää silloin viisi vuotta. Hänen juhlansa ovat iltapäivällä. Sinulla on sunnuntaina iltavuoro, eikö niin? Voin tehdä sen sinun puolestasi, jos sinä teet minun lauantain vuoroni.\n\nEsimies sanoi, että vaihto sopii, kunhan kerromme siitä hänelle torstaihin mennessä. Vastaa minulle mahdollisimman pian, niin voin suunnitella juhlia rauhassa.\n\nKiitos jo etukäteen!\nSanna',
+      text: 'Hei Ahmed!\n\nVoisitko vaihtaa työvuoroa kanssani ensi viikolla? Minulla on lauantaina aamuvuoro kello 7–15, mutta tyttäreni täyttää silloin viisi vuotta. Hänen juhlansa ovat iltapäivällä. Sinulla on sunnuntaina iltavuoro, eikö niin? Voin tehdä sen sinun puolestasi, jos sinä teet minun lauantaivuoroni.\n\nEsihenkilö sanoi, että vaihto sopii, kunhan kerromme siitä hänelle torstaihin mennessä. Vastaa minulle mahdollisimman pian, niin voin suunnitella juhlia rauhassa.\n\nKiitos jo etukäteen!\nSanna',
       questions: [
         { q: 'Miksi Sanna haluaa vaihtaa vuoroa?', qEn: 'Why does Sanna want to swap shifts?',
           options: ['Hän on sairas.', 'Hänen tyttärellään on syntymäpäivät.', 'Hän lähtee matkalle.'], answer: 1,
@@ -52,9 +52,9 @@ export default {
         { q: 'Minkä vuoron Sanna tekisi Ahmedin puolesta?', qEn: 'Which shift would Sanna do for Ahmed?',
           options: ['Sunnuntain iltavuoron', 'Lauantain aamuvuoron', 'Torstain aamuvuoron'], answer: 0,
           explain: '"Sinulla on sunnuntaina iltavuoro ... Voin tehdä sen sinun puolestasi" (you have the Sunday evening shift, I can do it for you).' },
-        { q: 'Mihin mennessä esimiehelle pitää kertoa vaihdosta?', qEn: 'By when must they tell the supervisor about the swap?',
+        { q: 'Mihin mennessä esihenkilölle pitää kertoa vaihdosta?', qEn: 'By when must they tell the supervisor about the swap?',
           options: ['Lauantaihin mennessä', 'Sunnuntaihin mennessä', 'Torstaihin mennessä'], answer: 2,
-          explain: '"Kunhan kerromme siitä hänelle torstaihin mennessä" (as long as we tell the supervisor by Thursday).' },
+          explain: '"Kunhan kerromme siitä hänelle torstaihin mennessä" (as long as we tell the supervisor by Thursday). Esihenkilö (older word: esimies) = supervisor. Saturday is the shift itself, Sunday is the shift Sanna would do.' },
       ],
     },
 
@@ -156,7 +156,7 @@ export default {
         { label: 'When you are at home', any: ['kotona', 'paikalla', 'avaime', 'avain', 'yleisavai', 'sopii', 'kello', 'klo', 'jälkeen', 'aamupäiv', 'iltapäiv'] },
         { label: 'Formal closing', any: ['ystävällisin', 'terveisin', 'kiitos', 'kiittäen'] },
       ],
-      model: 'Hyvä vastaanottaja,\n\nasuntoni keittiön hana vuotaa. Ongelma alkoi eilen illalla. Hanasta tippuu vettä koko ajan, ja kaapin alla on märkää. Voisitteko lähettää huoltomiehen korjaamaan hanan? Olen kotona tiistaina ja keskiviikkona kello 15 jälkeen. Jos en ole kotona, huoltomies voi käyttää yleisavainta.\n\nYstävällisin terveisin\nAli Hassan\nKoivukuja 3 B 12\npuh. 040 765 4321',
+      model: 'Hyvä vastaanottaja\n\nAsuntoni keittiön hana vuotaa. Ongelma alkoi eilen illalla. Hanasta tippuu vettä koko ajan, ja kaapin alla on märkää. Voisitteko lähettää huoltomiehen korjaamaan hanan? Olen kotona tiistaina ja keskiviikkona kello 15 jälkeen. Jos en ole kotona, huoltomies voi käyttää yleisavainta.\n\nYstävällisin terveisin\nAli Hassan\nKoivukuja 3 B 12\npuh. 040 765 4321',
     },
 
     // ------------------------------------------------------------ speaking
@@ -175,6 +175,14 @@ export default {
       prepSec: 20, speakSec: 30,
       keywords: ['ostin', 'eilen', 'kengät', 'liian', 'pienet', 'vaihtaa', 'isompi', 'kuitti'],
       model: 'Hei! Ostin nämä kengät eilen, mutta ne ovat liian pienet. Voinko vaihtaa ne isompiin? Tarvitsen koon 42. Tässä on kuitti. Kiitos!',
+    },
+    {
+      id: 'a2-s3', skill: 'speaking', title: 'Kertominen: viikonloppu',
+      instruction: 'Kerro, mitä teit viime viikonloppuna. Mitä teit lauantaina ja sunnuntaina? Kenen kanssa olit? Millainen viikonloppu oli?',
+      instructionEn: 'Tell what you did last weekend: what you did on Saturday and Sunday, who you were with, and what the weekend was like. (In the YKI speaking test you also tell about your own life, in the past tense.)',
+      prepSec: 30, speakSec: 45,
+      keywords: ['viikonloppu|lauantai|sunnuntai', 'kävin|menin', 'kanssa', 'söimme|söin|syötiin', 'oli', 'kotona'],
+      model: 'Viime viikonloppuna oli kaunis sää. Lauantaiaamuna kävin kaupassa ja siivosin kotona. Iltapäivällä menin ystäväni kanssa uimahalliin. Illalla söimme yhdessä pizzaa ja katsoimme elokuvan. Sunnuntaina nukuin pitkään, ja sitten soitin äidilleni. Viikonloppu oli rauhallinen ja mukava.',
     },
   ],
 };

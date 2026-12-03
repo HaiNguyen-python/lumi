@@ -28,7 +28,7 @@ export default {
       replies: [
         { fi: 'Moi! Joo, olen. Muutin tänne pari viikkoa sitten.', en: 'Hi! Yes, I am. I moved here a couple of weeks ago.', q: 'best', why: 'A greeting, a yes, and one small detail: a good start.', next: 'name' },
         { fi: 'Hei! Kyllä, asun tässä kolmannessa kerroksessa.', en: 'Hi! Yes, I live here on the third floor.', q: 'best', next: 'name' },
-        { fi: 'Hyvää päivää. Kyllä, minä olen.', en: 'Good day. Yes, I am.', q: 'ok', issue: 'register', why: 'Polite, but hyvää päivää sounds a bit stiff between neighbours. Moi or hei is normal, even with older people.', next: 'name' },
+        { fi: 'Hyvää päivää. Kyllä, olen.', en: 'Good day. Yes, I am.', q: 'ok', issue: 'register', why: 'Polite, but hyvää päivää sounds a bit stiff between neighbours. Moi or hei is normal, even with older people.', next: 'name' },
         { fi: 'Moi! Ei, en ole varma.', en: 'Hi! No, I’m not sure.', q: 'bad', react: 'Ai? Etkö sä asukaan tässä talossa?', reactEn: 'Oh? Don’t you live in this building, then?', why: 'Varmaan means “probably”: the neighbour guesses you are the new one. Answer: Joo, olen.' },
       ],
     },
@@ -36,7 +36,7 @@ export default {
       say: 'Kiva! Mä oon Pirjo, asun tossa vieressä.',
       en: 'Nice! I’m Pirjo, I live right next door.',
       skills: ['greet', 'details'],
-      keys: ['olen|nimeni'],
+      keys: ['olen|oon|nimeni|nimi'],
       replies: [
         { fi: 'Hauska tutustua! Minä olen {name}.', en: 'Nice to meet you! I’m {name}.', q: 'best', why: 'Hauska tutustua and your name: exactly what Pirjo expects.', next: 'weather' },
         { fi: 'Kiva tavata, Pirjo. Minun nimeni on {name}.', en: 'Nice to meet you, Pirjo. My name is {name}.', q: 'best', next: 'weather' },
@@ -48,7 +48,7 @@ export default {
       say: 'Onpa taas harmaata. Koko viikon on satanu.',
       en: 'Grey again. It has rained all week.',
       skills: ['smalltalk', 'opinion'],
-      keys: ['niin|harmaa|kurja|pimeä|sade|sata'],
+      keys: ['niin|harmaa|kurja|kamala|ikävä|synkkä|pimeä|sade|sata'],
       replies: [
         { fi: 'Niin on. Ja tosi pimeää.', en: 'It sure is. And really dark.', q: 'best', why: 'Niin on agrees, one short addition, done. That is Finnish weather talk.', next: 'sauna' },
         { fi: 'Joo, aika kurja ilma.', en: 'Yeah, pretty miserable weather.', q: 'best', next: 'sauna' },

@@ -16,7 +16,7 @@ export default {
       teach: [
         {
           title: 'Minulla on: I have',
-          text: 'Finnish has no verb "to have". Say `minulla on` (literally "at me is"): `Minulla on yskä.`\n\nA fever is an amount, so it takes the partitive: `Minulla on kuumetta.` Ask with `Onko sinulla ...?`',
+          text: 'Finnish has no verb "to have". Say `minulla on` (literally "at me is"): `Minulla on yskä.`\n\nA fever is usually said as an amount, in the partitive: `Minulla on kuumetta.` (`Minulla on kuume` is also fine.) Ask with `Onko sinulla ...?`',
           examples: [{ fi: 'Minulla on yskä.', en: 'I have a cough.' }, { fi: 'Minulla on kuumetta.', en: 'I have a fever.' }, { fi: 'Onko sinulla nuha?', en: 'Do you have a runny nose?' }],
           spoken: 'In speech: `Mulla on kuumetta` and `Onks sulla flunssa?`',
         },
@@ -40,7 +40,7 @@ export default {
         { fi: 'särkeä', en: 'to ache' },
       ],
       sentences: [
-        { fi: 'Päätä särkee.', en: 'I have a headache.', alt: ['Päätäni särkee.', 'Minun päätäni särkee.', 'Minulla on päänsärky.'], hint: 'The body part takes -tä, then the verb for "aches".', skills: ['health', 'partitive'] },
+        { fi: 'Päätä särkee.', en: 'I have a headache.', alt: ['Päätäni särkee.', 'Minun päätäni särkee.', 'Minulla on päänsärky.', 'Minulla on päänsärkyä.'], hint: 'The body part takes -tä, then the verb for "aches".', skills: ['health', 'partitive'] },
         { fi: 'Minulla on kuumetta.', en: 'I have a fever.', alt: ['Minulla on kuume.'], spoken: 'Mulla on kuumetta.', hint: 'Use the "I have" pattern; a fever is an amount, so partitive.', skills: ['health', 'partitive'] },
         { fi: 'Kurkku on kipeä.', en: 'My throat is sore.', alt: ['Kurkkuni on kipeä.', 'Minun kurkkuni on kipeä.', 'Minulla on kipeä kurkku.'], spoken: 'Kurkku on kipee.', hint: 'Finns often leave out "my" with body parts.', skills: ['health'] },
         { fi: 'Minulla on paha yskä.', en: 'I have a bad cough.', alt: ['Minulla on kova yskä.'], spoken: 'Mulla on paha yskä.', hint: '"Bad" here is paha; it goes before the cough.', skills: ['health'] },
@@ -71,11 +71,20 @@ export default {
         {
           kind: 'dialogue',
           context: 'At the health centre. The nurse asks:',
-          line: 'Mikä teillä on hätänä?',
+          line: 'Mikä teitä vaivaa?',
           options: ['Minulla on kuumetta ja kurkku on kipeä.', 'Menen kauppaan.', 'Hyvää viikonloppua!'],
           answer: 0,
-          explain: '"Mikä teillä on hätänä?" means "What is the matter?" Tell your symptoms.',
+          explain: '"Mikä teitä vaivaa?" means "What is bothering you?": how nurses and doctors ask what is wrong. Tell your symptoms.',
           skills: ['health'],
+        },
+        {
+          kind: 'fill',
+          text: '___ sattuu.',
+          answer: 'Jalkaan',
+          options: ['Jalkaan', 'Jalkaa', 'Jalassa'],
+          en: 'My leg hurts.',
+          explain: 'With sattuu the body part takes the "into" ending: jalka → jalkaan. (With särkee it would be the partitive: jalkaa särkee.)',
+          skills: ['health', 'illative'],
         },
         {
           kind: 'dialogue',
@@ -180,7 +189,7 @@ export default {
         },
         {
           title: 'Calling in sick',
-          text: 'If you are ill, tell your `esihenkilö` (manager) in the morning before work starts: `Olen sairaana enkä pääse töihin.`\n\nFor a short illness many workplaces accept your own notice. For a longer `sairausloma` (sick leave) you need a `lääkärintodistus` (doctor\'s certificate).',
+          text: 'If you are ill, tell your `esihenkilö` (manager) in the morning before work starts: `Olen sairaana enkä pääse töihin.`\n\nFor a short illness (often 1 to 3 days) many workplaces accept your own notice. For a longer `sairausloma` (sick leave) you need a `lääkärintodistus` (doctor\'s certificate), often from `työterveys` (occupational health care).',
           examples: [{ fi: 'Olen sairaana.', en: 'I am ill.' }, { fi: 'sairausloma', en: 'sick leave' }],
           spoken: 'In speech: `Mä oon kipeenä` and `sairasloma`.',
         },
@@ -193,13 +202,13 @@ export default {
         { fi: 'sairausloma', en: 'sick leave', spoken: 'sairasloma' },
         { fi: 'esihenkilö', en: 'manager, boss', spoken: 'pomo' },
         { fi: 'lääkärintodistus', en: "doctor's certificate" },
-        { fi: 'työpaikka', en: 'workplace' },
+        { fi: 'työpaikka', en: 'workplace, job' },
         { fi: 'vesi', en: 'water' },
       ],
       sentences: [
         { fi: 'Minun täytyy jäädä kotiin.', en: 'I have to stay at home.', alt: ['Minun pitää jäädä kotiin.'], spoken: 'Mun pitää jäädä kotiin.', hint: 'The person who must takes -n, then the basic verb.', skills: ['must'] },
         { fi: 'Sinun pitää levätä.', en: 'You need to rest.', alt: ['Sinun täytyy levätä.', 'Teidän pitää levätä.', 'Teidän täytyy levätä.'], spoken: 'Sun pitää levätä.', hint: 'Sinä changes to its -n form before the "must" verb.', skills: ['must', 'health'] },
-        { fi: 'Olen tänään sairaana.', en: 'I am ill today.', alt: ['Minä olen tänään sairaana.', 'Olen sairaana tänään.', 'Minä olen sairaana tänään.', 'Olen tänään sairas.', 'Olen sairas tänään.', 'Olen tänään kipeänä.', 'Olen kipeänä tänään.', 'Minä olen tänään sairas.', 'Minä olen tänään kipeänä.', 'Olen tänään kipeä.'], spoken: 'Mä oon tänään kipeenä.', hint: 'Being ill for a while: sairas takes -na.', skills: ['health', 'olla'] },
+        { fi: 'Olen tänään sairaana.', en: 'I am ill today.', alt: ['Minä olen tänään sairaana.', 'Olen sairaana tänään.', 'Minä olen sairaana tänään.', 'Olen tänään sairas.', 'Olen sairas tänään.', 'Olen tänään kipeänä.', 'Olen kipeänä tänään.', 'Minä olen tänään sairas.', 'Minä olen tänään kipeänä.', 'Olen tänään kipeä.', 'Olen kipeä tänään.', 'Minä olen sairas tänään.', 'Minä olen sairaana tänään.'], spoken: 'Mä oon tänään kipeenä.', hint: 'Being ill for a while: sairas takes -na.', skills: ['health', 'olla'] },
         { fi: 'En pääse tänään töihin.', en: "I can't come to work today.", alt: ['Minä en pääse tänään töihin.', 'En pääse töihin tänään.', 'Minä en pääse töihin tänään.'], spoken: 'Mä en pääse tänään töihin.', hint: 'Use the negative of päästä (to get to); "to work" is töihin.', skills: ['negation', 'work'] },
         { fi: 'Tarvitsen lääkärintodistuksen.', en: "I need a doctor's certificate.", alt: ['Minä tarvitsen lääkärintodistuksen.'], hint: 'One whole certificate as the object: it ends in -n.', skills: ['health', 'work'] },
         { fi: 'Olen sairauslomalla perjantaihin asti.', en: 'I am on sick leave until Friday.', alt: ['Minä olen sairauslomalla perjantaihin asti.', 'Olen sairauslomalla perjantaihin.', 'Olen sairauslomalla perjantaihin saakka.'], spoken: 'Mä oon sairaslomalla perjantaihin asti.', hint: 'On leave: -lla. Until Friday: the day takes the "into" ending, then asti.', skills: ['adessive', 'health'] },

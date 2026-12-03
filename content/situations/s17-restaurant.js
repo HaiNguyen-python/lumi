@@ -9,11 +9,11 @@ export default {
   icon: 'cart',
   units: ['u03'],
   yki: false,
-  partner: { role: 'the cashier', fi: 'Kassa', register: 'sinä', voice: 'A' },
+  partner: { role: 'the cashier', fi: 'Kassanhoitaja', register: 'sinä', voice: 'A' },
   setting: 'A busy lunch restaurant (lounasravintola) in Oulu on a weekday at half past eleven. You cannot eat gluten.',
   goal: 'Choose the lunch, find out what you can eat without gluten, pay, and say thanks when you leave.',
   tips: [
-    'Lunch (`lounas`) is served on weekdays, usually from about 10.30 to 14. The price normally includes the salad buffet, bread, a drink and often coffee. You pay first, then take your food.',
+    'Lunch (`lounas`) is served on weekdays, usually from about 10.30 to 14. The price normally includes the salad buffet, bread, a drink and often coffee. Usually you pay first, then take your food.',
     'Menus mark special diets with letters: `G` gluteeniton (gluten-free), `L` laktoositon (lactose-free), `M` maidoton (dairy-free), `VEG` vegaaninen. Say your diet simply: `En voi syödä gluteenia.` or `Olen kasvissyöjä.`',
     '`Maistuiko?` means “Did you enjoy the food?”. Answer `Kiitos, oli tosi hyvää!` Finns often say `ihan hyvää`, which is mildly positive.',
   ],
@@ -89,7 +89,7 @@ export default {
       replies: [
         { fi: 'Kortilla, kiitos.', en: 'By card, please.', q: 'best', why: 'Short is fine when you answer a question, and kiitos keeps it friendly.', next: 'bye' },
         { fi: 'Maksan kortilla.', en: 'I’ll pay by card.', q: 'best', next: 'bye' },
-        { fi: 'Mukaan, kiitos.', en: 'To take away, please.', q: 'bad', react: 'Ai, haluatko ruuan mukaan? Ei, mä kysyin, maksatko kortilla vai käteisellä.', reactEn: 'Oh, you want the food to take away? No, I asked if you pay by card or in cash.', why: 'Kortilla vai käteisellä? asks how you pay. Answer kortilla (by card) or käteisellä (in cash).' },
+        { fi: 'Mukaan, kiitos.', en: 'To take away, please.', q: 'bad', react: 'Ai, mukaan? Mä kysyin, maksatko kortilla vai käteisellä.', reactEn: 'Oh, to take away? I asked if you are paying by card or in cash.', why: 'Kortilla vai käteisellä? asks how you pay. Answer kortilla (by card) or käteisellä (in cash).' },
       ],
     },
     bye: {

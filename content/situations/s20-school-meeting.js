@@ -10,12 +10,12 @@ export default {
   units: ['u04', 'u07'],
   yki: false,
   partner: { role: 'the class teacher', fi: 'Luokanopettaja', register: 'sinä', voice: 'A' },
-  setting: 'Your son Leo is in the third grade. You have a fifteen-minute parent–teacher meeting (vanhempainvartti) with his class teacher, Hanna Virtanen, in the classroom after school.',
+  setting: 'Your son Leo is in the third grade. You have a fifteen-minute parent–teacher meeting (vanhempainvartti) with his class teacher, Hanna Virtanen, in the classroom after school. In some schools the child comes along; this time it is just you and the teacher.',
   goal: 'Hear how Leo is doing, tell the teacher about one thing that worries you, and agree on how to follow up.',
   tips: [
     'Finnish teachers and parents usually use first names and `sinä`: a teacher who says `Mä oon Hanna` expects `sinä` back. `Te` would sound distant here, and titles like `rouva` sound old-fashioned.',
     'Raise a concern gently and concretely: `Yksi asia mietityttää…` (One thing is on my mind…), then say what happens and when. Teachers welcome this: the meeting is for it.',
-    'Wilma is the school’s message service. Most contact with the teacher goes through it, so check it often. You can ask the teacher to write short, clear messages.',
+    'Wilma is the message service most Finnish schools use (a few towns use another one). Most contact with the teacher goes through it, so check it often. You can ask the teacher to write short, clear messages.',
   ],
   start: 'hello',
   turns: {
@@ -28,7 +28,7 @@ export default {
         { fi: 'Hei, kiitos! Olen {name}, Leon äiti.', en: 'Hi, thanks! I’m {name}, Leo’s mum.', q: 'best', why: 'Your first name and who you are: first names are normal between parents and teachers.', next: 'how' },
         { fi: 'Hei! Minä olen {name}, Leon isä. Kiva tavata.', en: 'Hi! I’m {name}, Leo’s dad. Nice to meet you.', q: 'best', next: 'how' },
         { fi: 'Hyvää päivää, rouva Virtanen. Olen Leon äiti.', en: 'Good afternoon, Mrs Virtanen. I am Leo’s mother.', q: 'ok', issue: 'register', why: 'Polite, but rouva and the surname sound stiff and old-fashioned. She said Mä oon Hanna: answer with your first name.', next: 'how' },
-        { fi: 'Hei! Missä Leo on?', en: 'Hi! Where is Leo?', q: 'bad', react: 'Leo on jo kotona. Tämä on vanhemman ja opettajan tapaaminen. Sä oot varmaan Leon vanhempi?', reactEn: 'Leo is already at home. This is a meeting between the parent and the teacher. You’re Leo’s parent, I guess?', why: 'A vanhempainvartti is for you and the teacher; the child usually does not come. Introduce yourself: Olen …, Leon äiti / isä.' },
+        { fi: 'Hei! Missä Leo on?', en: 'Hi! Where is Leo?', q: 'bad', react: 'Leo ei oo tällä kertaa mukana, tää on vaan meidän kahden tapaaminen. Sä oot varmaan Leon äiti tai isä?', reactEn: 'Leo isn’t with us this time; this meeting is just for the two of us. You’re Leo’s mum or dad, I guess?', why: 'The teacher introduced herself, so introduce yourself back first: Olen …, Leon äiti / isä. (In some schools the child joins the vanhempainvartti, but not this time.)' },
       ],
     },
     how: {
@@ -45,7 +45,7 @@ export default {
       ],
     },
     homework: {
-      say: 'Hyvä, että kerroit. Mun mielestä läksyihin ei pitäis mennä kolmannella luokalla yleensä yli puolta tuntia. Kauanko niihin menee Leolla?',
+      say: 'Hyvä, että kerroit. Mun mielestä kolmannella luokalla läksyihin ei pitäis yleensä mennä yli puolta tuntia. Kauanko niihin menee Leolla?',
       en: 'Good that you told me. In my opinion, homework in the third grade shouldn’t usually take more than half an hour. How long does it take Leo?',
       skills: ['details', 'understand'],
       keys: ['tunti|tunnin|tuntia|minuutti'],
@@ -58,8 +58,8 @@ export default {
       ],
     },
     friend: {
-      say: 'Hyvä, että kerroit. Mä en oo huomannut sitä, mutta mä katson välitunneilla tarkemmin. Onko Leo kertonut, mitä siellä tapahtuu?',
-      en: 'Good that you told me. I haven’t noticed it, but I’ll watch more closely during breaks. Has Leo told you what happens there?',
+      say: 'Hyvä, että kerroit. Mä en oo huomannut sitä, mutta mä seuraan välitunteja nyt tarkemmin. Onko Leo kertonut, mitä siellä tapahtuu?',
+      en: 'Good that you told me. I haven’t noticed it, but now I’ll keep a closer eye on the breaks. Has Leo told you what happens there?',
       skills: ['explain', 'details'],
       keys: ['yksin|mukaan'],
       replies: [
@@ -99,9 +99,9 @@ export default {
       skills: ['greet'],
       keys: ['kiitos|kiitti'],
       replies: [
-        { fi: 'Kiitos samoin! Nähdään.', en: 'Thanks, likewise! See you.', q: 'best', why: 'Kiitos samoin answers both the thanks and the nice to meet you.', next: 'end' },
-        { fi: 'Kiitos itsellesi! Moikka.', en: 'Thank you! Bye.', q: 'best', why: '`Kiitos itsellesi` (thanks to you) is the friendly answer to thanks.', next: 'end' },
-        { fi: 'Moi.', en: 'Bye.', q: 'ok', issue: 'blunt', why: 'A bit short after a friendly meeting. Thank her back: Kiitos samoin! Moikka.', next: 'end' },
+        { fi: 'Kiitos samoin, oli tosi kiva tavata! Nähdään.', en: 'Thanks, likewise, it was really nice to meet you! See you.', q: 'best', why: '`Kiitos samoin` (thanks, likewise) answers her “oli kiva tavata”.', next: 'end' },
+        { fi: 'Kiitos itsellesi! Moikka.', en: 'Thank you too! Bye.', q: 'best', why: '`Kiitos itsellesi` (thanks to you too) is the friendly answer when someone thanks you.', next: 'end' },
+        { fi: 'Moi.', en: 'Bye.', q: 'ok', issue: 'blunt', why: 'A bit short after a friendly meeting. Thank her back: Kiitos itsellesi! Moikka.', next: 'end' },
         { fi: 'Anteeksi.', en: 'Sorry.', q: 'bad', react: 'Ei tarvitse pyytää anteeksi! Hyvä, että tulit.', reactEn: 'No need to apologise! Good that you came.', why: 'Anteeksi is sorry. To answer thanks, say kiitos samoin or kiitos itsellesi.' },
       ],
     },

@@ -32,12 +32,12 @@ export default {
       ],
     },
     who: {
-      say: 'Selvä. Mikä teidän nimenne ja osoitteenne on?',
-      en: 'All right. What is your name and address?',
+      say: 'Selvä. Kertoisitteko nimen ja osoitteen?',
+      en: 'All right. Could you tell me your name and address?',
       skills: ['phone', 'details'],
       keys: ['nimeni|olen|täällä', 'pihlajatie'],
       replies: [
-        { fi: 'Nimeni on {name}, ja osoite on Pihlajatie 7 A 12.', en: 'My name is {name}, and the address is Pihlajatie 7 A 12.', q: 'best', why: 'Street, house number, staircase letter and flat number: everything the worker needs to find you.', next: 'problem' },
+        { fi: 'Nimeni on {name} ja osoite on Pihlajatie 7 A 12.', en: 'My name is {name}, and the address is Pihlajatie 7 A 12.', q: 'best', why: 'Street, house number, staircase letter and flat number: everything the worker needs to find you.', next: 'problem' },
         { fi: 'Asunto kaksitoista.', en: 'Flat twelve.', q: 'bad', react: 'Asunto 12, selvä, mutta missä talossa? Mikä on katuosoite? Ja mikä teidän nimenne on?', reactEn: 'Flat 12, okay, but in which building? What is the street address? And what is your name?', why: 'The company looks after many buildings. Give your name and the full address: Pihlajatie 7 A 12.' },
       ],
     },
@@ -45,9 +45,9 @@ export default {
       say: 'Kiitos. Mikä asunnossa on vikana?',
       en: 'Thank you. What is wrong in the flat?',
       skills: ['explain'],
-      keys: ['hana', 'vuota|tippu'],
+      keys: ['hana', 'vuota|vuoto|tippu|tiput'],
       replies: [
-        { fi: 'Keittiön hana vuotaa. Vettä tippuu koko ajan, ja kaapissa on vähän vettä.', en: 'The kitchen tap is leaking. Water drips all the time, and there is a little water in the cupboard.', q: 'best', why: 'What is broken and what it does, in plain words. Mentioning the water in the cupboard tells them it is getting worse.', next: 'since' },
+        { fi: 'Keittiön hana vuotaa. Vettä tippuu koko ajan ja kaapissa on vähän vettä.', en: 'The kitchen tap is leaking. Water drips all the time, and there is a little water in the cupboard.', q: 'best', why: 'What is broken and what it does, in plain words. Mentioning the water in the cupboard tells them it is getting worse.', next: 'since' },
         { fi: 'Keittiön hana on rikki.', en: 'The kitchen tap is broken.', q: 'ok', issue: 'unclear', why: 'Understood, but “broken” can mean many things. Say what it does: hana vuotaa (the tap leaks).', next: 'since' },
         { fi: 'Keittiön hana on kylmä.', en: 'The kitchen tap is cold.', q: 'bad', react: 'Kylmä? Eikö sieltä tule lämmintä vettä, vai vuotaako se?', reactEn: 'Cold? Does no hot water come out, or is it leaking?', why: 'Kylmä means cold. A leaking tap is hana vuotaa; dripping water is vettä tippuu.' },
       ],
@@ -94,7 +94,7 @@ export default {
       en: 'Good, I’ll note it down. Meanwhile, put a bowl or a towel in the cupboard. If the leak gets worse in the evening or at night, call the on-call number. It is on the notice board in the stairwell.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|selvä'],
-      check: { q: 'What should you do if the leak gets worse at night?', options: ['Call the emergency (on-call) number on the notice board', 'Call 112', 'Wait until the morning and call Mikko'], answer: 0, explain: '`Päivystysnumero` is the maintenance company’s on-call number for urgent faults outside office hours. 112 is only for real emergencies, when life, health, property or the environment is in danger.' },
+      check: { q: 'What should you do if the leak gets worse at night?', options: ['Call the maintenance company’s on-call number on the notice board', 'Call 112', 'Wait until the morning and call Mikko'], answer: 0, explain: '`Päivystysnumero` is the maintenance company’s on-call number for urgent faults outside office hours. 112 is only for real emergencies, when life, health, property or the environment is in danger.' },
       replies: [
         { fi: 'Selvä, kiitos paljon. Kuulemiin!', en: 'Okay, thank you very much. Goodbye!', q: 'best', why: 'Kuulemiin is the polite goodbye on the phone.', next: 'end' },
         { fi: 'Okei, moikka!', en: 'Okay, bye!', q: 'ok', issue: 'register', why: 'Understood, but with a company you call for the first time, kiitos and kuulemiin sound better.', next: 'end' },

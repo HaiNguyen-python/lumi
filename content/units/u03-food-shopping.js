@@ -42,9 +42,10 @@ export default {
         { fi: 'Haluaisin kahvia, kiitos.', en: 'I would like some coffee, please.', alt: ['Minä haluaisin kahvia, kiitos.'], spoken: 'Mä haluisin kahvii, kiitti.', hint: 'A drink as "some": add the partitive -a.', skills: ['food', 'partitive'] },
         { fi: 'Kaksi teetä, kiitos.', en: 'Two teas, please.', spoken: 'Kaks teetä, kiitti.', hint: 'After kaksi, the drink takes the partitive.', skills: ['numbers', 'partitive'] },
         { fi: 'Otan yhden pullan.', en: 'I\'ll have one sweet bun.', alt: ['Minä otan yhden pullan.'], spoken: 'Mä otan yhen pullan.', hint: 'A whole item you take ends in -n, and so does the number before it.', skills: ['food'] },
-        { fi: 'Onko teillä kauramaitoa?', en: 'Do you have oat milk?', spoken: 'Onks teil kauramaitoo?', hint: 'Use the polite plural "you" with -llä; the milk takes the partitive.', skills: ['questions', 'partitive'] },
+        { fi: 'Onko teillä kauramaitoa?', en: 'Do you have oat milk?', spoken: 'Onks teil kauramaitoo?', hint: 'Asking a café: "you" is plural here (the staff), with -llä; the milk takes the partitive.', skills: ['questions', 'partitive'] },
         { fi: 'Juon kahvia ilman sokeria.', en: 'I drink coffee without sugar.', alt: ['Minä juon kahvia ilman sokeria.'], spoken: 'Mä juon kahvii ilman sokerii.', hint: '"Without" comes before the word, and that word takes the partitive.', skills: ['food', 'partitive'] },
         { fi: 'Saisinko lasin vettä?', en: 'Could I have a glass of water?', alt: ['Saanko lasin vettä?', 'Voisinko saada lasin vettä?'], spoken: 'Saisinks lasin vettä?', hint: 'A glass of something: the glass ends in -n, the drink takes the partitive.', skills: ['partitive', 'service'] },
+        { fi: 'Otan voileivän ja teetä.', en: 'I\'ll have a sandwich and some tea.', alt: ['Minä otan voileivän ja teetä.'], spoken: 'Mä otan voikkarin ja teetä.', hint: 'The whole sandwich ends in -n (p becomes v); "some" tea takes the partitive.', skills: ['food', 'partitive'] },
         { fi: 'Täällä vai mukaan?', en: 'For here or to go?', hint: 'Two place words joined by vai (or).', skills: ['service'] },
       ],
       drills: [
@@ -103,7 +104,7 @@ export default {
       teach: [
         {
           title: 'Ostan maitoa: some of something',
-          text: 'When you buy, eat or drink an amount that is not counted, the thing takes the **partitive**: `maito` → `maitoa`, `leipä` → `leipää`, `juusto` → `juustoa`.\n\nCountable things in the plural get **-ita / -ja**: `omena` → `omenoita`, `peruna` → `perunoita`, `tomaatti` → `tomaatteja`.\n\nAfter `en`, `et`, `ei` the object is always partitive: `En syö kalaa.`',
+          text: 'When you buy, eat or drink an amount that is not counted, the thing takes the **partitive**: `maito` → `maitoa`, `leipä` → `leipää`, `juusto` → `juustoa`.\n\nCountable things in the plural get **-ita / -itä** or **-ja / -jä**: `omena` → `omenoita`, `peruna` → `perunoita`, `tomaatti` → `tomaatteja`.\n\nAfter `en`, `et`, `ei` the object is always partitive: `En syö kalaa.`',
           examples: [{ fi: 'Ostan maitoa.', en: 'I am buying milk.' }, { fi: 'Ostan omenoita.', en: 'I am buying apples.' }, { fi: 'En syö kalaa.', en: 'I don\'t eat fish.' }],
           spoken: 'In speech the ending is often stretched: `maitoo`, `juustoo`.',
         },
@@ -194,7 +195,7 @@ export default {
           title: 'Kortilla vai käteisellä?',
           text: 'The way you pay takes **-lla / -llä** (with, by): `kortti` → `kortilla` (by card), `käteinen` → `käteisellä` (in cash), `puhelin` → `puhelimella`.\n\nWords ending in **-nen** change to **-se-** before an ending: `käteinen` → `käteisellä`.\n\nThe total is `yhteensä`: `Yhteensä viisi euroa.`',
           examples: [{ fi: 'kortilla', en: 'by card' }, { fi: 'käteisellä', en: 'in cash' }, { fi: 'Kortilla vai käteisellä?', en: 'By card or in cash?' }],
-          spoken: 'Prices are said fast: 2,50 € is `kaks viiskyt`.',
+          spoken: 'Prices are said fast: 2,50 € is `kaks viiskyt`. Most people pay by card or phone (contactless), but shops also take cash.',
         },
         {
           title: 'Missä on ...? Where is it?',

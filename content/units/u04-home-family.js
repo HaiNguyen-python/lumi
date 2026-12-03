@@ -16,13 +16,13 @@ export default {
       teach: [
         {
           title: 'Minun äitini: my and your',
-          text: 'Finnish says "my" twice: the word `minun` and an ending on the noun.\n\n`minun äitini` (my mother), `sinun isäsi` (your father), `hänen veljensä` (his brother), `meidän perheemme` (our family).\n\nWith **-ni** and **-si** you can drop the first word: `Äitini on opettaja.` With `hänen` you can\'t.',
+          text: 'Finnish says "my" twice: the word `minun` and an ending on the noun.\n\n`minun äitini` (my mother), `sinun isäsi` (your father), `hänen veljensä` (his brother), `meidän perheemme` (our family).\n\nWith **-ni**, **-si**, **-mme** and **-nne** you can drop the first word: `Äitini on opettaja.` With `hänen` you keep both: `Hänen poikansa on täällä.`',
           examples: [{ fi: 'minun siskoni', en: 'my sister' }, { fi: 'sinun isäsi', en: 'your father' }, { fi: 'hänen poikansa', en: 'his son' }],
-          spoken: 'In speech the ending disappears: `mun äiti`, `sun isä`, `sen veli`.',
+          spoken: 'In speech the ending disappears: `mun äiti`, `sun isä`, `meidän perhe`; `hänen` becomes `sen`: `sen veli`.',
         },
         {
           title: 'Minulla on: having',
-          text: 'Finnish has no verb "to have". You say "at me is": `minulla on`, `sinulla on`, `hänellä on`.\n\nAfter a number the noun takes **-a / -ä**: `Minulla on kaksi lasta.`\n\nIn questions and in "don\'t have" the thing is often partitive: `Onko sinulla lapsia?` `Minulla ei ole veljeä.`',
+          text: 'Finnish has no verb "to have". You say "at me is": `minulla on`, `sinulla on`, `hänellä on`.\n\nAfter a number the noun takes the partitive (**-a / -ä**): `Minulla on kaksi lasta.`\n\nIn "don\'t have" the thing is always partitive: `Minulla ei ole veljeä.` Asking about "any" uses the plural partitive: `Onko sinulla lapsia?`',
           examples: [{ fi: 'Minulla on kaksi lasta.', en: 'I have two children.' }, { fi: 'Minulla ei ole veljeä.', en: 'I don\'t have a brother.' }],
           spoken: 'In speech: `mulla on`, `sulla on`, `mulla ei oo`.',
         },
@@ -44,7 +44,7 @@ export default {
         { fi: 'Minulla on kaksi veljeä.', en: 'I have two brothers.', spoken: 'Mulla on kaks veljee.', hint: 'After kaksi the noun takes the partitive singular.', skills: ['family', 'numbers'] },
         { fi: 'Onko sinulla lapsia?', en: 'Do you have children?', alt: ['Onko teillä lapsia?'], spoken: 'Onks sulla lapsii?', hint: 'Any children: the plural partitive, because you ask about an amount.', skills: ['questions', 'family'] },
         { fi: 'Siskoni on sairaanhoitaja.', en: 'My sister is a nurse.', alt: ['Minun siskoni on sairaanhoitaja.', 'Sisareni on sairaanhoitaja.', 'Minun sisareni on sairaanhoitaja.'], spoken: 'Mun sisko on sairaanhoitaja.', hint: 'My sister: the ending -ni goes on the noun.', skills: ['possessive', 'family'] },
-        { fi: 'Mikä sinun isäsi nimi on?', en: 'What is your father\'s name?', alt: ['Mikä isäsi nimi on?', 'Mikä on sinun isäsi nimi?', 'Mikä on isäsi nimi?'], spoken: 'Mikä sun isän nimi on?', hint: 'Your father: sinun + the noun with -si.', skills: ['possessive', 'questions'] },
+        { fi: 'Mikä sinun isäsi nimi on?', en: 'What is your father\'s name?', alt: ['Mikä isäsi nimi on?', 'Mikä on sinun isäsi nimi?', 'Mikä on isäsi nimi?', 'Mikä teidän isänne nimi on?', 'Mikä on teidän isänne nimi?'], spoken: 'Mikä sun isän nimi on?', hint: 'Your father: sinun + the noun with -si.', skills: ['possessive', 'questions'] },
         { fi: 'Hänen poikansa on kuusi vuotta vanha.', en: 'Her son is six years old.', alt: ['Hänen poikansa on kuusivuotias.', 'Hänen poikansa on kuusi vuotta.'], spoken: 'Sen poika on kuusvuotias.', hint: 'His or her: hänen + the noun with -nsa.', skills: ['possessive', 'numbers'] },
         { fi: 'Meidän perheemme on iso.', en: 'Our family is big.', alt: ['Perheemme on iso.', 'Meidän perheemme on suuri.', 'Perheemme on suuri.'], spoken: 'Meidän perhe on iso.', hint: 'Our: meidän + the noun with -mme.', skills: ['possessive', 'family'] },
         { fi: 'Minulla ei ole siskoa.', en: 'I don\'t have a sister.', alt: ['Minulla ei ole sisarta.'], spoken: 'Mulla ei oo siskoo.', hint: 'In "don\'t have", the thing takes the partitive.', skills: ['negation', 'partitive'] },
@@ -111,7 +111,7 @@ export default {
         },
         {
           title: 'Asunnossa on parveke',
-          text: 'To say what a place has, put the place in **-ssa / -ssä**, then `on`, then the thing: `Asunnossa on parveke.` (The flat has a balcony.)\n\nThe question puts `onko` first: `Onko asunnossa sauna?`\n\nYou also live "in" a floor: `Asun toisessa kerroksessa.`',
+          text: 'To say what a place has, put the place in **-ssa / -ssä**, then `on`, then the thing: `Asunnossa on parveke.` (The flat has a balcony.)\n\nThe question puts `onko` first: `Onko asunnossa sauna?`\n\nYou also live "in" a floor: `Asun toisessa kerroksessa.` Finns count the ground floor as the first floor (`ensimmäinen kerros`).',
           examples: [{ fi: 'Asunnossa on sauna.', en: 'The apartment has a sauna.' }, { fi: 'Onko talossa hissi?', en: 'Does the building have a lift?' }],
         },
       ],
@@ -193,7 +193,7 @@ export default {
       teach: [
         {
           title: 'Pesukone ei toimi',
-          text: 'When something is broken, say the thing + `ei toimi` (doesn\'t work): `Pesukone ei toimi.`\n\nOther useful words: `on rikki` (is broken), `vuotaa` (leaks).\n\nIn a block of flats, call the `huoltoyhtiö` (maintenance company). In a rented flat you can also call the `vuokranantaja` (landlord).',
+          text: 'When something is broken, say the thing + `ei toimi` (doesn\'t work): `Pesukone ei toimi.`\n\nOther useful words: `on rikki` (is broken), `vuotaa` (leaks).\n\nIn a block of flats, call the `huoltoyhtiö` (maintenance company) or send a `vikailmoitus` (fault report) on its website. In a rented flat, also tell the `vuokranantaja` (landlord).',
           examples: [{ fi: 'Pesukone ei toimi.', en: 'The washing machine doesn\'t work.' }, { fi: 'Lamppu on rikki.', en: 'The lamp is broken.' }, { fi: 'Hana vuotaa.', en: 'The tap is leaking.' }],
           spoken: 'In speech: `Pyykkikone ei toimi` and `Se on ihan rikki.`',
         },

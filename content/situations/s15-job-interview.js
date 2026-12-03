@@ -21,7 +21,7 @@ export default {
   start: 'intro',
   turns: {
     intro: {
-      say: 'Moi ja tervetuloa! Mä oon Jari, tämän kaupan myymäläpäällikkö. Kerro vähän itsestäsi.',
+      say: 'Moi ja tervetuloa! Mä oon Jari, tän kaupan myymäläpäällikkö. Kerro vähän itsestäsi.',
       en: 'Hi and welcome! I’m Jari, the manager of this shop. Tell me a bit about yourself.',
       skills: ['greet', 'explain'],
       keys: ['olen|nimeni', 'muutin|asun|tulin|kotoisin'],
@@ -36,7 +36,7 @@ export default {
       say: 'Kiva. Onko sulla aiempaa kokemusta kaupan alalta tai asiakaspalvelusta?',
       en: 'Nice. Do you have previous experience in retail or customer service?',
       skills: ['explain', 'details'],
-      keys: ['olin|työskentel|olen ollut|tein'],
+      keys: ['olin|työskentel|olen ollut|tein|tehnyt'],
       replies: [
         { fi: 'On. Olin kaksi vuotta töissä kahvilassa. Palvelin asiakkaita ja hoidin kassaa.', en: 'Yes. I worked in a café for two years. I served customers and ran the till.', q: 'best', why: 'Where, how long and what you did: concrete facts the manager can picture.', next: 'why' },
         { fi: 'Kaupan alalta ei ole, mutta työskentelin vuoden ravintolassa asiakaspalvelussa.', en: 'Not in retail, but I worked for a year in customer service in a restaurant.', q: 'best', why: 'An honest answer that still shows relevant experience.', next: 'why' },
@@ -48,7 +48,7 @@ export default {
       say: 'Okei. Entä muuta työkokemusta, vaikka kotimaasta?',
       en: 'Okay. What about other work experience, from your home country, for example?',
       skills: ['explain', 'details'],
-      keys: ['olin|työskentel|tein'],
+      keys: ['olin|työskentel|tein|tehnyt'],
       replies: [
         { fi: 'Kotimaassani olin kolme vuotta myyjänä vaatekaupassa.', en: 'In my home country I worked for three years as a sales assistant in a clothes shop.', q: 'best', why: 'Experience from another country counts: say it concretely.', next: 'why' },
         { fi: 'En, kiitos.', en: 'No, thank you.', q: 'bad', react: 'Siis ei ollenkaan työkokemusta? Mitä olet tehnyt aiemmin?', reactEn: 'So no work experience at all? What have you done before?', why: 'En, kiitos refuses an offer. Here Jari wants to hear about your work: Kotimaassani olin …' },
@@ -58,7 +58,7 @@ export default {
       say: 'Miksi haet juuri tätä paikkaa?',
       en: 'Why are you applying for this particular job?',
       skills: ['explain', 'opinion'],
-      keys: ['koska|siksi|haluan|haluaisin|tykkään'],
+      keys: ['koska|siksi|haluan|haluaisin|tykkään|pidän'],
       replies: [
         { fi: 'Koska tykkään asiakaspalvelusta, ja tämä kauppa on lähellä kotiani. Haluaisin myös puhua töissä enemmän suomea.', en: 'Because I like customer service, and this shop is close to my home. I’d also like to speak more Finnish at work.', q: 'best', why: 'Reasons that are true and connect you to this job. Wanting to use Finnish at work is a plus.', next: 'strengths' },
         { fi: 'Haluan työn, jossa tapaan ihmisiä, ja teillä on hyvä maine työpaikkana.', en: 'I want a job where I meet people, and you have a good reputation as a workplace.', q: 'best', next: 'strengths' },
@@ -86,7 +86,7 @@ export default {
       check: { q: 'What are the working hours?', options: ['Morning and evening shifts, and every other weekend', 'Only mornings, never weekends', 'Night shifts every weekend'], answer: 0, explain: '`Vuorotyö` = shift work; `aamuvuoro` / `iltavuoro` = morning / evening shift; `joka toinen viikonloppu` = every other weekend.' },
       replies: [
         { fi: 'Sopii hyvin. Tiistai-iltaisin minulla on suomen kurssi, mutta muuten olen joustava.', en: 'That suits me well. On Tuesday evenings I have a Finnish course, but otherwise I’m flexible.', q: 'best', why: 'A clear yes, and an honest limit said at once: the manager can plan with it.', next: 'questions' },
-        { fi: 'Joo, se sopii. Pystyn tekemään myös viikonloppuisin.', en: 'Yes, that suits me. I can also work at weekends.', q: 'best', next: 'questions' },
+        { fi: 'Joo, se sopii. Voin tehdä myös viikonloppuvuoroja.', en: 'Yes, that suits me. I can also do weekend shifts.', q: 'best', next: 'questions' },
         { fi: 'Kyllä, tykkään viikonlopuista.', en: 'Yes, I like weekends.', q: 'bad', react: 'Heh, kaikki tykkää! Mutta siis, pystytkö tekemään vuoroja myös viikonloppuisin?', reactEn: 'Heh, everyone does! But I mean, can you work shifts at weekends too?', why: 'Sopiiko se sulle? asks if the shifts suit you. Answer sopii (it suits) and say if you have limits.' },
       ],
     },
@@ -94,7 +94,7 @@ export default {
       say: 'Hyvä. Onko sulla jotain kysyttävää meiltä?',
       en: 'Good. Do you have any questions for us?',
       skills: ['request'],
-      keys: ['millai|milloin|kuinka|miten|onko|tarvitse|saako'],
+      keys: ['millai|milloin|kuinka|miten|mikä|paljonko|onko|tarvitse|saako|voinko'],
       replies: [
         { fi: 'On. Millainen perehdytys uusille työntekijöille on?', en: 'Yes. What kind of orientation do new employees get?', q: 'best', why: 'A practical question about starting the job shows you are already thinking about doing it well.', next: 'answer' },
         { fi: 'Kyllä. Milloin kuulen valinnasta?', en: 'Yes. When will I hear about the decision?', q: 'best', why: 'A normal and useful question at the end of an interview.', next: 'answer' },

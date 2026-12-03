@@ -16,7 +16,7 @@ export default {
   tips: [
     'Say the symptoms first: `Minulla on yskä ja nuha.` The pharmacist will ask about fever, allergies and other medicines: that is for your safety, so answer all of them.',
     'Check how to take a medicine: `Eli annostus lukee pakkausselosteessa?` Always follow the leaflet or what the pharmacist or doctor tells you.',
-    'An e-prescription needs no paper. Show your Kela card or an ID at the pharmacy, and the Kela reimbursement is usually taken off the price at once.',
+    'An e-prescription needs no paper. Show your Kela card or a photo ID (passport, ID card, driving licence): the pharmacy checks your Kela reimbursement and usually takes it off the price at once.',
   ],
   start: 'hello',
   turns: {
@@ -25,7 +25,7 @@ export default {
       en: 'Good afternoon! How can I help?',
       skills: ['explain', 'request'],
       polite: true,
-      keys: ['yskä|yski', 'nuha|nenä|flunssa', 'jotain|suosit|tarvitsisin|tarvitsen'],
+      keys: ['yskä|yski', 'nuha|nenä|flunssa', 'jotain|suosit|tarvitsisin|tarvitsen|lääk|saisin|voisit|haluaisin'],
       replies: [
         { fi: 'Päivää. Minulla on yskä ja nuha. Tarvitsisin jotain yskään.', en: 'Good afternoon. I have a cough and a runny nose. I would need something for the cough.', q: 'best', why: 'Symptoms first, then what you need, with the polite tarvitsisin.', next: 'questions' },
         { fi: 'Hei. Minulla on flunssa ja yskä. Voisitteko suositella jotain?', en: 'Hello. I have a cold and a cough. Could you recommend something?', q: 'best', why: 'Asking for a recommendation is exactly what a pharmacist is for.', next: 'questions' },
@@ -78,7 +78,7 @@ export default {
       replies: [
         { fi: 'Selvä. Eli annostus lukee pakkausselosteessa?', en: 'Okay. So the dosage is in the leaflet?', q: 'best', why: 'Checking how to take a medicine is good communication, and safe.', next: 'more' },
         { fi: 'Eli luen ohjeen ennen käyttöä?', en: 'So I read the instructions before use?', q: 'best', next: 'more' },
-        { fi: 'Selvä, otan sitä aina kun yskittää.', en: 'Okay, I’ll take it whenever I need to cough.', q: 'bad', react: 'Ei ihan: ottakaa sitä vain niin kuin pakkausselosteessa lukee. Siinä on annostus.', reactEn: 'Not quite: take it only as the leaflet says. The dosage is in it.', why: 'The pharmacist said to read the leaflet first: the right amount is written there. Check it: Eli annostus lukee pakkausselosteessa?' },
+        { fi: 'Selvä. Otan sitä, aina kun yskittää.', en: 'Okay, I’ll take it whenever I need to cough.', q: 'bad', react: 'Ei ihan: ottakaa sitä vain niin kuin pakkausselosteessa lukee. Siinä on annostus.', reactEn: 'Not quite: take it only as the leaflet says. The dosage is in it.', why: 'The pharmacist said to read the leaflet first: the right amount is written there. Check it: Eli annostus lukee pakkausselosteessa?' },
       ],
     },
     more: {
@@ -87,7 +87,7 @@ export default {
       skills: ['understand', 'request'],
       keys: ['resepti|e-resepti'],
       replies: [
-        { fi: 'Joo, minulla on myös e-resepti. Voisinko hakea sen samalla?', en: 'Yes, I also have an e-prescription. Could I pick it up at the same time?', q: 'best', why: 'Samalla (at the same time) is a handy word for a second errand.', next: 'kela' },
+        { fi: 'Joo, minulla on myös e-resepti. Voisinko hakea sen lääkkeen samalla?', en: 'Yes, I also have an e-prescription. Could I pick up that medicine at the same time?', q: 'best', why: 'Samalla (at the same time) is a handy word for a second errand.', next: 'kela' },
         { fi: 'Kyllä, haluaisin hakea lääkkeen reseptillä.', en: 'Yes, I would like to pick up a medicine with a prescription.', q: 'best', next: 'kela' },
         { fi: 'Tulee, minä tulen huomenna.', en: 'Yes, I’ll come tomorrow.', q: 'bad', react: 'Ai, huomenna? Siis tarvitsetteko vielä jotain muuta tänään?', reactEn: 'Oh, tomorrow? I mean, do you need anything else today?', why: 'Tuleeko muuta? means “Anything else?”, not “Are you coming?”. Say: Minulla on myös e-resepti.' },
       ],
@@ -97,7 +97,7 @@ export default {
       en: 'All right. Do you have your Kela card with you? With it you get the Kela reimbursement directly here.',
       skills: ['understand', 'details'],
       keys: ['tässä|kela'],
-      check: { q: 'Why does the pharmacist ask for your Kela card?', options: ['To take the Kela reimbursement off the price', 'To check your home address', 'To book you a doctor'], answer: 0, explain: '`Kela-korvaus` is the part of the medicine price Kela pays. With the card, the pharmacy takes it off the price at once.' },
+      check: { q: 'Why does the pharmacist ask for your Kela card?', options: ['To take the Kela reimbursement off the price', 'To check your home address', 'To book you a doctor'], answer: 0, explain: '`Kela-korvaus` is the part of the medicine price Kela pays. With the Kela card (or a photo ID), the pharmacy takes it off the price at once.' },
       replies: [
         { fi: 'On, tässä on Kela-kortti.', en: 'Yes, here is my Kela card.', q: 'best', next: 'bye' },
         { fi: 'Joo, tässä.', en: 'Yes, here.', q: 'best', next: 'bye' },

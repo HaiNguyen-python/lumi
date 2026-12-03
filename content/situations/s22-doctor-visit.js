@@ -13,9 +13,9 @@ export default {
   setting: 'You have had a fever and a bad sore throat for four days. You are at your appointment at the health centre (terveysasema). You have no long-term illnesses, take no regular medicines and have no allergies. You work in a shop.',
   goal: 'Explain your symptoms and history, understand the treatment, check how to take the medicine, and ask for a sick note for work.',
   tips: [
-    'Give the doctor the key facts first: what, since when, how bad. `Minulla on ollut kuumetta ja kova kurkkukipu neljä päivää.`',
+    'Give the doctor the key facts first: what, since when, how bad. `Minulla on ollut kuumetta ja kova kurkkukipu neljä päivää.` Doctors usually say `te`; if one switches to `sinä`, you can too.',
     'Didn’t understand a medical word? Ask at once: `Anteeksi, mitä … tarkoittaa?` Then check the dose by repeating it: `Eli kolme kertaa päivässä kymmenen päivän ajan?`',
-    'An electronic prescription (`e-resepti`) can be collected at any pharmacy in Finland; show your Kela card to get the reimbursement at once. Many employers accept your own word for the first days of illness; for longer, you need a sick note (`sairauslomatodistus`). Doctors usually say `te`; if one switches to `sinä`, you can too.',
+    'An electronic prescription (`e-resepti`) can be collected at any pharmacy in Finland; show your Kela card to get the Kela reimbursement at once. Many employers accept your own word for the first 1 to 3 days of illness (check your workplace’s rules); for longer, you need a sick note (`sairauslomatodistus`). If you get worse when the health centre is closed, call the medical helpline 116117 before going to `päivystys`.',
   ],
   start: 'hello',
   turns: {
@@ -43,21 +43,21 @@ export default {
       ],
     },
     history: {
-      say: 'Selvä. Onko teillä pitkäaikaissairauksia tai säännöllisiä lääkkeitä? Entä lääkeaineallergioita?',
+      say: 'Selvä. Onko teillä pitkäaikaissairauksia tai säännöllisesti käytössä olevia lääkkeitä? Entä lääkeaineallergioita?',
       en: 'All right. Do you have any long-term illnesses or regular medicines? What about drug allergies?',
       skills: ['understand', 'details'],
       keys: ['allergi', 'lääk|sairau'],
       check: { q: 'What does the doctor ask about?', options: ['Long-term illnesses, regular medicines and drug allergies', 'Your work and your employer', 'When the fever started'], answer: 0, explain: '`Pitkäaikaissairaus` = a long-term illness, `säännöllinen lääke` = a medicine you take regularly, `lääkeaineallergia` = an allergy to a medicine.' },
       replies: [
-        { fi: 'Ei ole sairauksia eikä säännöllisiä lääkkeitä. Allergioita ei myöskään ole.', en: 'No illnesses and no regular medicines. No allergies either.', q: 'best', why: 'You answer all three questions: the doctor needs every one of them before prescribing.', next: 'exam' },
+        { fi: 'Ei ole pitkäaikaissairauksia eikä säännöllisiä lääkkeitä. Allergioita ei myöskään ole.', en: 'No long-term illnesses and no regular medicines. No allergies either.', q: 'best', why: 'You answer all three questions: the doctor needs every one of them before prescribing.', next: 'exam' },
         { fi: 'Minulla ei ole muita sairauksia, eikä minulla ole allergioita. Otan joskus Buranaa kipuun.', en: 'I have no other illnesses, and I have no allergies. I sometimes take Burana (ibuprofen) for the pain.', q: 'best', why: 'Mentioning the painkiller you take is useful information for the doctor.', next: 'exam' },
         { fi: 'Ei.', en: 'No.', q: 'ok', issue: 'unclear', why: 'The doctor asked three things. Answer each: ei sairauksia, ei lääkkeitä, ei allergioita.', next: 'exam' },
         { fi: 'Kyllä, olen ollut sairaana neljä päivää.', en: 'Yes, I have been ill for four days.', q: 'bad', react: 'Niin, mutta kysyin pitkäaikaisista sairauksista, kuten astmasta tai diabeteksesta. Ja onko teillä allergioita lääkkeille?', reactEn: 'Yes, but I asked about long-term illnesses, like asthma or diabetes. And are you allergic to any medicines?', why: 'Pitkäaikaissairaus is a long-term illness like asthma or diabetes, not your current illness.' },
       ],
     },
     exam: {
-      say: 'Katsotaanpa. Avatkaa suu… Kurkku on tosi punainen. Otin nielusta pikatestin, ja se on positiivinen. Teillä on bakteerin aiheuttama nielutulehdus.',
-      en: 'Let’s have a look. Open your mouth… Your throat is very red. I took a rapid test from your throat, and it is positive. You have a throat infection caused by bacteria.',
+      say: 'Katsotaanpa. Avatkaa suu… Kurkku on tosi punainen. Otetaan nielusta vielä pikatesti. … No niin, testi on positiivinen. Teillä on bakteerin aiheuttama nielutulehdus.',
+      en: 'Let’s have a look. Open your mouth… Your throat is very red. Let’s also take a rapid test from your throat. … Right, the test is positive. You have a throat infection caused by bacteria.',
       skills: ['understand', 'repair'],
       keys: ['mitä|mikä|tarkoit|tarvitse|lääk|hoit'],
       check: { q: 'What does the doctor find?', options: ['A throat infection caused by bacteria', 'Nothing: the test is negative', 'The flu, caused by a virus'], answer: 0, explain: '`Positiivinen` here means the test found something: bacteria (`bakteeri`). `Nielutulehdus` = a throat infection.' },
@@ -68,8 +68,8 @@ export default {
       ],
     },
     explainword: {
-      say: 'Nielutulehdus tarkoittaa, että kurkku on tulehtunut. Tässä sen aiheuttaa bakteeri, joten tarvitsette antibiootin.',
-      en: 'A throat infection means your throat is inflamed. Here it is caused by bacteria, so you need an antibiotic.',
+      say: 'Nielutulehdus tarkoittaa, että kurkku on tulehtunut. Teillä sen aiheuttaa bakteeri, joten tarvitsette antibiootin.',
+      en: 'Nielutulehdus means that your throat is infected and inflamed. In your case it is caused by bacteria, so you need an antibiotic.',
       skills: ['understand'],
       keys: ['kiitos|selvä|ymmärrän'],
       replies: [
@@ -79,8 +79,8 @@ export default {
       ],
     },
     treatment: {
-      say: 'Kirjoitan teille sähköisen reseptin. Antibioottia otetaan kolme kertaa päivässä kymmenen päivän ajan. Lääkkeen saatte mistä tahansa apteekista, kun näytätte Kela-kortin.',
-      en: 'I’ll write you an electronic prescription. The antibiotic is taken three times a day for ten days. You can get the medicine from any pharmacy by showing your Kela card.',
+      say: 'Kirjoitan teille sähköisen reseptin. Antibioottia otetaan kolme kertaa päivässä kymmenen päivän ajan. Lääkkeen saatte mistä tahansa apteekista. Näyttäkää siellä Kela-kortti, niin saatte Kela-korvauksen heti.',
+      en: 'I’ll write you an electronic prescription. The antibiotic is taken three times a day for ten days. You can get the medicine from any pharmacy. Show your Kela card there, and you get the Kela reimbursement at once.',
       skills: ['understand', 'repair'],
       keys: ['kolme|3', 'kymmenen|10'],
       check: { q: 'How do you take the antibiotic?', options: ['Three times a day for ten days', 'Once a day for three days', 'Ten times a day for three days'], answer: 0, explain: '`Kolme kertaa päivässä` = three times a day. `Kymmenen päivän ajan` = for ten days.' },
@@ -115,8 +115,8 @@ export default {
       ],
     },
     leave: {
-      say: 'Kirjoitan teille sairauslomaa perjantaihin asti. Levätkää ja juokaa paljon. Jos olo ei parane kolmessa päivässä, tai jos nieleminen tai hengittäminen vaikeutuu, ottakaa heti yhteyttä terveysasemalle tai iltaisin päivystykseen.',
-      en: 'I’ll write you sick leave until Friday. Rest and drink plenty. If you don’t feel better in three days, or if swallowing or breathing gets harder, contact the health centre at once, or the emergency clinic in the evening.',
+      say: 'Kirjoitan teille sairauslomaa perjantaihin asti. Levätkää ja juokaa paljon. Jos olo ei parane kolmessa päivässä, tai jos nieleminen tai hengittäminen vaikeutuu, ottakaa heti yhteyttä terveysasemalle tai iltaisin ja viikonloppuisin päivystykseen.',
+      en: 'I’ll write you sick leave until Friday. Rest and drink plenty. If you don’t feel better in three days, or if swallowing or breathing gets harder, contact the health centre at once, or the emergency clinic in the evenings and at weekends.',
       skills: ['understand', 'repair'],
       keys: ['parane|huonompi|pahenee|soitan|yhteyttä'],
       check: { q: 'When should you contact the health centre again?', options: ['If you don’t feel better in three days or it gets hard to swallow or breathe', 'Only after ten days', 'Every day until Friday'], answer: 0, explain: '`Jos olo ei parane kolmessa päivässä` = if you don’t get better in three days. `Nieleminen` = swallowing, `hengittäminen` = breathing, `vaikeutuu` = gets harder. `Päivystys` is the emergency clinic.' },

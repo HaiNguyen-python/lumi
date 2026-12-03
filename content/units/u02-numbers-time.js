@@ -43,9 +43,10 @@ export default {
         { fi: 'Paljonko tämä maksaa?', en: 'How much does this cost?', alt: ['Mitä tämä maksaa?', 'Kuinka paljon tämä maksaa?'], spoken: 'Paljonks tää maksaa?', hint: 'Start with the question word for "how much".', skills: ['questions', 'shopping'] },
         { fi: 'Se maksaa kolme euroa.', en: 'It costs three euros.', spoken: 'Se maksaa kolme euroo.', hint: 'After a number, euro takes -a.', skills: ['numbers', 'shopping'] },
         { fi: 'Kirja maksaa kaksikymmentä euroa.', en: 'The book costs twenty euros.', spoken: 'Kirja maksaa kakskyt euroo.', hint: 'Twenty is "two tens", written as one word.', skills: ['numbers', 'shopping'] },
-        { fi: 'Olen kolmekymmentä vuotta vanha.', en: 'I am thirty years old.', alt: ['Minä olen kolmekymmentä vuotta vanha.', 'Olen kolmekymmentävuotias.', 'Minä olen kolmekymmentävuotias.', 'Olen kolmekymmentä vuotta.', 'Olen kolmekymmentä.', 'Minä olen kolmekymmentä.'], spoken: 'Mä oon kolkyt.', hint: 'After a number, vuosi (year) becomes vuotta.', skills: ['numbers', 'olla'] },
+        { fi: 'Olen kolmekymmentä vuotta vanha.', en: 'I am thirty years old.', alt: ['Minä olen kolmekymmentä vuotta vanha.', 'Olen kolmekymmentävuotias.', 'Minä olen kolmekymmentävuotias.', 'Olen kolmekymmentä.', 'Minä olen kolmekymmentä.'], spoken: 'Mä oon kolkyt.', hint: 'After a number, vuosi (year) becomes vuotta.', skills: ['numbers', 'olla'] },
         { fi: 'Mikä sinun puhelinnumerosi on?', en: 'What is your phone number?', alt: ['Mikä puhelinnumerosi on?', 'Mikä on sinun puhelinnumerosi?', 'Mikä on puhelinnumerosi?'], spoken: 'Mikä sun puhelinnumero on?', hint: 'Like asking a name: sinun + the noun with -si.', skills: ['questions', 'possessive'] },
         { fi: 'Se on liian kallis.', en: 'It is too expensive.', hint: '"Too" is liian, before the adjective.', skills: ['shopping', 'adjectives'] },
+        { fi: 'Tämä maksaa sata euroa.', en: 'This costs one hundred euros.', spoken: 'Tää maksaa sata euroo.', hint: 'One hundred is one short word, and euro takes -a after it.', skills: ['numbers', 'shopping'] },
         { fi: 'Kaksi plus kolme on viisi.', en: 'Two plus three is five.', alt: ['Kaksi plus kolme tekee viisi.'], spoken: 'Kaks plus kolme on viis.', hint: 'Plus is the same word as in English, and "is" is on.', skills: ['numbers'] },
       ],
       drills: [
@@ -104,13 +105,13 @@ export default {
       teach: [
         {
           title: 'Paljonko kello on?',
-          text: 'Ask the time with `Paljonko kello on?` and answer `Kello on kolme.`\n\n**Half** counts toward the **next** hour: `puoli kolme` is half way to three, so 2:30.\n\nQuarters: `varttia yli kaksi` (2:15), `varttia vaille kolme` (2:45). Minutes work the same way: `kymmentä yli viisi` (5:10), `viittä vaille kuusi` (5:55).',
+          text: 'Ask the time with `Paljonko kello on?` and answer `Kello on kolme.`\n\n**Half** counts toward the **next** hour: `puoli kolme` is half way to three, so 2:30.\n\nQuarters: `varttia yli kaksi` or `vartin yli kaksi` (2:15), `varttia vaille kolme` (2:45). Minutes work the same way: `kymmentä yli viisi` (5:10), `viittä vaille kuusi` (5:55).',
           examples: [{ fi: 'Kello on kolme.', en: 'It is three o\'clock.' }, { fi: 'Kello on puoli kolme.', en: 'It is half past two.' }, { fi: 'Kello on varttia vaille kolme.', en: 'It is quarter to three.' }],
-          spoken: 'In speech: `Paljonks kello on?` and `vartin yli kaks`.',
+          spoken: 'In speech: `Paljonks kello on?`, `vartin yli kaks` and `viis vaille kuus`.',
         },
         {
           title: 'At eight: kahdeksalta',
-          text: '"At" a time is **-lta / -ltä** on the number: `kahdeksan` → `kello kahdeksalta`, `kolme` → `kolmelta`.\n\nNumbers ending in **-n** lose it: `kymmenen` → `kymmeneltä`, `yhdeksän` → `yhdeksältä`. Some numbers change a little: `yksi` → `yhdeltä`, `kaksi` → `kahdelta`, `viisi` → `viideltä`, `kuusi` → `kuudelta`.\n\nAsk with `Mihin aikaan?` or `Moneltako?` (At what time?)',
+          text: '"At" a time is **-lta / -ltä** on the number: `kolme` → `kello kolmelta`, `neljä` → `neljältä`.\n\nNumbers ending in **-n** drop it first: `kahdeksan` → `kahdeksalta`, `kymmenen` → `kymmeneltä`. Some numbers change a little: `yksi` → `yhdeltä`, `kaksi` → `kahdelta`, `viisi` → `viideltä`, `kuusi` → `kuudelta`.\n\nAsk with `Mihin aikaan?` or `Moneltako?` (At what time?)',
           examples: [{ fi: 'kello kahdeksalta', en: 'at eight o\'clock' }, { fi: 'kello yhdeltä', en: 'at one o\'clock' }, { fi: 'Mihin aikaan?', en: 'At what time?' }],
           spoken: 'People often just say `Monelta?` and drop `kello`: `Nähdään kuudelta.`',
         },
@@ -127,13 +128,13 @@ export default {
         { fi: 'alkaa', en: 'to start' },
       ],
       sentences: [
-        { fi: 'Paljonko kello on?', en: 'What time is it?', alt: ['Mitä kello on?', 'Kuinka paljon kello on?'], spoken: 'Paljonks kello on?', hint: 'Literally "how much is the clock?".', skills: ['time', 'questions'] },
+        { fi: 'Paljonko kello on?', en: 'What time is it?', alt: ['Mitä kello on?', 'Kuinka paljon kello on?'], spoken: 'Paljonks kello on?', hint: 'Finns ask the time with the same question word as a price.', skills: ['time', 'questions'] },
         { fi: 'Kello on puoli kolme.', en: 'It is half past two.', spoken: 'Kello on puol kolme.', hint: 'Finns count the half toward the next hour.', skills: ['time'] },
-        { fi: 'Kello on varttia yli kuusi.', en: 'It is quarter past six.', spoken: 'Kello on vartin yli kuus.', hint: 'Quarter takes -a here, and "past" comes before the hour.', skills: ['time'] },
-        { fi: 'Kello on viittä vaille kahdeksan.', en: 'It is five to eight.', spoken: 'Kello on viittä vaille kaheksan.', hint: 'The minutes come first, then the word for "to", then the hour.', skills: ['time'] },
+        { fi: 'Kello on varttia yli kuusi.', en: 'It is quarter past six.', alt: ['Kello on vartin yli kuusi.'], spoken: 'Kello on vartin yli kuus.', hint: 'Quarter takes -a here, and "past" comes before the hour.', skills: ['time'] },
+        { fi: 'Kello on viittä vaille kahdeksan.', en: 'It is five to eight.', alt: ['Kello on viisi vaille kahdeksan.'], spoken: 'Kello on viittä vaille kaheksan.', hint: 'The minutes come first, then the word for "to", then the hour.', skills: ['time'] },
         { fi: 'Herään kello seitsemältä.', en: 'I wake up at seven o\'clock.', alt: ['Minä herään kello seitsemältä.', 'Herään kello seitsemän.', 'Minä herään kello seitsemän.', 'Herään seitsemältä.', 'Minä herään seitsemältä.'], spoken: 'Mä herään seittemältä.', hint: 'At a time: the number ends in -ltä.', skills: ['time', 'verbs-present'] },
         { fi: 'Elokuva alkaa kello yhdeksältä.', en: 'The film starts at nine o\'clock.', alt: ['Elokuva alkaa kello yhdeksän.', 'Elokuva alkaa yhdeksältä.'], spoken: 'Leffa alkaa yheksältä.', hint: 'Nine loses its final -n before the ending for "at".', skills: ['time', 'ablative'] },
-        { fi: 'Mihin aikaan kauppa aukeaa?', en: 'What time does the shop open?', alt: ['Moneltako kauppa aukeaa?', 'Monelta kauppa aukeaa?', 'Milloin kauppa aukeaa?', 'Mihin aikaan kauppa avataan?'], spoken: 'Monelta kauppa aukee?', hint: 'The question starts with two words meaning "at what time".', skills: ['time', 'questions'] },
+        { fi: 'Mihin aikaan kauppa aukeaa?', en: 'What time does the shop open?', alt: ['Moneltako kauppa aukeaa?', 'Monelta kauppa aukeaa?', 'Milloin kauppa aukeaa?', 'Mihin aikaan kauppa avataan?', 'Moneltako kauppa avataan?', 'Monelta kauppa avataan?', 'Milloin kauppa avataan?', 'Mihin aikaan kauppa avautuu?', 'Moneltako kauppa avautuu?'], spoken: 'Monelta kauppa aukee?', hint: 'The question starts with two words meaning "at what time".', skills: ['time', 'questions'] },
         { fi: 'Työpäivä loppuu kello neljältä.', en: 'The working day ends at four o\'clock.', alt: ['Työpäivä loppuu kello neljä.', 'Työpäivä päättyy kello neljältä.', 'Työpäivä päättyy kello neljä.', 'Työpäivä loppuu neljältä.'], spoken: 'Työpäivä loppuu neljältä.', hint: 'At a time: add -ltä to the number.', skills: ['time', 'ablative'] },
       ],
       drills: [
@@ -241,6 +242,15 @@ export default {
           options: ['ensi', 'huomenna', 'tänään'],
           en: 'I am on holiday next week.',
           explain: 'Next week is ensi viikolla.',
+          skills: ['days'],
+        },
+        {
+          kind: 'fill',
+          text: 'Menen kirjastoon ___.',
+          answer: 'keskiviikkona',
+          options: ['keskiviikko', 'keskiviikkona', 'keskiviikossa'],
+          en: 'I am going to the library on Wednesday.',
+          explain: '"On" a day adds -na to the basic form: keskiviikko → keskiviikkona.',
           skills: ['days'],
         },
         {

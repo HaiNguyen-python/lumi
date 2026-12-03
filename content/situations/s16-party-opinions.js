@@ -38,7 +38,7 @@ export default {
       check: { q: 'What does Tuomas think about remote work?', options: ['It is the best, because there is no commute', 'It is lonely and boring', 'It is fine, but only one day a week'], answer: 0, explain: '`Parasta ikinä` = the best ever; `ei tarvii istua bussissa` = no need to sit on the bus.' },
       replies: [
         { fi: 'Olen samaa mieltä, mutta minusta toimistolla on kiva nähdä työkavereita.', en: 'I agree, but I think it’s nice to see colleagues at the office.', q: 'best', why: '`Olen samaa mieltä, mutta …` agrees and still adds your own view: very natural in Finnish.', next: 'transport' },
-        { fi: 'Minusta etätyö on hyvä, koska aikaa säästyy. Toisaalta kotona tulee joskus yksinäistä.', en: 'I think remote work is good, because you save time. On the other hand, at home it sometimes gets lonely.', q: 'best', why: 'An opinion, a reason with koska and another side with toisaalta: exactly how to discuss.', next: 'transport' },
+        { fi: 'Minusta etätyö on hyvä, koska aikaa säästyy. Toisaalta kotona on joskus yksinäistä.', en: 'I think remote work is good, because you save time. On the other hand, it is sometimes lonely at home.', q: 'best', why: 'An opinion, a reason with koska and another side with toisaalta: exactly how to discuss.', next: 'transport' },
         { fi: 'Joo, samaa mieltä.', en: 'Yeah, I agree.', q: 'ok', issue: 'blunt', why: 'Fine, but it stops the conversation. Add a reason: Olen samaa mieltä, koska …', next: 'whyq' },
         { fi: 'Minä menen töihin bussilla.', en: 'I go to work by bus.', q: 'bad', react: 'Ai, okei. Mut mitä mieltä sä oot etätyöstä? Onks se hyvä juttu?', reactEn: 'Oh, okay. But what do you think about remote work? Is it a good thing?', why: 'Tuomas asked your opinion of remote work (etätyö). Start with Minusta … or Olen samaa mieltä, mutta …' },
       ],
@@ -57,7 +57,7 @@ export default {
       say: 'No joo. Mut mun mielestä julkinen liikenne täällä on ihan surkeeta. Bussit on aina myöhässä.',
       en: 'Well, yeah. But in my opinion public transport here is really awful. The buses are always late.',
       skills: ['opinion'],
-      keys: ['eri mieltä|en ole', 'koska|minusta|mielestäni'],
+      keys: ['eri mieltä|en ole|en ihan|en usko', 'koska|minusta|mielestäni|toisaalta'],
       check: { q: 'What does Tuomas say about public transport?', options: ['It is awful: the buses are always late', 'It is good but expensive', 'He never uses it'], answer: 0, explain: '`Surkeeta` (puhekieli for surkeaa) = awful; `bussit on aina myöhässä` = the buses are always late.' },
       replies: [
         { fi: 'Olen vähän eri mieltä. Minusta bussit kulkevat aika hyvin, koska niitä menee tosi usein.', en: 'I disagree a bit. I think the buses run quite well, because they go really often.', q: 'best', why: '`Vähän eri mieltä` softens the disagreement, and koska gives the reason. Polite and clear.', next: 'winter' },
@@ -73,7 +73,7 @@ export default {
       keys: ['entä|mitä mieltä|mitä sinä|mitä sä|tykkäätkö|tykkäät sinä|tykkäät sä', 'talv|lumi|lunta|pimeä|kylmä'],
       replies: [
         { fi: 'Minusta talvi on vähän liian pimeä, mutta lumi on kaunis. Entä sinä?', en: 'I think the winter is a bit too dark, but the snow is beautiful. What about you?', q: 'best', why: 'Your opinion with two sides, then `Entä sinä?` gives the turn back. That is how a conversation keeps going.', next: 'ski' },
-        { fi: 'Tykkään, kun on lunta. Pimeys on vaikeaa. Mitä mieltä sinä olet talvesta?', en: 'I like it when there is snow. The darkness is hard. What do you think about winter?', q: 'best', next: 'ski' },
+        { fi: 'Tykkään, kun on lunta. Mutta pimeys on raskasta. Mitä mieltä sinä olet talvesta?', en: 'I like it when there is snow. But the darkness is hard. What do you think about winter?', q: 'best', next: 'ski' },
         { fi: 'Minusta talvi on liian pimeä.', en: 'I think winter is too dark.', q: 'ok', issue: 'blunt', why: 'A fine opinion, but now the conversation stops. Ask back: Entä sinä?', next: 'ski' },
         { fi: 'Kyllä, minä tykkään sinusta.', en: 'Yes, I like you.', q: 'bad', react: 'Heh, kiitos! Mut kysyin talvesta. Tykkäätsä Suomen talvesta?', reactEn: 'Heh, thanks! But I asked about winter. Do you like the Finnish winter?', why: 'Tykätä takes the elative: tykkään talvesta = I like winter; tykkään sinusta = I like you. Answer about the winter and ask back: Entä sinä?' },
       ],

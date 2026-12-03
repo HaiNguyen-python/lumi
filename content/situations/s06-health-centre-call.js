@@ -13,7 +13,7 @@ export default {
   setting: 'You have had a fever and a sore throat for three days. You call your health centre (terveysasema) in the morning.',
   goal: 'Explain your symptoms, get an appointment, and make sure you understood the time.',
   tips: [
-    'On the phone, say your name first: `Hei, täällä on …` or `Hei, nimeni on …`. Finns get to the point quickly.',
+    'On the phone, say your name first: `Hei, täällä on …` or `Hei, nimeni on …`. Have your `henkilötunnus` (personal identity code) ready: the nurse will usually ask for it.',
     'Give the key facts at once: what, since when, how bad. `Minulla on ollut kuumetta kolme päivää.`',
     'Repeat times and dates back to check them: `Eli torstaina kello 10.15?` This is normal and polite.',
   ],
@@ -23,7 +23,7 @@ export default {
       say: 'Terveysasema, hoitaja Laine, hyvää huomenta.',
       en: 'Health centre, nurse Laine, good morning.',
       skills: ['phone', 'greet'],
-      keys: ['nimeni|täällä|olen'],
+      keys: ['nimeni|täällä|tässä|olen'],
       replies: [
         { fi: 'Huomenta, täällä on {name}. Haluaisin varata ajan lääkärille.', en: 'Good morning, this is {name}. I would like to book an appointment with a doctor.', q: 'best', why: 'Name first, then why you call: exactly how Finns start a phone call.', next: 'what' },
         { fi: 'Haluaisin varata ajan lääkärille.', en: 'I would like to book an appointment with a doctor.', q: 'ok', issue: 'unclear', why: 'Polite, but on the phone you should say who you are first: Täällä on … or Nimeni on …', next: 'askname' },
@@ -65,7 +65,7 @@ export default {
       say: 'Kuinka korkea kuume on ollut?',
       en: 'How high has the fever been?',
       skills: ['details'],
-      keys: ['39|kolmekymmentäyhdeksän|38|kolmekymmentäkahdeksan'],
+      keys: ['39|38|40|37|kolmekymmentä|neljäkymmentä'],
       replies: [
         { fi: 'Noin 39 astetta.', en: 'About 39 degrees.', q: 'best', why: 'A number is what the nurse needs.', next: 'time' },
         { fi: 'Se on ollut aika korkea, noin 38 tai 39.', en: 'It has been quite high, about 38 or 39.', q: 'best', next: 'time' },
@@ -86,7 +86,7 @@ export default {
       ],
     },
     confirm: {
-      say: 'Kyllä, tänään puoli kolme. Ottakaa Kela-kortti mukaan, ja ilmoittautukaa aulassa, kun tulette.',
+      say: 'Kyllä, tänään puoli kolme. Ottakaa Kela-kortti mukaan ja ilmoittautukaa aulassa, kun tulette.',
       en: 'Yes, today at half past two. Bring your Kela card, and check in at the lobby when you arrive.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|selvä'],

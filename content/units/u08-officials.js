@@ -106,7 +106,7 @@ export default {
         },
         {
           title: 'Who keeps your details',
-          text: 'Your `henkilötunnus` and address are kept by **DVV** (Digital and Population Data Services Agency). When you move, make a `muuttoilmoitus` (notice of move) online or at Posti.\n\nYour `verokortti` comes from **Vero** (the Tax Administration). You can order a new one in **OmaVero** (MyTax).',
+          text: 'Your `henkilötunnus` and address are kept by **DVV** (Digital and Population Data Services Agency). When you move, make a `muuttoilmoitus` (notice of move) within a week, online at muuttoilmoitus.fi: one notice goes to both DVV and Posti.\n\nYour `verokortti` comes from **Vero** (the Tax Administration). You can order a new one in **OmaVero** (MyTax).',
           examples: [{ fi: 'Tein muuttoilmoituksen.', en: 'I made a notice of move.' }, { fi: 'Tilaan uuden verokortin.', en: 'I am ordering a new tax card.' }],
         },
       ],
@@ -126,11 +126,11 @@ export default {
         { fi: 'Minulla ei ole vielä henkilötunnusta.', en: "I don't have a personal identity code yet.", alt: ['Minulla ei vielä ole henkilötunnusta.'], spoken: 'Mulla ei oo vielä hetua.', hint: 'Negative "have": minulla ei ole, and the thing takes the partitive.', skills: ['negation', 'partitive'] },
         { fi: 'Osoitteeni on Rantatie 4 A 7.', en: 'My address is Rantatie 4 A 7.', alt: ['Minun osoitteeni on Rantatie 4 A 7.'], spoken: 'Mun osote on Rantatie 4 A 7.', hint: '"My" is the -ni ending on osoite; the stem is osoittee-.', skills: ['possessive', 'officials'] },
         { fi: 'Muutin uuteen osoitteeseen viime kuussa.', en: 'I moved to a new address last month.', alt: ['Minä muutin uuteen osoitteeseen viime kuussa.', 'Viime kuussa muutin uuteen osoitteeseen.'], spoken: 'Mä muutin uuteen osotteeseen viime kuussa.', hint: 'Past tense of muuttaa; "to" an address: both words take the into-ending.', skills: ['verbs-past', 'illative'] },
-        { fi: 'Tarvitsen uuden verokortin.', en: 'I need a new tax card.', alt: ['Minä tarvitsen uuden verokortin.'], spoken: 'Mä tarviin uuden verokortin.', hint: 'The whole object takes -n: uusi becomes uude- + -n.', skills: ['officials', 'genitive'] },
+        { fi: 'Tarvitsen uuden verokortin.', en: 'I need a new tax card.', alt: ['Minä tarvitsen uuden verokortin.'], spoken: 'Mä tarviin uuden verokortin.', hint: 'The whole object takes -n, on both words; uusi changes its stem like vesi → veden.', skills: ['officials', 'genitive'] },
         { fi: 'Verokortin voi tilata OmaVerosta.', en: 'You can order a tax card from MyTax.', alt: ['OmaVerosta voi tilata verokortin.', 'Verokortin voi tilata OmaVerossa.', 'OmaVerossa voi tilata verokortin.'], hint: 'A general "you can": voi with no subject; MyTax is OmaVero, with -sta.', skills: ['officials', 'elative'] },
         { fi: 'Haluaisin avata pankkitilin.', en: 'I would like to open a bank account.', alt: ['Minä haluaisin avata pankkitilin.'], spoken: 'Mä haluisin avata pankkitilin.', hint: 'Conditional of haluta, then the basic verb; the account takes -n.', skills: ['conditional', 'officials'] },
-        { fi: 'Olkaa hyvä ja täyttäkää tämä lomake.', en: 'Please fill in this form.', alt: ['Täyttäkää tämä lomake, olkaa hyvä.', 'Ole hyvä ja täytä tämä lomake.'], hint: 'Polite "please" first, then täyttää with -kää.', skills: ['imperative', 'officials'] },
-        { fi: 'Mihin minun pitää allekirjoittaa?', en: 'Where do I need to sign?', alt: ['Mihin minun täytyy allekirjoittaa?', 'Missä minun pitää allekirjoittaa?', 'Mihin pitää allekirjoittaa?', 'Mihin kohtaan minun pitää allekirjoittaa?'], spoken: 'Mihin mun pitää allekirjottaa?', hint: 'Must-sentences: the person takes -n, then pitää and the basic verb.', skills: ['must', 'questions'] },
+        { fi: 'Olkaa hyvä ja täyttäkää tämä lomake.', en: 'Please fill in this form.', alt: ['Täyttäkää tämä lomake, olkaa hyvä.', 'Ole hyvä ja täytä tämä lomake.', 'Täytä tämä lomake, ole hyvä.'], hint: 'Polite "please" first, then täyttää with -kää.', skills: ['imperative', 'officials'] },
+        { fi: 'Mihin minun pitää allekirjoittaa?', en: 'Where do I need to sign?', alt: ['Mihin minun täytyy allekirjoittaa?', 'Missä minun pitää allekirjoittaa?', 'Mihin pitää allekirjoittaa?', 'Mihin kohtaan minun pitää allekirjoittaa?', 'Mihin kohtaan pitää allekirjoittaa?', 'Mihin minun täytyy kirjoittaa nimeni?', 'Mihin minun pitää kirjoittaa nimeni?'], spoken: 'Mihin mun pitää allekirjottaa?', hint: 'Must-sentences: the person takes -n, then pitää and the basic verb.', skills: ['must', 'questions'] },
       ],
       drills: [
         {
@@ -199,6 +199,7 @@ export default {
         { fi: 'soittopyyntö', en: 'callback request' },
         { fi: 'asiakaspalvelu', en: 'customer service' },
         { fi: 'vastata', en: 'to answer' },
+        { fi: 'jättää', en: 'to leave (a message, a request)' },
       ],
       sentences: [
         { fi: 'Odottakaa hetki.', en: 'Wait a moment.', alt: ['Odota hetki.'], spoken: 'Hetki vaan.', hint: 'Polite command: odotta- + -kaa; "a moment" is hetki.', skills: ['imperative', 'phone'] },
@@ -207,7 +208,7 @@ export default {
         { fi: 'Soitan hakemukseni takia.', en: 'I am calling about my application.', alt: ['Minä soitan hakemukseni takia.', 'Soitan hakemukseni vuoksi.', 'Soitan hakemukseeni liittyen.'], hint: 'Takia (because of) comes after the word; "my" is -ni.', skills: ['phone', 'possessive'] },
         { fi: 'Olen jonottanut jo puoli tuntia.', en: 'I have already been queuing for half an hour.', alt: ['Minä olen jonottanut jo puoli tuntia.', 'Olen jo jonottanut puoli tuntia.'], spoken: 'Mä oon jonottanu jo puol tuntii.', hint: 'Perfect: olen + the -nut form of jonottaa.', skills: ['phone', 'perfect'] },
         { fi: 'Voinko jättää soittopyynnön?', en: 'Can I leave a callback request?', alt: ['Voisinko jättää soittopyynnön?'], spoken: 'Voinks mä jättää soittopyynnön?', hint: 'Voida with -n and the -ko question ending; the request takes -n.', skills: ['phone', 'questions'] },
-        { fi: 'Anteeksi, mikä teidän nimenne oli?', en: 'Sorry, what was your name?', alt: ['Anteeksi, mikä nimenne oli?', 'Anteeksi, mikä sinun nimesi oli?', 'Anteeksi, mikä nimesi oli?'], spoken: 'Sori, mikä sun nimi oli?', hint: 'Past tense of olla at the end; polite "your" is teidän + -nne.', skills: ['phone', 'possessive'] },
+        { fi: 'Anteeksi, mikä teidän nimenne oli?', en: 'Sorry, what was your name?', alt: ['Anteeksi, mikä nimenne oli?', 'Anteeksi, mikä sinun nimesi oli?', 'Anteeksi, mikä nimesi oli?'], spoken: 'Anteeks, mikä teidän nimi oli?', hint: 'Past tense of olla at the end; polite "your" is teidän + -nne.', skills: ['phone', 'possessive'] },
         { fi: 'Puhelu katkesi kesken.', en: 'The call got cut off.', alt: ['Puhelu katkesi.'], hint: 'Past tense of katketa; kesken means "in the middle".', skills: ['phone', 'verbs-past'] },
       ],
       drills: [

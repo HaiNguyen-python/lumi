@@ -14,9 +14,9 @@ export default {
   setting: 'You live at Koivukuja 3 B in Espoo. Coming home, you find your elderly neighbour lying on the floor of the stairwell at the bottom of the stairs. He does not answer when you speak to him. You call 112.',
   goal: 'Say what happened and where, answer the operator’s questions, follow the instructions and stay on the line until you are told you can hang up.',
   tips: [
-    '112 is the one emergency number in Finland for ambulance, fire and police. The operator leads the call: answer the questions, do what you are told, and hang up only when you hear `Voitte lopettaa puhelun`.',
-    'Say what happened and where at once, and always the municipality too: the same street name exists in many towns. `Naapurini kaatui, eikä hän herää. Osoite on Koivukuja 3 B, Espoo.`',
-    'If you don’t understand an instruction, say so straight away: `Anteeksi, en ymmärrä`. Calls are answered in Finnish and Swedish, and English usually works too: `Puhutteko englantia?`',
+    '112 is the one emergency number in Finland for ambulance, fire and police. The operator leads the call: answer the questions, do what you are told, and hang up only when you hear `Voitte lopettaa puhelun`. The 112 Suomi app sends your exact location with the call.',
+    'Say what happened and where at once, and always the municipality too: the same street name exists in many towns. `Naapurini kaatui eikä hän herää. Osoite on Koivukuja 3 B, Espoo.`',
+    'If you don’t understand an instruction, say so straight away: `Anteeksi, en ymmärrä`. Calls are answered in Finnish and Swedish, and in English too: `Puhutteko englantia?` For other languages the operator can bring an interpreter into the call.',
   ],
   start: 'answer',
   turns: {
@@ -24,11 +24,11 @@ export default {
       say: 'Hätäkeskus. Mitä on tapahtunut?',
       en: 'Emergency Response Centre. What has happened?',
       skills: ['phone', 'explain'],
-      keys: ['kaatu', 'herä|tajuton|vastaa'],
+      keys: ['kaatu|makaa|lattia', 'herä|tajuton|vastaa'],
       replies: [
-        { fi: 'Naapurini kaatui portaissa, eikä hän herää.', en: 'My neighbour fell on the stairs, and he doesn’t wake up.', q: 'best', why: 'What happened and how the person is now, in one sentence: the operator can send help at once.', next: 'where' },
+        { fi: 'Naapurini kaatui portaissa eikä hän herää.', en: 'My neighbour fell on the stairs, and he doesn’t wake up.', q: 'best', why: 'What happened and how the person is now, in one sentence: the operator can send help at once.', next: 'where' },
         { fi: 'Vanha mies kaatui rappukäytävässä. Hän ei vastaa, kun puhun hänelle.', en: 'An old man fell in the stairwell. He doesn’t answer when I talk to him.', q: 'best', next: 'where' },
-        { fi: 'Apua! Tarvitsen ambulanssin!', en: 'Help! I need an ambulance!', q: 'ok', issue: 'unclear', why: 'Many people start like this, and the operator will help you. But say what happened: Naapurini kaatui, eikä hän herää.', next: 'where' },
+        { fi: 'Apua! Tarvitsen ambulanssin!', en: 'Help! I need an ambulance!', q: 'ok', issue: 'unclear', why: 'Many people start like this, and the operator will help you. But say what happened: Naapurini kaatui eikä hän herää.', next: 'where' },
         { fi: 'Hän nukkuu lattialla.', en: 'He is sleeping on the floor.', q: 'bad', react: 'Nukkuuko hän, vai onko hän tajuton? Mitä on tapahtunut?', reactEn: 'Is he sleeping, or is he unconscious? What has happened?', why: 'Nukkua means to sleep. Say what happened (kaatui = fell) and that he does not wake up (ei herää) or does not answer (ei vastaa).' },
       ],
     },
@@ -55,7 +55,7 @@ export default {
       ],
     },
     wake: {
-      say: 'Apu on matkalla. Älkää lopettako puhelua ennen kuin annan luvan. Menkää hänen luokseen, puhutelkaa häntä kovalla äänellä ja ravistelkaa olkapäistä. Herääkö hän?',
+      say: 'Apu on matkalla. Älkää lopettako puhelua ennen kuin annan luvan. Menkää hänen luokseen, puhutelkaa häntä kovalla äänellä ja ravistelkaa häntä olkapäistä. Herääkö hän?',
       en: 'Help is on the way. Don’t hang up before I tell you to. Go to him, speak to him loudly and shake him by the shoulders. Does he wake up?',
       skills: ['understand'],
       keys: ['ei', 'herää|vastaa|reagoi|liiku'],
@@ -95,7 +95,7 @@ export default {
       keys: ['kylje|selvä|käänsin|käännän'],
       replies: [
         { fi: 'Selvä. Nyt hän on kyljellään.', en: 'Okay. Now he is on his side.', q: 'best', why: 'You say when it is done, so the operator knows.', next: 'door' },
-        { fi: 'Pää lattiaan?', en: 'The head on the floor?', q: 'bad', react: 'Ei, vaan hän makaa kyljellään, ja suu on lattiaa kohti. Silloin hän voi hengittää vapaasti.', reactEn: 'No: he lies on his side, with his mouth facing the floor. Then he can breathe freely.', why: 'He lies on his side (kyljellään) and only the mouth faces the floor. Say Selvä when it is done.' },
+        { fi: 'Pää lattiaan?', en: 'The head on the floor?', q: 'bad', react: 'Ei, vaan hän makaa kyljellään ja suu on lattiaa kohti. Silloin hän voi hengittää vapaasti.', reactEn: 'No: he lies on his side, with his mouth facing the floor. Then he can breathe freely.', why: 'He lies on his side (kyljellään) and only the mouth faces the floor. Say Selvä when it is done.' },
       ],
     },
     door: {
@@ -111,13 +111,13 @@ export default {
       ],
     },
     end: {
-      say: 'Hyvä. Ambulanssi on nyt pihalla. Voitte lopettaa puhelun.',
-      en: 'Good. The ambulance is in the yard now. You can end the call.',
+      say: 'Hyvä. Pysykää hänen luonaan. Ambulanssi on nyt perillä, voitte lopettaa puhelun.',
+      en: 'Good. Stay with him. The ambulance has arrived now, you can end the call.',
       end: true,
     },
   },
   phrases: [
-    { fi: 'Naapurini kaatui, eikä hän herää.', en: 'My neighbour fell, and he doesn’t wake up.' },
+    { fi: 'Naapurini kaatui eikä hän herää.', en: 'My neighbour fell, and he doesn’t wake up.' },
     { fi: 'Osoite on Koivukuja 3 B, Espoo.', en: 'The address is Koivukuja 3 B, Espoo.' },
     { fi: 'Hän hengittää.', en: 'He is breathing.' },
     { fi: 'Anteeksi, en ymmärrä.', en: 'Sorry, I don’t understand.' },

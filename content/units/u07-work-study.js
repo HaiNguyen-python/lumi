@@ -39,14 +39,14 @@ export default {
         { fi: 'etsiä', en: 'to look for' },
       ],
       sentences: [
-        { fi: 'Mitä teet työksesi?', en: 'What do you do for a living?', alt: ['Mitä sinä teet työksesi?', 'Mitä te teette työksenne?'], spoken: 'Mitä sä teet työks?', hint: 'Literally "what do you do as your work": työ + -kse- (as) + -si (your).', skills: ['questions', 'work'] },
+        { fi: 'Mitä teet työksesi?', en: 'What do you do for a living?', alt: ['Mitä sinä teet työksesi?', 'Mitä te teette työksenne?'], spoken: 'Mitä sä teet työks?', hint: 'Literally "what do you do as your work": work takes the "as" ending and then "your" (-si).', skills: ['questions', 'work'] },
         { fi: 'Olen sairaanhoitaja.', en: 'I am a nurse.', alt: ['Minä olen sairaanhoitaja.'], spoken: 'Mä oon sairaanhoitaja.', hint: 'A job after olla needs no ending and no word for "a".', skills: ['olla', 'work'] },
         { fi: 'Olen töissä sairaalassa.', en: 'I work at a hospital.', alt: ['Minä olen töissä sairaalassa.', 'Työskentelen sairaalassa.', 'Minä työskentelen sairaalassa.', 'Teen töitä sairaalassa.', 'Minä teen töitä sairaalassa.'], spoken: 'Mä oon töissä sairaalassa.', hint: '"At work" is töissä; the hospital takes -ssa.', skills: ['inessive', 'work'] },
         { fi: 'Mikko on kokki ravintolassa.', en: 'Mikko is a cook in a restaurant.', alt: ['Mikko on kokkina ravintolassa.', 'Mikko on ravintolassa kokkina.'], hint: 'A restaurant is an "inside" place: -ssa.', skills: ['inessive', 'work'] },
         { fi: 'Aino työskentelee tehtaalla.', en: 'Aino works at a factory.', alt: ['Aino on töissä tehtaalla.', 'Aino tekee töitä tehtaalla.'], hint: 'A factory takes -lla, and tehdas changes its stem.', skills: ['adessive', 'work'] },
         { fi: 'Etsin uutta työpaikkaa.', en: 'I am looking for a new job.', alt: ['Minä etsin uutta työpaikkaa.', 'Etsin uutta työtä.', 'Minä etsin uutta työtä.'], spoken: 'Mä etsin uutta duunia.', hint: 'You are still looking, so the object takes the partitive.', skills: ['partitive', 'work'] },
         { fi: 'Ahmed ajaa bussia Helsingissä.', en: 'Ahmed drives a bus in Helsinki.', hint: 'Driving a vehicle as work: the vehicle takes the partitive.', skills: ['partitive', 'work'] },
-        { fi: 'Minulla ei ole nyt työtä.', en: "I don't have a job now.", alt: ['Minulla ei ole työtä nyt.', 'Nyt minulla ei ole työtä.', 'Minulla ei nyt ole työtä.'], spoken: 'Mulla ei oo nyt duunia.', hint: 'In the negative, the thing you do not have takes the partitive.', skills: ['negation', 'partitive'] },
+        { fi: 'Minulla ei ole nyt työtä.', en: "I don't have a job now.", alt: ['Minulla ei ole työtä nyt.', 'Nyt minulla ei ole työtä.', 'Minulla ei nyt ole työtä.', 'Minulla ei ole nyt töitä.', 'Minulla ei nyt ole töitä.', 'Minulla ei ole nyt työpaikkaa.', 'Minulla ei nyt ole työpaikkaa.'], spoken: 'Mulla ei oo nyt duunia.', hint: 'In the negative, the thing you do not have takes the partitive.', skills: ['negation', 'partitive'] },
       ],
       drills: [
         {
@@ -115,6 +115,7 @@ export default {
         { fi: 'menin', en: 'I went' },
         { fi: 'opiskelin', en: 'I studied' },
         { fi: 'muuttaa', en: 'to move (home)' },
+        { fi: 'kertoa', en: 'to tell' },
       ],
       sentences: [
         { fi: 'Kerro vähän itsestäsi.', en: 'Tell me a little about yourself.', alt: ['Kerro itsestäsi vähän.', 'Kertokaa vähän itsestänne.'], hint: 'Command form of kertoa; "about yourself" is itse + -stä + -si.', skills: ['imperative', 'work'] },
@@ -144,6 +145,15 @@ export default {
           en: 'Yesterday we cooked together.',
           explain: 'Eilen needs the past. Past of tehdä with me: te- + -i- + -mme = teimme.',
           skills: ['verbs-past'],
+        },
+        {
+          kind: 'fill',
+          text: 'Eilen Mikko ei ___ töissä.',
+          answer: 'ollut',
+          options: ['ollut', 'oli', 'ole'],
+          en: 'Yesterday Mikko was not at work.',
+          explain: 'Past negative: ei + the -ut form of olla, ollut. The plain past oli is only for yes-sentences.',
+          skills: ['negation', 'verbs-past'],
         },
         {
           kind: 'dialogue',
@@ -192,12 +202,13 @@ export default {
         { fi: 'työkaveri', en: 'colleague' },
         { fi: 'kurssi', en: 'course' },
         { fi: 'kotitehtävä', en: 'homework task', spoken: 'läksy' },
+        { fi: 'tunti', en: 'lesson, hour' },
         { fi: 'opiskella', en: 'to study' },
       ],
       sentences: [
         { fi: 'Olen huomenna aamuvuorossa.', en: 'I am on the morning shift tomorrow.', alt: ['Minä olen huomenna aamuvuorossa.', 'Olen aamuvuorossa huomenna.', 'Huomenna olen aamuvuorossa.', 'Minulla on huomenna aamuvuoro.'], spoken: 'Mä oon huomenna aamuvuorossa.', hint: 'Being on a shift uses the "in" ending.', skills: ['inessive', 'work'] },
         { fi: 'Kahvitauko alkaa kymmeneltä.', en: 'The coffee break starts at ten.', alt: ['Kahvitauko alkaa kello kymmenen.', 'Kahvitauko alkaa kello kymmeneltä.'], hint: '"At ten" is one word ending in -ltä.', skills: ['time', 'work'] },
-        { fi: 'Voitko vaihtaa vuoroa kanssani?', en: 'Can you swap shifts with me?', alt: ['Voisitko vaihtaa vuoroa kanssani?', 'Voitko vaihtaa vuoron kanssani?', 'Voisitko vaihtaa vuoron kanssani?', 'Voitko vaihtaa kanssani vuoroa?', 'Voisitko vaihtaa kanssani vuoroa?'], spoken: 'Voiksä vaihtaa vuoroo mun kaa?', hint: 'Swap is vaihtaa; "with me" is one word ending in -ni.', skills: ['questions', 'work'] },
+        { fi: 'Voitko vaihtaa vuoroa kanssani?', en: 'Can you swap shifts with me?', alt: ['Voisitko vaihtaa vuoroa kanssani?', 'Voitko vaihtaa vuoroja kanssani?', 'Voisitko vaihtaa vuoroja kanssani?', 'Voitko vaihtaa vuoron kanssani?', 'Voisitko vaihtaa vuoron kanssani?', 'Voitko vaihtaa kanssani vuoroa?', 'Voisitko vaihtaa kanssani vuoroa?'], spoken: 'Voiksä vaihtaa vuoroo mun kaa?', hint: 'Swap is vaihtaa; "with me" is one word ending in -ni.', skills: ['questions', 'work'] },
         { fi: 'Miten viikonloppu meni?', en: 'How was the weekend?', alt: ['Miten viikonloppusi meni?', 'Kuinka viikonloppu meni?', 'Miten sinun viikonloppusi meni?', 'Millainen viikonloppu oli?'], spoken: 'Mites viikonloppu meni?', hint: 'Literally "how did the weekend go": past of mennä.', skills: ['verbs-past', 'questions'] },
         { fi: 'Opiskelen suomea iltaisin.', en: 'I study Finnish in the evenings.', alt: ['Minä opiskelen suomea iltaisin.', 'Iltaisin opiskelen suomea.'], spoken: 'Mä opiskelen suomee iltasin.', hint: 'The language takes the partitive; "in the evenings" ends in -isin.', skills: ['study', 'partitive'] },
         { fi: 'Käyn suomen kurssilla kaksi kertaa viikossa.', en: 'I go to a Finnish course twice a week.', alt: ['Minä käyn suomen kurssilla kaksi kertaa viikossa.', 'Käyn suomen kielen kurssilla kaksi kertaa viikossa.', 'Käyn kaksi kertaa viikossa suomen kurssilla.'], spoken: 'Mä käyn suomen kurssilla kaks kertaa viikossa.', hint: 'Attending a course is käydä + -lla; "twice a week" is "two times in a week".', skills: ['study', 'adessive'] },

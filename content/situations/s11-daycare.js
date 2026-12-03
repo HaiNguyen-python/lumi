@@ -36,7 +36,7 @@ export default {
       say: 'Kiva tavata! Leolla oli ihan hyvä päivä. Se söi hyvin ja nukkui päiväunet, mut iltapäivällä se oli vähän väsyny ja sano, että korvaan sattuu.',
       en: 'Nice to meet you! Leo had quite a good day. He ate well and had his nap, but in the afternoon he was a bit tired and said his ear hurts.',
       skills: ['understand', 'request'],
-      keys: ['kuume'],
+      keys: ['kuume|kipeä|sairas|korva'],
       check: { q: 'What did Sanna say about Leo’s day?', options: ['He ate and slept well, but later said his ear hurts', 'He did not eat or sleep', 'He had a fever all day'], answer: 0, explain: '`Söi hyvin` = ate well, `nukkui päiväunet` = had his nap, `korvaan sattuu` = his ear hurts.' },
       replies: [
         { fi: 'Voi ei! Oliko hänellä kuumetta?', en: 'Oh no! Did he have a fever?', q: 'best', why: 'A short follow-up question: you show you care and you get the key fact.', next: 'fever' },
@@ -53,7 +53,7 @@ export default {
       replies: [
         { fi: 'Selvä. Jos hän on kipeä, ilmoitan aamulla sovelluksessa.', en: 'Okay. If he is ill, I’ll let you know in the app in the morning.', q: 'best', why: 'You repeat what you will do: Sanna knows you understood.', next: 'outing' },
         { fi: 'Okei, laitan viestin, jos hän jää kotiin.', en: 'Okay, I’ll send a message if he stays home.', q: 'best', next: 'outing' },
-        { fi: 'Selvä, tuon hänet huomenna, vaikka hän on kipeä.', en: 'Okay, I’ll bring him tomorrow even if he is ill.', q: 'bad', react: 'Ei, kipeenä sen pitää olla kotona. Ilmoita vaan sovelluksessa, jos hän jää kotiin.', reactEn: 'No, when he is ill he has to stay at home. Just tell us in the app if he stays home.', why: 'An ill child stays at home in Finland, and the parent tells the daycare (usually in the app) in the morning.' },
+        { fi: 'Selvä, tuon hänet huomenna, vaikka hän on kipeä.', en: 'Okay, I’ll bring him tomorrow even if he is ill.', q: 'bad', react: 'Ei, kipeenä sen pitää olla kotona. Ilmoita vaan sovelluksessa, jos se jää kotiin.', reactEn: 'No, when he is ill he has to stay at home. Just tell us in the app if he stays home.', why: 'An ill child stays at home in Finland, and the parent tells the daycare (usually in the app) in the morning.' },
       ],
     },
     outing: {
@@ -79,7 +79,7 @@ export default {
       ],
     },
     food: {
-      say: 'Joo, just niin. Retki kestää koko aamupäivän, ja syödään metsässä. Laitan siitä vielä viestin sovellukseen.',
+      say: 'Joo, just niin. Retki kestää koko aamupäivän ja syödään metsässä. Laitan siitä vielä viestin sovellukseen.',
       en: 'Yes, exactly. The outing lasts the whole morning, and we’ll eat in the forest. I’ll send a message about it in the app too.',
       skills: ['request', 'understand'],
       keys: ['eväs|eväät|ruoka|ruoat|ruoan'],

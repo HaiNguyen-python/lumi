@@ -24,7 +24,7 @@ export default {
       say: 'Moi! No, mitäs sä teit viikonloppuna?',
       en: 'Hi! So, what did you do at the weekend?',
       skills: ['smalltalk', 'understand'],
-      keys: ['olin|kävin|lepäsin|siivosin|tein'],
+      keys: ['olin|kävin|lepäsin|siivosin|tein|menin|katsoin|nukuin|vietin|tapasin|pelasin'],
       replies: [
         { fi: 'Moi! Olin kotona ja kävin lenkillä. Ihan rauhallinen viikonloppu.', en: 'Hi! I was at home and went for a run. A pretty quiet weekend.', q: 'best', why: 'Short, with one or two details: just right for a coffee break.', next: 'askback' },
         { fi: 'Ei mitään erikoista. Kävin kaupassa ja lepäsin.', en: 'Nothing special. I went shopping and rested.', q: 'best', why: 'Ei mitään erikoista is a very Finnish answer, and perfectly friendly.', next: 'askback' },

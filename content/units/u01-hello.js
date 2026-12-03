@@ -40,7 +40,8 @@ export default {
         { fi: 'Hyvää huomenta!', en: 'Good morning!', alt: ['Huomenta!'], hint: 'Start with the word for "good".', skills: ['greetings'] },
         { fi: 'Hyvää iltaa!', en: 'Good evening!', alt: ['Iltaa!'], hint: 'Evening is ilta; after hyvää it ends in -aa.', skills: ['greetings'] },
         { fi: 'Hyvää yötä!', en: 'Good night!', hint: 'Night is yö; after hyvää it gets -tä.', skills: ['greetings'] },
-        { fi: 'Kiitos paljon!', en: 'Thank you very much!', alt: ['Paljon kiitoksia!', 'Kiitoksia paljon!'], spoken: 'Kiitti paljon!', hint: '"Very much" is paljon, and it comes after the thanks.', skills: ['greetings'] },
+        { fi: 'Kiitos paljon!', en: 'Thank you very much!', alt: ['Paljon kiitoksia!', 'Kiitoksia paljon!'], spoken: 'Kiitti paljon!', hint: '"Very much" is the word for "a lot", and it usually comes after the thanks.', skills: ['greetings'] },
+        { fi: 'Kiitos, samoin!', en: 'Thanks, you too!', spoken: 'Kiitti, samoin!', hint: 'Thank first, then one word that means "the same to you".', skills: ['greetings'] },
         { fi: 'Nähdään huomenna!', en: 'See you tomorrow!', alt: ['Huomenna nähdään!'], spoken: 'Nähään huomenna!', hint: 'Tomorrow is huomenna.', skills: ['greetings'] },
         { fi: 'Anteeksi, en ymmärrä.', en: "Sorry, I don't understand.", alt: ['Anteeksi, minä en ymmärrä.'], spoken: 'Sori, mä en ymmärrä.', hint: '"I don\'t" is en, then the verb.', skills: ['greetings', 'negation'] },
         { fi: 'Hyvää viikonloppua!', en: 'Have a nice weekend!', alt: ['Mukavaa viikonloppua!'], spoken: 'Hyvää viikkaria!', hint: 'Weekend is viikonloppu; after hyvää it ends in -a.', skills: ['greetings'] },
@@ -92,7 +93,7 @@ export default {
       teach: [
         {
           title: 'Minä olen: the verb "to be"',
-          text: 'The verb `olla` (to be) changes with the person:\n\n`minä olen`, `sinä olet`, `hän on`\n`me olemme`, `te olette`, `he ovat`\n\nThe ending shows the person, so you can drop `minä` and `sinä`: `Olen Anna.`',
+          text: 'The verb `olla` (to be) changes with the person:\n\n`minä olen`, `sinä olet`, `hän on`\n`me olemme`, `te olette`, `he ovat`\n\nThe ending shows the person, so you can drop `minä`, `sinä`, `me` and `te`: `Olen Anna.` Keep `hän` and `he`.',
           examples: [{ fi: 'Minä olen Anna.', en: 'I am Anna.' }, { fi: 'Sinä olet Mikko.', en: 'You are Mikko.' }, { fi: 'Hän on opettaja.', en: 'She is a teacher.' }],
           spoken: 'In speech: `mä oon`, `sä oot`, `se on`. Many Finns use `se` (it) for people too.',
         },
@@ -119,7 +120,7 @@ export default {
         { fi: 'Minun nimeni on Mikko.', en: 'My name is Mikko.', alt: ['Nimeni on Mikko.'], spoken: 'Mun nimi on Mikko.', hint: '"My name" is minun nimeni.', skills: ['possessive'] },
         { fi: 'Hauska tutustua!', en: 'Nice to meet you!', alt: ['Hauska tavata!'], hint: 'Two words: "nice" and "to get to know".', skills: ['greetings'] },
         { fi: 'Hän on opettaja.', en: 'She is a teacher.', spoken: 'Se on opettaja.', hint: 'One word covers both he and she.', skills: ['olla', 'pronouns'] },
-        { fi: 'Mistä sinä olet kotoisin?', en: 'Where are you from?', alt: ['Mistä olet kotoisin?', 'Mistä sinä olet?', 'Mistä olet?'], spoken: 'Mistä sä oot kotoisin?', hint: '"From where" is one word: mistä.', skills: ['questions', 'olla'] },
+        { fi: 'Mistä sinä olet kotoisin?', en: 'Where are you from?', alt: ['Mistä olet kotoisin?', 'Mistä sinä olet?', 'Mistä olet?', 'Mistä te olette kotoisin?', 'Mistä olette kotoisin?'], spoken: 'Mistä sä oot kotoisin?', hint: '"From where" is one word: mistä.', skills: ['questions', 'olla'] },
         { fi: 'Olen kotoisin Vietnamista.', en: 'I am from Vietnam.', alt: ['Minä olen kotoisin Vietnamista.', 'Olen Vietnamista.', 'Minä olen Vietnamista.'], spoken: 'Mä oon Vietnamista.', hint: 'The country takes -sta (from).', skills: ['olla', 'elative'] },
         { fi: 'Me olemme ystäviä.', en: 'We are friends.', alt: ['Olemme ystäviä.'], spoken: 'Me ollaan kavereita.', hint: 'With me, olla becomes olemme.', skills: ['olla', 'pronouns'] },
       ],
@@ -197,7 +198,7 @@ export default {
         { fi: 'Puhutko englantia?', en: 'Do you speak English?', alt: ['Puhutko sinä englantia?', 'Puhutteko englantia?'], spoken: 'Puhuks sä englantii?', hint: 'Add the question ending to the verb.', skills: ['questions', 'verbs-present'] },
         { fi: 'Puhun vähän suomea.', en: 'I speak a little Finnish.', alt: ['Minä puhun vähän suomea.', 'Puhun suomea vähän.', 'Minä puhun suomea vähän.'], spoken: 'Mä puhun vähän suomee.', hint: 'The language takes -a: suomea.', skills: ['verbs-present', 'partitive'] },
         { fi: 'Ymmärrätkö suomea?', en: 'Do you understand Finnish?', alt: ['Ymmärrätkö sinä suomea?', 'Ymmärrättekö suomea?'], spoken: 'Ymmärrätsä suomee?', hint: 'The verb has ä, so the question ending is -kö.', skills: ['questions'] },
-        { fi: 'Voitko puhua hitaammin?', en: 'Can you speak more slowly?', alt: ['Voisitko puhua hitaammin?', 'Voitteko puhua hitaammin?', 'Voisitteko puhua hitaammin?'], spoken: 'Voiks sä puhuu hitaammin?', hint: '"Can you" is voitko; "more slowly" is hitaammin.', skills: ['questions'] },
+        { fi: 'Voitko puhua hitaammin?', en: 'Can you speak more slowly?', alt: ['Voisitko puhua hitaammin?', 'Voitteko puhua hitaammin?', 'Voisitteko puhua hitaammin?'], spoken: 'Voiks sä puhuu hitaammin?', hint: 'Ask with "can" + -ko, then the basic form of "speak". "More slowly" is the -mmin form of hitaasti.', skills: ['questions'] },
         { fi: 'En puhu ruotsia.', en: "I don't speak Swedish.", alt: ['Minä en puhu ruotsia.'], spoken: 'Mä en puhu ruotsii.', hint: 'Negative: en + the verb without its ending.', skills: ['negation'] },
       ],
       drills: [

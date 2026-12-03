@@ -11,10 +11,10 @@ export default {
   units: ['u02', 'u06', 'u07'],
   yki: true,
   partner: { role: 'your supervisor', fi: 'Esihenkilö', register: 'sinä', voice: 'A' },
-  setting: 'It is 7.30 on a Wednesday morning. You woke up with a fever and a sore throat. You call your supervisor (esihenkilö) Sanna. Today at ten you had a meeting with a customer; your colleague Mikko knows the customer too.',
+  setting: 'It is 7.30 on a Wednesday morning. You woke up with a fever and a sore throat. You call your supervisor (esihenkilö) Sanna. Today at ten you have a meeting with a customer; your colleague Mikko knows the customer too.',
   goal: 'Say you are ill and cannot come to work, since when and for how long, understand the sick-note rule, and hand over today’s meeting.',
   tips: [
-    'Give the main message at once: `Olen kipeänä, enkä pääse tänään töihin.` Call or message as early as you can, before your shift starts.',
+    'Give the main message at once: `Olen kipeänä enkä pääse tänään töihin.` Call or message as early as you can, before your shift starts.',
     'You do not have to tell your boss the diagnosis. `Minulla on kuumetta ja flunssa` is enough.',
     'Sick-note rules differ: at many workplaces your own notice is enough for the first few days, after that you need a sick note (`sairauslomatodistus`). Check your own workplace’s rules.',
   ],
@@ -24,7 +24,7 @@ export default {
       say: 'Moi, Sanna.',
       en: 'Hi, Sanna speaking.',
       skills: ['phone', 'greet'],
-      keys: ['täällä|tässä|olen'],
+      keys: ['täällä|tässä|olen|oon|nimeni'],
       replies: [
         { fi: 'Moi Sanna, täällä {name}.', en: 'Hi Sanna, this is {name}.', q: 'best', why: 'Name first: the normal way to start a phone call in Finland, even if she may see your number.', next: 'why' },
         { fi: 'Hei, tässä on {name}.', en: 'Hi, this is {name}.', q: 'best', next: 'why' },
@@ -37,10 +37,10 @@ export default {
       skills: ['explain', 'phone'],
       keys: ['sairas|kipeä|kuume|flunssa', 'töihin|tänään'],
       replies: [
-        { fi: 'Ei kovin hyvää. Olen kipeänä, enkä pääse tänään töihin.', en: 'Not very good. I’m ill, and I can’t come to work today.', q: 'best', why: 'The honest answer and the main message at once. Sanna can plan straight away.', next: 'since' },
-        { fi: 'Huonosti. Minulla on kuumetta, en voi tulla tänään töihin.', en: 'Badly. I have a fever, I can’t come to work today.', q: 'best', next: 'since' },
+        { fi: 'Ei kovin hyvää. Olen kipeänä enkä pääse tänään töihin.', en: 'Not very good. I’m ill, and I can’t come to work today.', q: 'best', why: 'The honest answer and the main message at once. Sanna can plan straight away.', next: 'since' },
+        { fi: 'Huonoa. Minulla on kuumetta. En voi tulla tänään töihin.', en: 'Not good. I have a fever. I can’t come to work today.', q: 'best', next: 'since' },
         { fi: 'Hyvää, kiitos! Entä sinulle?', en: 'Good, thanks! And you?', q: 'ok', issue: 'unclear', why: 'A polite reflex, but you are ill and that is why you call. Here the honest answer works: Ei kovin hyvää. Olen kipeänä.', next: 'what' },
-        { fi: 'Olen sairaala.', en: 'I am a hospital.', q: 'bad', react: 'Siis ootko sä sairaalassa? Mitä on tapahtunu?', reactEn: 'Wait, are you in hospital? What’s happened?', why: 'Sairaala is a hospital; ill is sairas or kipeä. Say: Olen kipeänä, enkä pääse tänään töihin.' },
+        { fi: 'Olen sairaala.', en: 'I am a hospital.', q: 'bad', react: 'Siis ootko sä sairaalassa? Mitä on tapahtunu?', reactEn: 'Wait, are you in hospital? What’s happened?', why: 'Sairaala is a hospital; ill is sairas or kipeä. Say: Olen kipeänä enkä pääse tänään töihin.' },
       ],
     },
     what: {
@@ -50,15 +50,15 @@ export default {
       keys: ['sairas|kipeä|kuume|flunssa', 'töihin|tänään'],
       replies: [
         { fi: 'Valitettavasti olen kipeänä. En pääse tänään töihin.', en: 'Unfortunately I’m ill. I can’t come to work today.', q: 'best', next: 'since' },
-        { fi: 'Minulla on kuumetta, enkä voi tulla tänään töihin.', en: 'I have a fever, and I can’t come to work today.', q: 'best', next: 'since' },
-        { fi: 'Koska herään aina aikaisin.', en: 'Because I always wake up early.', q: 'bad', react: 'Heh, okei. Mut onks kaikki hyvin? Tuutko sä töihin?', reactEn: 'Heh, okay. But is everything all right? Are you coming to work?', why: 'Sanna asks why you are calling. Get to the point: Olen kipeänä, enkä pääse tänään töihin.' },
+        { fi: 'Minulla on kuumetta enkä voi tulla tänään töihin.', en: 'I have a fever, and I can’t come to work today.', q: 'best', next: 'since' },
+        { fi: 'Koska herään aina aikaisin.', en: 'Because I always wake up early.', q: 'bad', react: 'Heh, okei. Mut onks kaikki hyvin? Tuutko sä töihin?', reactEn: 'Heh, okay. But is everything all right? Are you coming to work?', why: 'Sanna asks why you are calling. Get to the point: Olen kipeänä enkä pääse tänään töihin.' },
       ],
     },
     since: {
       say: 'Voi ei. Mistä asti oot ollu kipeenä?',
       en: 'Oh no. Since when have you been ill?',
       skills: ['details', 'understand'],
-      keys: ['eilen|eilis|yöllä|aamu'],
+      keys: ['eilen|eilis|yöllä|aamu|toissa|maanantai|tiistai'],
       replies: [
         { fi: 'Eilen illasta asti. Minulla on kuumetta ja kurkku on kipeä.', en: 'Since yesterday evening. I have a fever and a sore throat.', q: 'best', why: 'Since when, and the main symptoms in a few words. No need for more detail.', next: 'howlong' },
         { fi: 'Tänä aamuna heräsin kuumeeseen.', en: 'This morning I woke up with a fever.', q: 'best', next: 'howlong' },
@@ -89,8 +89,8 @@ export default {
       ],
     },
     note: {
-      say: 'Okei. Muista, että meillä oma ilmoitus riittää kolmeksi päiväksi. Jos oot pidempään poissa, tarvitaan sairauslomatodistus.',
-      en: 'Okay. Remember that here your own notice is enough for three days. If you are away longer, we need a sick note.',
+      say: 'Selvä. Muista, että meillä oma ilmoitus riittää kolmeksi päiväksi. Jos oot pidempään poissa, tarvitaan sairauslomatodistus.',
+      en: 'All right. Remember that here your own notice is enough for three days. If you are away longer, we need a sick note.',
       skills: ['understand', 'details'],
       keys: ['kolme|3|pidempään|yli', 'todistu'],
       check: { q: 'At this workplace, when do you need a sick note?', options: ['If you are away more than three days', 'From the first day', 'Never'], answer: 0, explain: '`Oma ilmoitus riittää kolmeksi päiväksi` = your own notice is enough for three days. Rules differ between workplaces: check yours.' },
@@ -131,7 +131,7 @@ export default {
   },
   phrases: [
     { fi: 'Moi, täällä …', en: 'Hi, this is … (on the phone)' },
-    { fi: 'Olen kipeänä, enkä pääse tänään töihin.', en: 'I’m ill, and I can’t come to work today.' },
+    { fi: 'Olen kipeänä enkä pääse tänään töihin.', en: 'I’m ill, and I can’t come to work today.' },
     { fi: 'Eilen illasta asti.', en: 'Since yesterday evening.' },
     { fi: 'Luulen, että pari päivää.', en: 'A couple of days, I think.' },
     { fi: 'Kello kymmenen on palaveri asiakkaan kanssa.', en: 'At ten there’s a meeting with a customer.' },

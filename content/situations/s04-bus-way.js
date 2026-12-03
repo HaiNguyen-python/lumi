@@ -24,12 +24,12 @@ export default {
       en: 'Yes? Do you need help?',
       skills: ['greet', 'request'],
       polite: true,
-      keys: ['rautatieasema|asema|asemalle', 'miten|millä|mikä'],
+      keys: ['rautatieasema|asema', 'miten|millä|mikä|missä|mihin|minne'],
       replies: [
         { fi: 'Joo, kiitos. Miten pääsen rautatieasemalle?', en: 'Yes, thanks. How do I get to the railway station?', q: 'best', why: 'Kiitos for the offer, then the question at once.', next: 'which' },
         { fi: 'Anteeksi, millä pääsee asemalle?', en: 'Excuse me, how (by what) do you get to the station?', q: 'best', why: 'Millä pääsee asks which bus or tram goes there.', next: 'which' },
         { fi: 'Rautatieasema?', en: 'Railway station?', q: 'ok', issue: 'blunt', why: 'Understood, but one word sounds abrupt with a stranger. Ask: Anteeksi, miten pääsen rautatieasemalle?', next: 'which' },
-        { fi: 'Anteeksi, missä on rautakauppa?', en: 'Excuse me, where is the hardware store?', q: 'bad', react: 'Rautakauppa? Se on tossa kulman takana. Vai tarkotitko rautatieasemaa?', reactEn: 'The hardware store? It’s just round the corner. Or did you mean the railway station?', why: 'Rautakauppa is a hardware store. The railway station is rautatieasema, or just asema.' },
+        { fi: 'Joo, onko rautakauppa tuolla päin?', en: 'Yes, is the hardware store over that way?', q: 'bad', react: 'Rautakauppa? Se on tossa kulman takana. Vai tarkotitko rautatieasemaa?', reactEn: 'The hardware store? It’s just round the corner. Or did you mean the railway station?', why: 'Rautakauppa is a hardware store. The railway station is rautatieasema, or just asema.' },
       ],
     },
     which: {
@@ -73,7 +73,7 @@ export default {
       say: 'Okei. Mihin aikaan sun juna lähtee?',
       en: 'Okay. What time does your train leave?',
       skills: ['details', 'understand'],
-      keys: ['kello|puoli'],
+      keys: ['kello|puoli|yhdeltä|kahdelta|kolmelta|neljältä|viideltä|kuudelta|seitsemältä|kahdeksalta|yhdeksältä|kymmeneltä|0|1|2|3|4|5|6|7|8|9'],
       check: { q: 'What does she want to know?', options: ['When your train leaves', 'Where your train goes', 'If you have a ticket'], answer: 0, explain: '`Mihin aikaan` = at what time; `lähtee` = leaves.' },
       replies: [
         { fi: 'Kello kaksitoista. Kuinka kauan matka kestää?', en: 'At twelve. How long does the trip take?', q: 'best', next: 'answer' },
