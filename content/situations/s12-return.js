@@ -94,7 +94,7 @@ export default {
     },
     thanks: {
       say: 'Kiitos. Ostit ne kolmantena syyskuuta, eli takuu on voimassa. Tässä uudet. Säilytä tämä vaihtokuitti siltä varalta, että niihin tulee vielä jotain vikaa.',
-      en: 'Thanks. You bought them on the third of September, so the warranty is valid. Here are the new ones. Keep this exchange receipt in case something else goes wrong with them.',
+      en: 'Thanks. You bought them on the third of September, so the warranty is valid. Here are the new ones. Keep this exchange receipt in case anything goes wrong with them later.',
       skills: ['understand', 'greet'],
       keys: ['kiitos|kiitti'],
       check: { q: 'What should you keep?', options: ['The exchange receipt', 'The old headphones', 'The box of the old headphones'], answer: 0, explain: '`Säilytä tämä vaihtokuitti` = keep this exchange receipt.' },

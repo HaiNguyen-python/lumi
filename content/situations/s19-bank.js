@@ -24,7 +24,7 @@ export default {
       en: 'Good day and welcome! You had an appointment at ten, didn’t you?',
       skills: ['greet', 'request'],
       polite: true,
-      keys: ['pankkitili|tili|tilin'],
+      keys: ['tili|tilin|pankkitil*'],
       replies: [
         { fi: 'Päivää, kyllä. Nimeni on {name}. Haluaisin avata pankkitilin.', en: 'Good day, yes. My name is {name}. I would like to open a bank account.', q: 'best', why: 'Greeting, your name and your errand in two short sentences.', next: 'why' },
         { fi: 'Hei, kyllä. Tulin avaamaan tilin.', en: 'Hello, yes. I’ve come to open an account.', q: 'best', next: 'why' },
@@ -48,7 +48,7 @@ export default {
       say: 'Selvä. Onko teillä mukana henkilöllisyystodistus ja oleskelulupakortti?',
       en: 'All right. Do you have an ID document and your residence permit card with you?',
       skills: ['understand', 'details'],
-      keys: ['passi|henkilöllisyystodistus|henkilökortti', 'oleskelulupa|oleskelu'],
+      keys: ['passi|henkilöllis*|henkilökort*', 'oleskelulupa|oleskelu'],
       replies: [
         { fi: 'On. Tässä on passini ja oleskelulupakorttini.', en: 'Yes. Here are my passport and my residence permit card.', q: 'best', why: 'You name both documents, so the adviser knows you have everything.', next: 'hetu' },
         { fi: 'Kyllä, tässä passi ja oleskelulupakortti.', en: 'Yes, here are the passport and the residence permit card.', q: 'best', next: 'hetu' },
@@ -59,7 +59,7 @@ export default {
       say: 'Kiitos. Onko teillä jo suomalainen henkilötunnus? Sitä tarvitaan verkkopankkitunnuksiin.',
       en: 'Thank you. Do you already have a Finnish personal identity code? It is needed for online banking codes.',
       skills: ['understand', 'details'],
-      keys: ['henkilötunnus|hetu|tunnus'],
+      keys: ['hetu|henkilötunnu*|tunnu*'],
       replies: [
         { fi: 'On. Sain henkilötunnuksen, kun rekisteröidyin Digi- ja väestötietovirastossa.', en: 'Yes. I got a personal identity code when I registered at the Digital and Population Data Services Agency.', q: 'best', why: 'Yes, and where it comes from: clear and complete. (Many people get the code from Migri with their residence permit instead.)', next: 'codes' },
         { fi: 'Kyllä, minulla on henkilötunnus.', en: 'Yes, I have a personal identity code.', q: 'best', next: 'codes' },

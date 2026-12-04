@@ -50,7 +50,7 @@ export default {
       keys: ['yksin|kanssa', 'palk|tulo|töissä|työssä'],
       replies: [
         { fi: 'Asun yksin. Olen osa-aikatyössä kaupassa, ja palkka on noin 1 200 euroa kuukaudessa.', en: 'I live alone. I work part-time in a shop, and my pay is about 1,200 euros a month.', q: 'best', why: 'Both questions answered with concrete facts: who lives with you, where you work, and about how much you earn.', next: 'docs' },
-        { fi: 'Asun yksin, ja olen töissä kaupassa noin 20 tuntia viikossa.', en: 'I live alone, and I work in a shop about 20 hours a week.', q: 'best', next: 'docs' },
+        { fi: 'Asun yksin ja olen töissä kaupassa noin 20 tuntia viikossa.', en: 'I live alone, and I work in a shop about 20 hours a week.', q: 'best', next: 'docs' },
         { fi: 'Asun yksin.', en: 'I live alone.', q: 'ok', issue: 'unclear', why: 'A good start, but the clerk also asked about your income. Add your work and pay.', next: 'income' },
         { fi: 'Asun Turussa, Kaskenkatu 5.', en: 'I live in Turku, Kaskenkatu 5.', q: 'bad', react: 'Kiitos, mutta asutteko yksin vai jonkun kanssa? Ja onko teillä tuloja?', reactEn: 'Thank you, but do you live alone or with someone? And do you have an income?', why: 'Asutteko yksin? asks who you live with, not where. Answer Asun yksin and say what you earn.' },
       ],
@@ -72,7 +72,7 @@ export default {
       keys: ['vuokrasopim'],
       check: { q: 'What do you usually attach to the application?', options: ['The rental agreement', 'Your passport and a photo', 'Your payslips from the last year'], answer: 0, explain: '`Hakemukseen liitetään vuokrasopimus` = you attach the rental agreement. Kela gets pay information (`palkkatiedot`) from the Incomes Register (`tulorekisteri`), so payslips are usually not needed.' },
       replies: [
-        { fi: 'Selvä. Eli liitän vuokrasopimuksen, eikä palkkatodistuksia tarvita?', en: 'Okay. So I attach the rental agreement, and payslips are not needed?', q: 'best', why: 'Repeating what you heard checks that you understood: one attachment, no payslips.', next: 'online' },
+        { fi: 'Selvä. Eli liitän vuokrasopimuksen, eikä palkkalaskelmia tarvita?', en: 'Okay. So I attach the rental agreement, and payslips are not needed?', q: 'best', why: 'Repeating what you heard checks that you understood: one attachment, no payslips.', next: 'online' },
         { fi: 'Vuokrasopimus on minulla puhelimessa. Riittääkö se?', en: 'I have the rental agreement on my phone. Is that enough?', q: 'best', why: 'A practical question: it shows you understood and saves a second visit.', next: 'online' },
         { fi: 'Selvä, tuon passin.', en: 'Okay, I’ll bring my passport.', q: 'bad', react: 'Passia ei tarvita hakemukseen. Liitteeksi tarvitaan yleensä vain vuokrasopimus.', reactEn: 'A passport isn’t needed for the application. Usually the only attachment needed is the rental agreement.', why: 'The clerk said the attachment is the vuokrasopimus (rental agreement). Repeat it back to check.' },
       ],
@@ -122,7 +122,7 @@ export default {
   },
   phrases: [
     { fi: 'Haluaisin kysyä asumistuesta.', en: 'I would like to ask about housing allowance.' },
-    { fi: 'Asun yksin, ja olen osa-aikatyössä.', en: 'I live alone, and I work part-time.' },
+    { fi: 'Asun yksin ja olen osa-aikatyössä.', en: 'I live alone, and I work part-time.' },
     { fi: 'Eli liitän hakemukseen vuokrasopimuksen?', en: 'So I attach the rental agreement to the application?' },
     { fi: 'Minulla ei ole vielä pankkitunnuksia.', en: 'I don’t have online banking codes yet.' },
     { fi: 'Se sopisi hyvin. Eli ensi tiistaina kello 13.15?', en: 'That would suit me well. So next Tuesday at 13:15?' },

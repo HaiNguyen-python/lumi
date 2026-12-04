@@ -46,19 +46,19 @@ export default {
       ],
     },
     includes: {
-      say: 'Siihen kuuluu salaattipöytä, päivän lämmin ruoka, leipä, juoma ja kahvi. Onko sulla joku erityisruokavalio?',
+      say: 'Siihen kuuluu salaattipöytä, päivän lämmin ruoka, leipä, juoma ja kahvi. Onko sulla jotain erityisruokavaliota?',
       en: 'It includes the salad buffet, the warm dish of the day, bread, a drink and coffee. Do you have a special diet?',
       skills: ['understand', 'explain'],
       keys: ['gluteeni'],
       check: { q: 'What is NOT mentioned as part of the full lunch?', options: ['Dessert', 'Coffee', 'The salad buffet'], answer: 0, explain: '`Salaattipöytä` = salad buffet, `leipä` = bread, `juoma` = a drink, `kahvi` = coffee. No dessert (`jälkiruoka`) was mentioned.' },
       replies: [
         { fi: 'Kiva. Joo, en voi syödä gluteenia.', en: 'Nice. Yes, I can’t eat gluten.', q: 'best', why: 'Your diet in one short sentence: the cashier knows at once what to tell you.', next: 'food' },
-        { fi: 'On, gluteeniton. Mikä tänään on gluteenitonta?', en: 'Yes, gluten-free. What is gluten-free today?', q: 'best', next: 'food' },
+        { fi: 'On, gluteeniton. Mikä on tänään gluteenitonta?', en: 'Yes, gluten-free. What is gluten-free today?', q: 'best', next: 'food' },
         { fi: 'Ei ole, kiitos.', en: 'No, thanks.', q: 'bad', react: 'Okei, hyvä! Ota sitten vapaasti mitä vaan.', reactEn: 'Okay, good! Then help yourself to anything.', why: 'Erityisruokavalio means a special diet. You cannot eat gluten, so say it: En voi syödä gluteenia.' },
       ],
     },
     diet: {
-      say: 'Selvä. Onko sulla allergioita tai joku erityisruokavalio?',
+      say: 'Selvä. Onko sulla allergioita tai jotain erityisruokavaliota?',
       en: 'All right. Do you have allergies or a special diet?',
       skills: ['explain'],
       keys: ['gluteeni'],
@@ -105,7 +105,7 @@ export default {
     },
     end: {
       say: 'Kiva kuulla! Tervetuloa uudestaan!',
-      en: 'Nice to hear! Welcome back any time!',
+      en: 'Good to hear! Come again!',
       end: true,
     },
   },

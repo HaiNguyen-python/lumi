@@ -179,7 +179,7 @@ export default {
     {
       id: 'a2-s3', skill: 'speaking', title: 'Kertominen: viikonloppu',
       instruction: 'Kerro, mitä teit viime viikonloppuna. Mitä teit lauantaina ja sunnuntaina? Kenen kanssa olit? Millainen viikonloppu oli?',
-      instructionEn: 'Tell what you did last weekend: what you did on Saturday and Sunday, who you were with, and what the weekend was like. (In the YKI speaking test you also tell about your own life, in the past tense.)',
+      instructionEn: 'Tell what you did last weekend: what you did on Saturday and Sunday, who you were with, and what the weekend was like. (The YKI speaking test also has tasks where you tell about your own life and experiences.)',
       prepSec: 30, speakSec: 45,
       keywords: ['viikonloppu|lauantai|sunnuntai', 'kävin|menin', 'kanssa', 'söimme|söin|syötiin', 'oli', 'kotona'],
       model: 'Viime viikonloppuna oli kaunis sää. Lauantaiaamuna kävin kaupassa ja siivosin kotona. Iltapäivällä menin ystäväni kanssa uimahalliin. Illalla söimme yhdessä pizzaa ja katsoimme elokuvan. Sunnuntaina nukuin pitkään, ja sitten soitin äidilleni. Viikonloppu oli rauhallinen ja mukava.',

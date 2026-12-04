@@ -63,7 +63,7 @@ export default {
       replies: [
         { fi: 'Ai, selvä. Kiitos!', en: 'Oh, okay. Thanks!', q: 'best', next: 'borrow' },
         { fi: 'Ymmärrän. Näppäilen sen nyt.', en: 'I understand. I’ll type it now.', q: 'best', next: 'borrow' },
-        { fi: 'Okei, minun koodi on 4321.', en: 'Okay, my code is 4321.', q: 'bad', react: 'Hups, älä kerro sitä mulle! Näppäile se vaan itse laitteeseen.', reactEn: 'Oops, don’t tell me! Just type it into the device yourself.', why: 'A PIN is secret (salainen): type it yourself, never say it aloud.' },
+        { fi: 'Okei, minun koodini on 4321.', en: 'Okay, my code is 4321.', q: 'bad', react: 'Hups, älä kerro sitä mulle! Näppäile se vaan itse laitteeseen.', reactEn: 'Oops, don’t tell me! Just type it into the device yourself.', why: 'A PIN is secret (salainen): type it yourself, never say it aloud.' },
       ],
     },
     borrow: {

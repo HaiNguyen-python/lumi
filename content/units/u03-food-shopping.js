@@ -22,7 +22,7 @@ export default {
         },
         {
           title: 'Kaksi kahvia',
-          text: 'After a number from 2 up, the drink or food takes the same **-a / -ä** ending: `kaksi kahvia`, `kolme teetä`, `kaksi pullaa`.\n\nWith one, it stays in the basic form: `yksi kahvi`.\n\nAt the counter you will often hear `Täällä vai mukaan?` (For here or to go?)',
+          text: 'After a number from 2 up, the drink or food takes the same **-a / -ä** ending: `kaksi kahvia`, `kolme teetä`, `kaksi pullaa`.\n\nWith one, it stays in the basic form when you just name it: `yksi kahvi`. After `otan`, both words take -n: `Otan yhden pullan.`\n\nAt the counter you will often hear `Täällä vai mukaan?` (For here or to go?)',
           examples: [{ fi: 'yksi kahvi', en: 'one coffee' }, { fi: 'kaksi kahvia', en: 'two coffees' }, { fi: 'kolme pullaa', en: 'three buns' }],
         },
       ],
@@ -132,9 +132,9 @@ export default {
         { fi: 'Minun täytyy ostaa juustoa.', en: 'I have to buy cheese.', alt: ['Minun pitää ostaa juustoa.'], spoken: 'Mun pitää ostaa juustoo.', hint: 'The person in "must" takes -n, then the basic form of the verb.', skills: ['must', 'partitive'] },
         { fi: 'Tarvitsemme kymmenen kananmunaa.', en: 'We need ten eggs.', alt: ['Me tarvitsemme kymmenen kananmunaa.', 'Tarvitsemme kymmenen munaa.', 'Me tarvitsemme kymmenen munaa.'], spoken: 'Me tarvitaan kymmenen munaa.', hint: 'After a number, the egg takes the partitive singular.', skills: ['numbers', 'partitive'] },
         { fi: 'Ostin eilen perunoita.', en: 'I bought potatoes yesterday.', alt: ['Eilen ostin perunoita.', 'Minä ostin eilen perunoita.', 'Eilen minä ostin perunoita.', 'Ostin perunoita eilen.'], spoken: 'Mä ostin eilen perunoita.', hint: 'Past tense: -i- comes before the person ending.', skills: ['verbs-past', 'partitive'] },
-        { fi: 'Kala on tänään tarjouksessa.', en: 'The fish is on offer today.', alt: ['Tänään kala on tarjouksessa.'], hint: 'On offer is "in offer": tarjous + -ssa, with a change in the stem.', skills: ['shopping', 'inessive'] },
+        { fi: 'Kala on tänään tarjouksessa.', en: 'The fish is on offer today.', alt: ['Tänään kala on tarjouksessa.', 'Kala on tarjouksessa tänään.'], hint: 'On offer is "in offer": tarjous + -ssa, with a change in the stem.', skills: ['shopping', 'inessive'] },
         { fi: 'Kilo omenoita maksaa kolme euroa.', en: 'A kilo of apples costs three euros.', spoken: 'Kilo omenoita maksaa kolme euroo.', hint: 'A kilo "of" apples: apples take the plural partitive.', skills: ['partitive', 'shopping'] },
-        { fi: 'Onko sinulla ostoslista?', en: 'Do you have the shopping list?', spoken: 'Onks sulla ostoslista?', hint: 'Have is "at you is": put -ko on the verb, then sinulla.', skills: ['questions', 'shopping'] },
+        { fi: 'Onko sinulla ostoslista?', en: 'Do you have the shopping list?', alt: ['Onko teillä ostoslista?'], spoken: 'Onks sulla ostoslista?', hint: 'Have is "at you is": put -ko on the verb, then "you" with -lla.', skills: ['questions', 'shopping'] },
         { fi: 'En syö lihaa.', en: 'I don\'t eat meat.', alt: ['Minä en syö lihaa.'], spoken: 'Mä en syö lihaa.', hint: 'After a negative verb, the object takes the partitive.', skills: ['negation', 'partitive'] },
       ],
       drills: [
@@ -193,9 +193,9 @@ export default {
       teach: [
         {
           title: 'Kortilla vai käteisellä?',
-          text: 'The way you pay takes **-lla / -llä** (with, by): `kortti` → `kortilla` (by card), `käteinen` → `käteisellä` (in cash), `puhelin` → `puhelimella`.\n\nWords ending in **-nen** change to **-se-** before an ending: `käteinen` → `käteisellä`.\n\nThe total is `yhteensä`: `Yhteensä viisi euroa.`',
+          text: 'The way you pay takes **-lla / -llä** (with, by): `kortti` → `kortilla` (by card), `käteinen` → `käteisellä` (in cash), `puhelin` → `puhelimella`.\n\nWords ending in **-nen** change to **-se-** before most endings: `käteinen` → `käteisellä`.\n\nThe total is `yhteensä`: `Yhteensä viisi euroa.`',
           examples: [{ fi: 'kortilla', en: 'by card' }, { fi: 'käteisellä', en: 'in cash' }, { fi: 'Kortilla vai käteisellä?', en: 'By card or in cash?' }],
-          spoken: 'Prices are said fast: 2,50 € is `kaks viiskyt`. Most people pay by card or phone (contactless), but shops also take cash.',
+          spoken: 'Prices are said fast: 2,50 € is `kaks viiskyt`. Most people pay by card or phone (contactless), but most shops also take cash.',
         },
         {
           title: 'Missä on ...? Where is it?',
@@ -219,9 +219,9 @@ export default {
         { fi: 'Maksan kortilla.', en: 'I\'ll pay by card.', alt: ['Minä maksan kortilla.'], spoken: 'Mä maksan kortilla.', hint: 'The way you pay takes -lla.', skills: ['shopping', 'adessive'] },
         { fi: 'Voinko maksaa käteisellä?', en: 'Can I pay in cash?', alt: ['Voinko minä maksaa käteisellä?', 'Voiko maksaa käteisellä?', 'Saanko maksaa käteisellä?'], spoken: 'Voinks mä maksaa käteisellä?', hint: 'Cash is käteinen; -nen changes to -se- before an ending.', skills: ['questions', 'adessive'] },
         { fi: 'Anteeksi, missä banaanit ovat?', en: 'Excuse me, where are the bananas?', alt: ['Anteeksi, missä ovat banaanit?'], spoken: 'Sori, missä on banaanit?', hint: 'Bananas are plural, so olla takes its plural form.', skills: ['questions', 'plural'] },
-        { fi: 'Mistä löydän riisiä?', en: 'Where can I find rice?', alt: ['Mistä minä löydän riisiä?', 'Mistä löytäisin riisiä?'], spoken: 'Mistä mä löydän riisii?', hint: 'Finns ask "from where", and rice takes the partitive.', skills: ['questions', 'partitive'] },
+        { fi: 'Mistä löydän riisiä?', en: 'Where can I find rice?', alt: ['Mistä minä löydän riisiä?', 'Mistä löytäisin riisiä?', 'Mistä voin löytää riisiä?'], spoken: 'Mistä mä löydän riisii?', hint: 'Finns ask "from where", and rice takes the partitive.', skills: ['questions', 'partitive'] },
         { fi: 'Se on kassan vieressä.', en: 'It is next to the checkout.', spoken: 'Se on kassan vieres.', hint: 'The place takes the genitive -n before the word for "next to".', skills: ['directions', 'genitive'] },
-        { fi: 'Haluatko kuitin?', en: 'Do you want a receipt?', alt: ['Haluatteko kuitin?', 'Haluatko sinä kuitin?'], spoken: 'Haluuks sä kuitin?', hint: 'Want + -ko, and the whole receipt ends in -n.', skills: ['questions', 'service'] },
+        { fi: 'Haluatko kuitin?', en: 'Do you want a receipt?', alt: ['Haluatteko kuitin?', 'Haluatko sinä kuitin?', 'Haluatteko te kuitin?'], spoken: 'Haluuks sä kuitin?', hint: 'Want + -ko, and the whole receipt ends in -n.', skills: ['questions', 'service'] },
         { fi: 'Saako tästä alennusta?', en: 'Can I get a discount on this?', alt: ['Saanko tästä alennusta?'], hint: 'You want "some" discount, so it takes the partitive.', skills: ['shopping', 'partitive'] },
         { fi: 'Yhteensä kuusi euroa kaksikymmentä senttiä.', en: 'Six euros twenty cents altogether.', spoken: 'Yhteensä kuus kakskyt.', hint: 'Altogether comes first; after the numbers, euro and sentti take -a / -ä.', skills: ['numbers', 'shopping'] },
       ],

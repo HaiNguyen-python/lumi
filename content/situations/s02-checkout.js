@@ -59,7 +59,7 @@ export default {
       say: 'Kuitti mukaan?',
       en: 'Do you want the receipt?',
       skills: ['understand', 'request'],
-      keys: ['ei'],
+      keys: ['ei|en tarvitse|en halua'],
       replies: [
         { fi: 'Ei kiitos.', en: 'No thanks.', q: 'best', why: 'The usual answer. Many people do not take the receipt.', next: 'bye' },
         { fi: 'Ei tarvitse, kiitos.', en: 'No need, thanks.', q: 'best', next: 'bye' },

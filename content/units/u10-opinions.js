@@ -39,12 +39,12 @@ export default {
         { fi: 'tärkeä', en: 'important' },
       ],
       sentences: [
-        { fi: 'Minun mielestäni Helsinki on liian kallis.', en: 'In my opinion Helsinki is too expensive.', alt: ['Mielestäni Helsinki on liian kallis.'], spoken: 'Mun mielestä Hesa on liian kallis.', hint: 'Start with "my" + mieli in the -stä form with -ni.', skills: ['opinions'] },
-        { fi: 'Olen samaa mieltä kanssasi.', en: 'I agree with you.', alt: ['Olen kanssasi samaa mieltä.', 'Minä olen samaa mieltä kanssasi.', 'Olen samaa mieltä sinun kanssasi.', 'Olen samaa mieltä kanssanne.', 'Olen samaa mieltä teidän kanssanne.'], spoken: 'Mä oon samaa mieltä sun kaa.', hint: 'Literally "I am of the same mind": both words in the partitive, then kanssa with -si.', skills: ['opinions', 'possessive'] },
+        { fi: 'Minun mielestäni Helsinki on liian kallis.', en: 'In my opinion Helsinki is too expensive.', alt: ['Mielestäni Helsinki on liian kallis.', 'Minusta Helsinki on liian kallis.'], spoken: 'Mun mielestä Hesa on liian kallis.', hint: 'Start with "my" + mieli in the -stä form with -ni.', skills: ['opinions'] },
+        { fi: 'Olen samaa mieltä kanssasi.', en: 'I agree with you.', alt: ['Olen kanssasi samaa mieltä.', 'Minä olen samaa mieltä kanssasi.', 'Olen samaa mieltä sinun kanssasi.', 'Olen samaa mieltä kanssanne.', 'Olen samaa mieltä teidän kanssanne.', 'Olen kanssanne samaa mieltä.'], spoken: 'Mä oon samaa mieltä sun kaa.', hint: 'Literally "I am of the same mind": both words in the partitive, then kanssa with -si.', skills: ['opinions', 'possessive'] },
         { fi: 'Olen vähän eri mieltä.', en: 'I disagree a little.', alt: ['Minä olen vähän eri mieltä.', 'Olen hieman eri mieltä.', 'Minä olen hieman eri mieltä.'], spoken: 'Mä oon vähän eri mieltä.', hint: '"Different" is eri, which never changes; mieli takes the partitive.', skills: ['opinions'] },
         { fi: 'Mitä mieltä sinä olet?', en: 'What do you think?', alt: ['Mitä mieltä olet?', 'Mitä mieltä te olette?', 'Mitä mieltä olette?'], spoken: 'Mitä mieltä sä oot?', hint: 'Literally "of what mind are you?".', skills: ['opinions', 'questions'] },
         { fi: 'Luulen, että hän on oikeassa.', en: 'I think that he is right.', alt: ['Minä luulen, että hän on oikeassa.'], spoken: 'Mä luulen et se on oikeessa.', hint: 'Että (that) starts the second part; "right" is oikea with -ssa.', skills: ['clauses', 'opinions'] },
-        { fi: 'Pidän Suomesta, koska täällä on turvallista.', en: 'I like Finland because it is safe here.', alt: ['Minä pidän Suomesta, koska täällä on turvallista.', 'Tykkään Suomesta, koska täällä on turvallista.'], spoken: 'Mä tykkään Suomesta, koska täällä on turvallista.', hint: 'Koska (because) joins the reason; "safe" takes the partitive after on.', skills: ['clauses', 'elative'] },
+        { fi: 'Pidän Suomesta, koska täällä on turvallista.', en: 'I like Finland because it is safe here.', alt: ['Minä pidän Suomesta, koska täällä on turvallista.', 'Tykkään Suomesta, koska täällä on turvallista.', 'Minä tykkään Suomesta, koska täällä on turvallista.'], spoken: 'Mä tykkään Suomesta, koska täällä on turvallista.', hint: 'Koska (because) joins the reason; "safe" takes the partitive after on.', skills: ['clauses', 'elative'] },
         { fi: 'On tärkeää, että kaikki oppivat suomea.', en: 'It is important that everyone learns Finnish.', hint: 'On + the adjective in the partitive, then että; kaikki takes a plural verb.', skills: ['clauses', 'opinions'] },
         { fi: 'Totta, mutta toisaalta talvi on pitkä.', en: 'True, but on the other hand the winter is long.', spoken: 'Totta, mut toisaalta talvi on pitkä.', hint: 'One word for "on the other hand" comes after mutta.', skills: ['opinions'] },
       ],
@@ -174,13 +174,13 @@ export default {
       teach: [
         {
           title: 'Have done: olen + -nut',
-          text: 'The perfect tells what has happened up to now. Use `olla` + the **-nut / -nyt** form:\n\n`asua` → `olen asunut` (I have lived)\n`käydä` → `olen käynyt` (I have been, visited)\n\nWith `me`, `te`, `he` use **-neet**: `olemme asuneet`. Negative: `en ole käynyt`.',
+          text: 'The perfect tells what has happened up to now. Use `olla` + the **-nut / -nyt** form:\n\n`asua` → `olen asunut` (I have lived)\n`käydä` → `olen käynyt` (I have been, visited)\n\nWith `me`, `he` and plural `te` use **-neet**: `olemme asuneet`. Polite `te` to one person keeps -nut: `Oletteko käynyt Lapissa?` Negative: `en ole käynyt`.',
           examples: [{ fi: 'Olen ollut täällä vuoden.', en: 'I have been here for a year.' }, { fi: 'He ovat jo lähteneet.', en: 'They have already left.' }],
           spoken: 'In speech the final -t drops: `mä oon asunu`, `oon käyny`.',
         },
         {
           title: 'What people do: the passive',
-          text: 'To say what people do in general, use the **passive**. It has no subject.\n\nMost passives end in **-taan / -tään** (`puhua` → `puhutaan`) or **-daan / -dään** (`juoda` → `juodaan`, `syödä` → `syödään`). Verbs like `olla` and `mennä` double the consonant instead: `ollaan`, `mennään`.\n\nGreat for YKI: describe customs in Finland or in your home country.',
+          text: 'To say what people do in general, use the **passive**. It has no subject.\n\nMost passives end in **-taan / -tään** (`puhua` → `puhutaan`) or **-daan / -dään** (`juoda` → `juodaan`, `syödä` → `syödään`). Verbs like `olla` and `mennä` just add **-an / -än** to the basic form: `ollaan`, `mennään`.\n\nGreat for YKI: describe customs in Finland or in your home country.',
           examples: [{ fi: 'Suomessa puhutaan suomea ja ruotsia.', en: 'Finnish and Swedish are spoken in Finland.' }, { fi: 'Kotimaassani syödään paljon riisiä.', en: 'In my home country people eat a lot of rice.' }],
         },
       ],
@@ -198,9 +198,9 @@ export default {
       ],
       sentences: [
         { fi: 'Olen asunut Suomessa kolme vuotta.', en: 'I have lived in Finland for three years.', alt: ['Minä olen asunut Suomessa kolme vuotta.', 'Olen asunut kolme vuotta Suomessa.'], spoken: 'Mä oon asunu Suomessa kolme vuotta.', hint: 'Perfect: olen + the -nut form of asua; vuosi takes the partitive after kolme.', skills: ['perfect', 'inessive'] },
-        { fi: 'Oletko koskaan käynyt Lapissa?', en: 'Have you ever been to Lapland?', alt: ['Oletko sinä koskaan käynyt Lapissa?', 'Oletteko koskaan käyneet Lapissa?'], spoken: 'Ootsä koskaan käyny Lapissa?', hint: '"Been to" is käydä in the perfect; Lapland takes -ssa.', skills: ['perfect', 'questions'] },
+        { fi: 'Oletko koskaan käynyt Lapissa?', en: 'Have you ever been to Lapland?', alt: ['Oletko sinä koskaan käynyt Lapissa?', 'Oletteko koskaan käyneet Lapissa?', 'Oletteko koskaan käynyt Lapissa?'], spoken: 'Ootsä koskaan käyny Lapissa?', hint: '"Been to" is käydä in the perfect; Lapland takes -ssa.', skills: ['perfect', 'questions'] },
         { fi: 'En ole vielä tehnyt YKI-testiä.', en: "I haven't taken the YKI test yet.", alt: ['Minä en ole vielä tehnyt YKI-testiä.', 'En ole vielä käynyt YKI-testissä.', 'En ole tehnyt YKI-testiä vielä.'], spoken: 'Mä en oo vielä tehny YKI-testiä.', hint: 'Negative perfect: en ole + the -nyt form; the test takes the partitive.', skills: ['perfect', 'negation'] },
-        { fi: 'Hän on oppinut suomea nopeasti.', en: 'She has learned Finnish quickly.', alt: ['Hän on oppinut nopeasti suomea.'], spoken: 'Se on oppinu suomee nopeesti.', hint: 'Perfect: on + the -nut form of oppia.', skills: ['perfect'] },
+        { fi: 'Hän on oppinut suomea nopeasti.', en: 'She has learned Finnish quickly.', alt: ['Hän on oppinut nopeasti suomea.', 'Hän on oppinut suomen nopeasti.'], spoken: 'Se on oppinu suomee nopeesti.', hint: 'Perfect: on + the -nut form of oppia.', skills: ['perfect'] },
         { fi: 'Suomessa juodaan paljon kahvia.', en: 'People drink a lot of coffee in Finland.', alt: ['Suomessa juodaan kahvia paljon.'], hint: 'No person is named, so use the passive of juoda.', skills: ['passive', 'partitive'] },
         { fi: 'Jouluna syödään kinkkua.', en: 'At Christmas people eat ham.', alt: ['Kinkkua syödään jouluna.'], hint: 'Passive of syödä; ham takes the partitive.', skills: ['passive', 'food'] },
         { fi: 'Juhannusta vietetään kesäkuussa.', en: 'Midsummer is celebrated in June.', alt: ['Kesäkuussa vietetään juhannusta.'], hint: 'Passive of viettää: viete- + -tään.', skills: ['passive'] },

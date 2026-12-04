@@ -4,7 +4,7 @@
  */
 import { h, clear } from '../lib/dom.js';
 import { iconSvg } from '../lib/icons.js';
-import { speak, supported as canSpeakAloud, hasFinnishVoice } from '../lib/speech.js';
+import { speak, supported as canSpeakAloud, hasFinnishVoice, hasRecordings } from '../lib/speech.js';
 import { canRecognise, canRecord, recognise, record, micError } from '../lib/mic.js';
 import { sound } from '../lib/effects.js';
 import { phraseSyllables, tipsFor, compareSpeech } from '../engine/pronounce.js';
@@ -36,7 +36,7 @@ let coachText = 'Hyvää huomenta!';
 export function speakPage(el) {
   const rng = makeRng(randomSeed());
   const page = h('div.page.stack-l', h('h1', 'Speak', h('span.fi-sub', 'Puhu suomea')));
-  if (!canSpeakAloud() || !hasFinnishVoice()) {
+  if (!canSpeakAloud() || (!hasFinnishVoice() && !hasRecordings())) {
     page.append(h('p.note', canSpeakAloud()
       ? 'No Finnish voice was found on this device yet, so Finnish may be read with another voice. Edge has natural Finnish voices; on Windows you can add Finnish under Settings > Time & language > Speech. See Settings in this app.'
       : 'This browser cannot read text aloud. Try Chrome or Edge.'));

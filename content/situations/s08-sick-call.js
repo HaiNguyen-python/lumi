@@ -119,7 +119,7 @@ export default {
       keys: ['kiitos|kiitti'],
       replies: [
         { fi: 'Kiitos, Sanna! Moi moi.', en: 'Thanks, Sanna! Bye-bye.', q: 'best', next: 'end' },
-        { fi: 'Kiitos paljon. Kuulemiin!', en: 'Thanks a lot. Talk to you later!', q: 'best', why: 'Kuulemiin is the phone goodbye.', next: 'end' },
+        { fi: 'Kiitos paljon. Kuulemiin!', en: 'Thanks a lot. Goodbye!', q: 'best', why: 'Kuulemiin is the phone goodbye.', next: 'end' },
         { fi: 'Ei kestä!', en: 'You’re welcome!', q: 'bad', react: 'Heh, okei. No, parane pian!', reactEn: 'Heh, okay. Well, get well soon!', why: 'Ei kestä answers thanks. Sanna wished you well: answer kiitos!' },
       ],
     },

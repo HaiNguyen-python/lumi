@@ -120,10 +120,16 @@ export const commSkillsOf = (sit) => [...new Set(Object.values(sit.turns || {}).
 
 // ---------------------------------------------------------------- free replies (own words mode)
 
+const WHOLE = new Set(['en', 'ei', 'et', 'emme', 'ette', 'eivat', 'oon', 'on', 'jo', 'ja', 'se', 'ne']);
 const stemOk = (alt, ws) => {
   const a = undot(norm(alt));
   if (!a) return false;
+  // A key ending in * is an exact prefix: henkilöllis* matches henkilöllisyystodistus but not henkilötunnus.
+  if (a.endsWith('*')) return ws.some((w) => w.startsWith(a.slice(0, -1)));
   if (a.includes(' ')) return ` ${ws.join(' ')} `.includes(` ${a}`);
+  // Short function words (en, ei, oon) must be the whole word, or the word with a clitic (enkä, eikö, eihän);
+  // otherwise en would also match ensin and ei would match eilen. Digits keep matching as a prefix (11.30).
+  if (WHOLE.has(a)) return ws.some((w) => w.startsWith(a) && /^(ka|ko|han|pa|kin|kaan)?$/.test(w.slice(a.length)));
   const stem = a.length <= 4 ? a : a.slice(0, Math.max(4, Math.min(6, a.length - 2)));
   return ws.some((w) => w.startsWith(stem));
 };
@@ -151,7 +157,7 @@ function overlap(a, b) {
  */
 export function gradeFree(turn, text) {
   const ws = undot(norm(text)).split(' ').filter(Boolean);
-  const keys = (turn.keys || []).map((k) => ({ word: k.split('|')[0], ok: k.split('|').some((a) => stemOk(a, ws)) }));
+  const keys = (turn.keys || []).map((k) => ({ word: k.split('|')[0].replace(/\*$/, ''), ok: k.split('|').some((a) => stemOk(a, ws)) }));
   const missing = keys.filter((k) => !k.ok).map((k) => k.word);
   const replies = turn.replies || [];
   const ranked = replies.map((r) => ({ r, o: overlap(text, r.fi) })).sort((a, b) => b.o - a.o);
@@ -287,7 +293,7 @@ export function recommend(state, situations, { units = [], now = Date.now() } = 
     if (!rec || !rec.runs) score += 0.5;
     else if (rec.last && dayKey(rec.last) === dayKey(now)) score -= 6;
     else if (!isSitDue(rec, now)) score -= 1.5;
-    if (!reasons.length) reasons.push(rec && rec.runs ? 'Practise it again in a harder mode.' : 'A common situation in Finland.');
+    if (!reasons.length) reasons.push(rec && rec.runs ? 'Practise it again in a harder mode.' : `Your task: ${sit.goal.charAt(0).toLowerCase()}${sit.goal.slice(1)}`);
     return { sit, score: Math.round(score * 10) / 10, reasons, due: isSitDue(rec, now) };
   }).sort((a, b) => b.score - a.score);
 }

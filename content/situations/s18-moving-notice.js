@@ -30,7 +30,7 @@ export default {
         { fi: 'Hei! Haluaisin tehdä muuttoilmoituksen.', en: 'Hello! I would like to make a moving notice.', q: 'best', why: 'A greeting and the errand in one polite sentence: exactly how to start at an office.', next: 'online' },
         { fi: 'Päivää. Muutimme, ja haluaisin ilmoittaa uuden osoitteen.', en: 'Good day. We moved, and I would like to give the new address.', q: 'best', next: 'online' },
         { fi: 'Muutin.', en: 'I moved.', q: 'ok', issue: 'blunt', why: 'The adviser will understand, but greet and ask politely: Hei, haluaisin tehdä muuttoilmoituksen.', next: 'online' },
-        { fi: 'Hei, haluaisin vuokrata asunnon.', en: 'Hello, I would like to rent a flat.', q: 'bad', react: 'Täällä ei valitettavasti vuokrata asuntoja, tämä on Digi- ja väestötietoviraston palvelupaikka. Oletteko kenties muuttanut?', reactEn: 'I’m afraid we don’t rent out flats here, this is a service point of the Digital and Population Data Services Agency. Have you perhaps moved?', why: 'DVV records where people live; it does not rent flats. Tell them you moved: Haluaisin tehdä muuttoilmoituksen.' },
+        { fi: 'Hei, haluaisin vuokrata asunnon.', en: 'Hello, I would like to rent a flat.', q: 'bad', react: 'Täällä ei valitettavasti vuokrata asuntoja, tämä on Digi- ja väestötietoviraston palvelupiste. Oletteko kenties muuttanut?', reactEn: 'I’m afraid we don’t rent out flats here, this is a service point of the Digital and Population Data Services Agency. Have you perhaps moved?', why: 'DVV records where people live; it does not rent flats. Tell them you moved: Haluaisin tehdä muuttoilmoituksen.' },
       ],
     },
     online: {

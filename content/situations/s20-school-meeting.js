@@ -61,7 +61,7 @@ export default {
       say: 'Hyvä, että kerroit. Mä en oo huomannut sitä, mutta mä seuraan välitunteja nyt tarkemmin. Onko Leo kertonut, mitä siellä tapahtuu?',
       en: 'Good that you told me. I haven’t noticed it, but now I’ll keep a closer eye on the breaks. Has Leo told you what happens there?',
       skills: ['explain', 'details'],
-      keys: ['yksin|mukaan'],
+      keys: ['yksin|oteta mukaan|ota mukaan|kiusa|leiki'],
       replies: [
         { fi: 'Hän sanoo, että muut pelaavat jalkapalloa, eikä häntä oteta mukaan. Hän on usein yksin.', en: 'He says the others play football and he isn’t let in. He is often alone.', q: 'best', why: 'What happens, in plain words: exactly what the teacher needs.', next: 'plan' },
         { fi: 'Hän on usein yksin välitunnilla, ja se tekee hänet surulliseksi.', en: 'He is often alone at break time, and it makes him sad.', q: 'best', next: 'plan' },
@@ -78,7 +78,7 @@ export default {
         { fi: 'Sopii hyvin. Kerron sinulle, jos kotona tulee jotain uutta.', en: 'That suits me well. I’ll tell you if something new comes up at home.', q: 'best', why: 'Agreeing and offering your part: a real plan, together.', next: 'wilma' },
         { fi: 'Joo, se on hyvä idea. Kiitos!', en: 'Yes, that’s a good idea. Thanks!', q: 'best', next: 'wilma' },
         { fi: 'Okei.', en: 'Okay.', q: 'ok', issue: 'blunt', why: 'Fine, but a little flat when you agree on a plan. Add something: Sopii hyvin, kiitos!', next: 'wilma' },
-        { fi: 'Pari viikkoa? Mutta minulla ei ole lomaa.', en: 'A couple of weeks? But I don’t have holiday.', q: 'bad', react: 'Ei sun tarvii ottaa lomaa! Seurataan vaan tilannetta, ja jutellaan sitten vaikka Wilmassa tai puhelimessa.', reactEn: 'You don’t need to take time off! We’ll just follow the situation, and then talk, say, in Wilma or on the phone.', why: 'Seurataan tilannetta means let’s keep an eye on it. Nothing is needed from you now except sopii.' },
+        { fi: 'Pari viikkoa? Mutta minulla ei ole lomaa.', en: 'A couple of weeks? But I don’t have any holiday.', q: 'bad', react: 'Ei sun tarvii ottaa lomaa! Seurataan vaan tilannetta, ja jutellaan sitten vaikka Wilmassa tai puhelimessa.', reactEn: 'You don’t need to take time off! We’ll just follow the situation, and then talk, say, in Wilma or on the phone.', why: 'Seurataan tilannetta means let’s keep an eye on it. Nothing is needed from you now except sopii.' },
       ],
     },
     wilma: {
@@ -99,10 +99,10 @@ export default {
       skills: ['greet'],
       keys: ['kiitos|kiitti'],
       replies: [
-        { fi: 'Kiitos samoin, oli tosi kiva tavata! Nähdään.', en: 'Thanks, likewise, it was really nice to meet you! See you.', q: 'best', why: '`Kiitos samoin` (thanks, likewise) answers her “oli kiva tavata”.', next: 'end' },
+        { fi: 'Kiitos, samoin! Oli tosi kiva tavata. Nähdään.', en: 'Thanks, same here! It was really nice to meet you. See you.', q: 'best', why: '`Samoin` (same here) answers her “oli kiva tavata”.', next: 'end' },
         { fi: 'Kiitos itsellesi! Moikka.', en: 'Thank you too! Bye.', q: 'best', why: '`Kiitos itsellesi` (thanks to you too) is the friendly answer when someone thanks you.', next: 'end' },
         { fi: 'Moi.', en: 'Bye.', q: 'ok', issue: 'blunt', why: 'A bit short after a friendly meeting. Thank her back: Kiitos itsellesi! Moikka.', next: 'end' },
-        { fi: 'Anteeksi.', en: 'Sorry.', q: 'bad', react: 'Ei tarvitse pyytää anteeksi! Hyvä, että tulit.', reactEn: 'No need to apologise! Good that you came.', why: 'Anteeksi is sorry. To answer thanks, say kiitos samoin or kiitos itsellesi.' },
+        { fi: 'Anteeksi.', en: 'Sorry.', q: 'bad', react: 'Ei tarvitse pyytää anteeksi! Hyvä, että tulit.', reactEn: 'No need to apologise! Good that you came.', why: 'Anteeksi is sorry. To answer thanks, say kiitos itsellesi; to answer “oli kiva tavata”, say samoin.' },
       ],
     },
     end: {

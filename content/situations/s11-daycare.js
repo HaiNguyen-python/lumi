@@ -69,8 +69,8 @@ export default {
       ],
     },
     word: {
-      say: 'Ne on sellaiset vedenpitävät housut, joilla voi leikkiä sateessa ja mudassa.',
-      en: 'They’re those waterproof trousers you can play in the rain and mud in.',
+      say: 'Ne on sellaiset vedenpitävät housut, joissa voi leikkiä sateessa ja mudassa.',
+      en: 'They’re those waterproof trousers you can play in when it’s rainy and muddy.',
       skills: ['understand', 'repair'],
       keys: ['perjantai'],
       replies: [

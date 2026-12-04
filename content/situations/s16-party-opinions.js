@@ -49,7 +49,7 @@ export default {
       skills: ['opinion'],
       keys: ['koska|siksi'],
       replies: [
-        { fi: 'Koska aamulla ei tarvitse kiirehtiä, ja voin tehdä töitä rauhassa.', en: 'Because I don’t have to rush in the morning, and I can work in peace.', q: 'best', why: 'A concrete reason with koska keeps the conversation going.', next: 'transport' },
+        { fi: 'Koska aamulla ei tarvitse kiirehtiä ja voin tehdä töitä rauhassa.', en: 'Because I don’t have to rush in the morning, and I can work in peace.', q: 'best', why: 'A concrete reason with koska keeps the conversation going.', next: 'transport' },
         { fi: 'Kyllä, minä tykkään.', en: 'Yes, I like it.', q: 'bad', react: 'Okei, mut miks? Mikä siinä on parasta?', reactEn: 'Okay, but why? What’s the best thing about it?', why: 'Miks (miksi) asks why. Answer with a reason: Koska …' },
       ],
     },
@@ -87,7 +87,7 @@ export default {
       replies: [
         { fi: 'Kuulostaa kivalta! Minä en ole koskaan hiihtänyt, mutta haluaisin kokeilla.', en: 'Sounds nice! I have never skied, but I’d like to try.', q: 'best', why: 'You react to what he said and add something about yourself. Easy small talk.', next: 'bye' },
         { fi: 'Kiva! Missä täällä voi hiihtää?', en: 'Nice! Where can you ski around here?', q: 'best', why: 'A question about his topic shows interest.', next: 'bye' },
-        { fi: 'Ai, pakkanen on kiva, koska on lämmin.', en: 'Oh, frost is nice, because it’s warm.', q: 'bad', react: 'Lämmin? Pakkanen tarkoittaa, että on kylmä, alle nolla astetta!', reactEn: 'Warm? Pakkanen means it’s cold, below zero degrees!', why: 'Pakkanen is frost: the temperature is below zero. React to what he said about skiing (hiihtää).' },
+        { fi: 'Ai, pakkanen on kiva, koska on lämmin.', en: 'Oh, frost is nice, because it’s warm.', q: 'bad', react: 'Lämmin? Pakkanen tarkoittaa, että on kylmä, alle nollan!', reactEn: 'Warm? Pakkanen means it’s cold, below zero!', why: 'Pakkanen is frost: the temperature is below zero. React to what he said about skiing (hiihtää).' },
       ],
     },
     bye: {

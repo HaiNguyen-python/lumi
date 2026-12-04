@@ -10,7 +10,7 @@ export default {
   units: ['u02', 'u09'],
   yki: false,
   partner: { role: 'the receptionist', fi: 'Asiakaspalvelija', register: 'sinä', voice: 'B' },
-  setting: 'The reception of a city sports centre with a gym and a swimming hall in Lahti. You are a student and want to start going to the gym.',
+  setting: 'The reception of a city sports centre in Lahti, with a gym and a swimming hall. You are a student and want to start going to the gym.',
   goal: 'Ask about the monthly card, get the student discount, check the weekend opening hours, and find out how to join a group class.',
   tips: [
     'Many sports centres sell a monthly card (`kuukausikortti`) and a card for a number of visits (`sarjakortti`, for example 10 visits). Prices vary a lot between cities and private gyms. Students, the unemployed and pensioners often get a discount (`alennus`): ask, and bring proof such as a student card.',
@@ -69,7 +69,7 @@ export default {
       ],
     },
     hours: {
-      say: 'Arkisin kuudesta kymmeneen illalla, ja viikonloppuna kahdeksasta kahdeksaan.',
+      say: 'Arkisin kuudesta kymmeneen illalla ja viikonloppuna kahdeksasta kahdeksaan.',
       en: 'On weekdays from six to ten in the evening, and at the weekend from eight to eight.',
       skills: ['understand', 'repair'],
       keys: ['kahdeksa|8'],
@@ -82,16 +82,16 @@ export default {
     },
     classes: {
       say: 'Meillä on myös ryhmäliikuntaa, esimerkiksi joogaa ja zumbaa. Ne kuuluu kuukausikorttiin.',
-      en: 'We also have group classes, for example yoga and zumba. They are included in the monthly card.',
+      en: 'We also have group classes, for example yoga and Zumba. They are included in the monthly card.',
       skills: ['understand', 'request'],
       polite: true,
       keys: ['jooga|zumba|tunti|tunnille'],
-      check: { q: 'What is included in the monthly card?', options: ['Group classes like yoga and zumba', 'A personal trainer', 'Swimming lessons'], answer: 0, explain: '`Ne kuuluu kuukausikorttiin` = they are included in the monthly card (`kuuluvat` in written Finnish).' },
+      check: { q: 'What is included in the monthly card?', options: ['Group classes like yoga and Zumba', 'A personal trainer', 'Swimming lessons'], answer: 0, explain: '`Ne kuuluu kuukausikorttiin` = they are included in the monthly card (`kuuluvat` in written Finnish).' },
       replies: [
         { fi: 'Kiva! Voinko tulla kokeilemaan joogaa?', en: 'Nice! Can I come and try yoga?', q: 'best', why: 'Voinko… makes the question polite and friendly.', next: 'book' },
-        { fi: 'Hienoa, kiitos! Miten joogatunnille ilmoittaudutaan?', en: 'Great, thanks! How do you sign up for a yoga class?', q: 'best', next: 'book' },
+        { fi: 'Hienoa, kiitos! Miten voin varata joogatunnin?', en: 'Great, thanks! How can I book a yoga class?', q: 'best', next: 'book' },
         { fi: 'Jooga.', en: 'Yoga.', q: 'ok', issue: 'blunt', why: 'One word is curt. Ask: Voinko tulla kokeilemaan joogaa?', next: 'book' },
-        { fi: 'Ei kiitos, minulla on jo kortti.', en: 'No thanks, I already have a card.', q: 'bad', react: 'Joo, siks just! Ryhmätunnit kuuluu sun korttiin, ei tarvii maksaa erikseen.', reactEn: 'Yes, that’s exactly why! Group classes are included in your card, you don’t have to pay extra.', why: 'Kuuluu kuukausikorttiin means they are included in the card you bought: free for you. Ask how to join.' },
+        { fi: 'Ei kiitos, minulla on jo kortti.', en: 'No thanks, I already have a card.', q: 'bad', react: 'No just siks! Ryhmätunnit kuuluu sun korttiin, ei tarvii maksaa erikseen.', reactEn: 'That’s exactly why! Group classes are included in your card, you don’t have to pay extra.', why: 'Kuuluu kuukausikorttiin means they are included in the card you bought: free for you. Ask how to join.' },
       ],
     },
     book: {

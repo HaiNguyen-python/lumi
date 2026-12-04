@@ -15,7 +15,7 @@ export default {
   tips: [
     'Give the doctor the key facts first: what, since when, how bad. `Minulla on ollut kuumetta ja kova kurkkukipu neljä päivää.` Doctors usually say `te`; if one switches to `sinä`, you can too.',
     'Didn’t understand a medical word? Ask at once: `Anteeksi, mitä … tarkoittaa?` Then check the dose by repeating it: `Eli kolme kertaa päivässä kymmenen päivän ajan?`',
-    'An electronic prescription (`e-resepti`) can be collected at any pharmacy in Finland; show your Kela card to get the Kela reimbursement at once. Many employers accept your own word for the first 1 to 3 days of illness (check your workplace’s rules); for longer, you need a sick note (`sairauslomatodistus`). If you get worse when the health centre is closed, call the medical helpline 116117 before going to `päivystys`.',
+    'An electronic prescription (`e-resepti`) can be collected at any pharmacy in Finland; show your Kela card or other ID. The Kela reimbursement is taken off the price at the pharmacy once you have paid the yearly initial deductible (`alkuomavastuu`, about 70 euros). Many employers accept your own word for the first 1 to 3 days of illness (check your workplace’s rules); for longer, you need a sick note (`sairauslomatodistus`). If you get worse when the health centre is closed, call the medical helpline 116117 before going to `päivystys`.',
   ],
   start: 'hello',
   turns: {
@@ -79,8 +79,8 @@ export default {
       ],
     },
     treatment: {
-      say: 'Kirjoitan teille sähköisen reseptin. Antibioottia otetaan kolme kertaa päivässä kymmenen päivän ajan. Lääkkeen saatte mistä tahansa apteekista. Näyttäkää siellä Kela-kortti, niin saatte Kela-korvauksen heti.',
-      en: 'I’ll write you an electronic prescription. The antibiotic is taken three times a day for ten days. You can get the medicine from any pharmacy. Show your Kela card there, and you get the Kela reimbursement at once.',
+      say: 'Kirjoitan teille sähköisen reseptin. Antibioottia otetaan kolme kertaa päivässä kymmenen päivän ajan. Lääkkeen saatte mistä tahansa apteekista. Ottakaa mukaan Kela-kortti, niin mahdollinen Kela-korvaus vähennetään hinnasta suoraan apteekissa.',
+      en: 'I’ll write you an electronic prescription. The antibiotic is taken three times a day for ten days. You can get the medicine from any pharmacy. Take your Kela card with you, and any Kela reimbursement is taken off the price right there at the pharmacy.',
       skills: ['understand', 'repair'],
       keys: ['kolme|3', 'kymmenen|10'],
       check: { q: 'How do you take the antibiotic?', options: ['Three times a day for ten days', 'Once a day for three days', 'Ten times a day for three days'], answer: 0, explain: '`Kolme kertaa päivässä` = three times a day. `Kymmenen päivän ajan` = for ten days.' },
@@ -97,7 +97,7 @@ export default {
       skills: ['understand'],
       keys: ['selvä|kiitos|ymmärrän|loppuun'],
       replies: [
-        { fi: 'Selvä, otan kaikki loppuun asti. Kiitos.', en: 'Okay, I’ll take them all to the end. Thanks.', q: 'best', next: 'questions' },
+        { fi: 'Selvä, otan koko kuurin loppuun. Kiitos.', en: 'Okay, I’ll finish the whole course. Thanks.', q: 'best', next: 'questions' },
         { fi: 'Eli voin lopettaa, kun olo on parempi?', en: 'So I can stop when I feel better?', q: 'bad', react: 'Ei, ottakaa kaikki kymmenen päivää, vaikka olo paranisi.', reactEn: 'No, take all ten days, even if you feel better.', why: 'Koko kuuri loppuun means the whole course to the end. Don’t stop early.' },
       ],
     },
@@ -115,7 +115,7 @@ export default {
       ],
     },
     leave: {
-      say: 'Kirjoitan teille sairauslomaa perjantaihin asti. Levätkää ja juokaa paljon. Jos olo ei parane kolmessa päivässä, tai jos nieleminen tai hengittäminen vaikeutuu, ottakaa heti yhteyttä terveysasemalle tai iltaisin ja viikonloppuisin päivystykseen.',
+      say: 'Kirjoitan teille sairauslomaa perjantaihin asti. Levätkää ja juokaa paljon. Jos olo ei parane kolmessa päivässä tai jos nieleminen tai hengittäminen vaikeutuu, ottakaa heti yhteyttä terveysasemalle tai iltaisin ja viikonloppuisin päivystykseen.',
       en: 'I’ll write you sick leave until Friday. Rest and drink plenty. If you don’t feel better in three days, or if swallowing or breathing gets harder, contact the health centre at once, or the emergency clinic in the evenings and at weekends.',
       skills: ['understand', 'repair'],
       keys: ['parane|huonompi|pahenee|soitan|yhteyttä'],

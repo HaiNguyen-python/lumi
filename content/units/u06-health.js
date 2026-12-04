@@ -22,7 +22,7 @@ export default {
         },
         {
           title: 'Päätä särkee: what aches',
-          text: 'For an ache, the body part takes **-a / -ä** and the verb is always `särkee`: `päätä särkee`, `selkää särkee`.\n\nYou can also say the part is sore: `Kurkku on kipeä.`\n\nFor pain (it hurts) use `sattuu` and the "into" ending: `vatsaan sattuu`, `jalkaan sattuu`.',
+          text: 'For an ache, the body part takes the partitive (**-a / -ä** or **-ta / -tä**) and the verb is always `särkee`: `päätä särkee`, `selkää särkee`.\n\nYou can also say the part is sore: `Kurkku on kipeä.`\n\nFor pain (it hurts) use `sattuu` and the "into" ending: `vatsaan sattuu`, `jalkaan sattuu`.',
           examples: [{ fi: 'Selkää särkee.', en: 'My back aches.' }, { fi: 'Korva on kipeä.', en: 'My ear is sore.' }, { fi: 'Jalkaan sattuu.', en: 'My leg hurts.' }],
           spoken: 'In speech `kipeä` sounds like `kipee`: `Kurkku on kipee.` Many say `koskee` for sattuu: `Mahaan koskee.`',
         },
@@ -213,7 +213,7 @@ export default {
         { fi: 'Tarvitsen lääkärintodistuksen.', en: "I need a doctor's certificate.", alt: ['Minä tarvitsen lääkärintodistuksen.'], hint: 'One whole certificate as the object: it ends in -n.', skills: ['health', 'work'] },
         { fi: 'Olen sairauslomalla perjantaihin asti.', en: 'I am on sick leave until Friday.', alt: ['Minä olen sairauslomalla perjantaihin asti.', 'Olen sairauslomalla perjantaihin.', 'Olen sairauslomalla perjantaihin saakka.'], spoken: 'Mä oon sairaslomalla perjantaihin asti.', hint: 'On leave: -lla. Until Friday: the day takes the "into" ending, then asti.', skills: ['adessive', 'health'] },
         { fi: 'Sinun täytyy juoda paljon vettä.', en: 'You must drink a lot of water.', alt: ['Sinun pitää juoda paljon vettä.', 'Teidän täytyy juoda paljon vettä.', 'Teidän pitää juoda paljon vettä.'], spoken: 'Sun pitää juoda paljon vettä.', hint: 'After paljon (a lot), water takes the partitive.', skills: ['must', 'partitive'] },
-        { fi: 'Soitin aamulla esihenkilölleni.', en: 'I called my manager in the morning.', alt: ['Minä soitin aamulla esihenkilölleni.', 'Soitin esihenkilölleni aamulla.', 'Aamulla soitin esihenkilölleni.', 'Soitin aamulla esimiehelleni.', 'Soitin esimiehelleni aamulla.'], spoken: 'Mä soitin aamulla mun pomolle.', hint: 'Past of soittaa; you call "to" a person (-lle), plus -ni for "my".', skills: ['verbs-past', 'allative'] },
+        { fi: 'Soitin aamulla esihenkilölleni.', en: 'I called my manager in the morning.', alt: ['Minä soitin aamulla esihenkilölleni.', 'Soitin esihenkilölleni aamulla.', 'Aamulla soitin esihenkilölleni.', 'Minä soitin esihenkilölleni aamulla.', 'Aamulla minä soitin esihenkilölleni.', 'Soitin aamulla esimiehelleni.', 'Soitin esimiehelleni aamulla.', 'Aamulla soitin esimiehelleni.', 'Minä soitin aamulla esimiehelleni.'], spoken: 'Mä soitin aamulla mun pomolle.', hint: 'Past of soittaa; you call "to" a person (-lle), plus -ni for "my".', skills: ['verbs-past', 'allative'] },
       ],
       drills: [
         {

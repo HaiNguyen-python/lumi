@@ -37,7 +37,7 @@ export default {
       en: 'You can get to the station by tram. The number 2 goes there, and the stop is there on the other side of the street.',
       skills: ['repair'],
       polite: true,
-      keys: ['hitaammin|toista|uudestaan|uudelleen'],
+      keys: ['hitaammin|toistaa|uudestaan|uudelleen'],
       replies: [
         { fi: 'Anteeksi, voisitko puhua hitaammin?', en: 'Sorry, could you speak more slowly?', q: 'best', why: 'Asking someone to slow down is normal and polite. Better than guessing the tram.', next: 'slow' },
         { fi: 'Anteeksi, voisitko toistaa?', en: 'Sorry, could you repeat that?', q: 'best', next: 'slow' },

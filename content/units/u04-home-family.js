@@ -22,7 +22,7 @@ export default {
         },
         {
           title: 'Minulla on: having',
-          text: 'Finnish has no verb "to have". You say "at me is": `minulla on`, `sinulla on`, `hänellä on`.\n\nAfter a number the noun takes the partitive (**-a / -ä**): `Minulla on kaksi lasta.`\n\nIn "don\'t have" the thing is always partitive: `Minulla ei ole veljeä.` Asking about "any" uses the plural partitive: `Onko sinulla lapsia?`',
+          text: 'Finnish has no verb "to have". You say "at me is": `minulla on`, `sinulla on`, `hänellä on`.\n\nAfter a number from 2 up, the noun takes the partitive singular (**-a / -ä** or **-ta / -tä**): `Minulla on kaksi lasta.`\n\nIn "don\'t have" the thing is always partitive: `Minulla ei ole veljeä.` Asking about "any" uses the plural partitive: `Onko sinulla lapsia?`',
           examples: [{ fi: 'Minulla on kaksi lasta.', en: 'I have two children.' }, { fi: 'Minulla ei ole veljeä.', en: 'I don\'t have a brother.' }],
           spoken: 'In speech: `mulla on`, `sulla on`, `mulla ei oo`.',
         },
@@ -218,7 +218,7 @@ export default {
       ],
       sentences: [
         { fi: 'Pesukone ei toimi.', en: 'The washing machine doesn\'t work.', spoken: 'Pyykkikone ei toimi.', hint: 'The thing, then ei and the verb without an ending.', skills: ['home', 'negation'] },
-        { fi: 'Suihku vuotaa kylpyhuoneessa.', en: 'The shower is leaking in the bathroom.', hint: 'The room comes last and takes -ssa.', skills: ['home', 'inessive'] },
+        { fi: 'Suihku vuotaa kylpyhuoneessa.', en: 'The shower is leaking in the bathroom.', alt: ['Kylpyhuoneessa suihku vuotaa.', 'Kylpyhuoneessa vuotaa suihku.'], hint: 'The room comes last and takes -ssa.', skills: ['home', 'inessive'] },
         { fi: 'Soitin huoltoyhtiöön eilen.', en: 'I called the maintenance company yesterday.', alt: ['Minä soitin huoltoyhtiöön eilen.', 'Eilen soitin huoltoyhtiöön.', 'Eilen minä soitin huoltoyhtiöön.'], spoken: 'Mä soitin huoltoon eilen.', hint: 'Past tense with -i- and -n; you call "into" a company.', skills: ['verbs-past', 'illative'] },
         { fi: 'Voitteko tulla huomenna?', en: 'Can you come tomorrow?', alt: ['Voisitteko tulla huomenna?', 'Voitko tulla huomenna?', 'Voisitko tulla huomenna?'], spoken: 'Voitteks tulla huomenna?', hint: 'Polite "can you": the verb voida with -tte and -ko.', skills: ['questions', 'phone'] },
         { fi: 'Kadotin avaimeni.', en: 'I lost my key.', alt: ['Minä kadotin avaimeni.', 'Hukkasin avaimeni.', 'Minä hukkasin avaimeni.'], spoken: 'Mä hukkasin mun avaimen.', hint: 'Past tense of kadottaa, and "my" is an ending on the key.', skills: ['verbs-past', 'possessive'] },
@@ -242,7 +242,7 @@ export default {
           answer: 'soitin',
           options: ['soitan', 'soitin', 'soitti'],
           en: 'Yesterday I called the maintenance company.',
-          explain: 'Past tense with minä: soita- + -i- + -n = soitin.',
+          explain: 'Past tense with minä: soita- drops its -a before -i-, then -n: soitin.',
           skills: ['verbs-past'],
         },
         {

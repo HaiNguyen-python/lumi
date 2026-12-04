@@ -340,3 +340,16 @@ export function mountScenery() {
 export function syncScenery(theme) {
   for (const el of document.querySelectorAll('.scenery:not([data-fixed])')) el.dataset.theme = theme;
 }
+
+/** A calm horizon for lessons and tasks: a fell and a line of spruces in two soft tones, nothing that moves. */
+export function horizonSvg() {
+  const r = rng(77);
+  let back = '';
+  let front = '';
+  for (let x = -10; x < 1460; x += 14 + r() * 18) back += spruce(r, x, 300 + Math.sin(x / 120) * 6, 26 + r() * 22).tree;
+  for (const [a, b] of [[-20, 300], [1140, 1460]]) for (let x = a; x < b; x += 24 + r() * 26) front += spruce(r, x, 330 + r() * 10, 70 + r() * 80).tree;
+  return `<svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path class="ph-fell" d="M0 250C160 180 300 170 440 214S700 250 860 210S1180 150 1440 220V340H0z"/>
+<path class="ph-back" d="${back}"/><path class="ph-snow" d="M0 300C300 290 700 288 1000 296S1300 300 1440 296V340H0z"/>
+<path class="ph-front" d="${front}"/></svg>`;
+}

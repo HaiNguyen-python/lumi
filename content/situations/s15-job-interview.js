@@ -26,9 +26,9 @@ export default {
       skills: ['greet', 'explain'],
       keys: ['olen|nimeni', 'muutin|asun|tulin|kotoisin'],
       replies: [
-        { fi: 'Kiitos! Minä olen {name}. Muutin Suomeen kaksi vuotta sitten, ja asun täällä Vantaalla. Opiskelen suomea iltaisin.', en: 'Thank you! I’m {name}. I moved to Finland two years ago, and I live here in Vantaa. I study Finnish in the evenings.', q: 'best', why: 'Name, a few facts and something that shows you are active: a good short introduction.', next: 'experience' },
-        { fi: 'Kiitos! Olen {name}, ja asun Vantaalla. Olen aina tykännyt työstä, jossa tapaa ihmisiä.', en: 'Thank you! I’m {name}, and I live in Vantaa. I’ve always liked work where you meet people.', q: 'best', why: 'A short introduction that already links you to the job.', next: 'experience' },
-        { fi: 'Olen {name}, ja haen tätä työtä.', en: 'I’m {name}, and I’m applying for this job.', q: 'ok', issue: 'unclear', why: 'Polite, but Jari knows you are applying. Say a little more: where you live, what you do now.', next: 'experience' },
+        { fi: 'Kiitos! Minä olen {name}. Muutin Suomeen kaksi vuotta sitten ja asun täällä Vantaalla. Opiskelen suomea iltaisin.', en: 'Thank you! I’m {name}. I moved to Finland two years ago, and I live here in Vantaa. I study Finnish in the evenings.', q: 'best', why: 'Name, a few facts and something that shows you are active: a good short introduction.', next: 'experience' },
+        { fi: 'Kiitos! Olen {name} ja asun Vantaalla. Olen aina tykännyt työstä, jossa tapaa ihmisiä.', en: 'Thank you! I’m {name}, and I live in Vantaa. I’ve always liked work where you meet people.', q: 'best', why: 'A short introduction that already links you to the job.', next: 'experience' },
+        { fi: 'Olen {name} ja haen tätä työtä.', en: 'I’m {name}, and I’m applying for this job.', q: 'ok', issue: 'unclear', why: 'Polite, but Jari knows you are applying. Say a little more: where you live, what you do now.', next: 'experience' },
         { fi: 'Kiitos, minulla menee hyvin.', en: 'Thanks, I’m doing well.', q: 'bad', react: 'Hyvä kuulla! Mutta kerro vähän itsestäsi: kuka olet ja mitä teet?', reactEn: 'Good to hear! But tell me a bit about yourself: who you are and what you do?', why: 'Kerro itsestäsi means tell about yourself, not how you are. Say your name and a few facts.' },
       ],
     },
@@ -60,7 +60,7 @@ export default {
       skills: ['explain', 'opinion'],
       keys: ['koska|siksi|haluan|haluaisin|tykkään|pidän'],
       replies: [
-        { fi: 'Koska tykkään asiakaspalvelusta, ja tämä kauppa on lähellä kotiani. Haluaisin myös puhua töissä enemmän suomea.', en: 'Because I like customer service, and this shop is close to my home. I’d also like to speak more Finnish at work.', q: 'best', why: 'Reasons that are true and connect you to this job. Wanting to use Finnish at work is a plus.', next: 'strengths' },
+        { fi: 'Koska tykkään asiakaspalvelusta ja tämä kauppa on lähellä kotiani. Haluaisin myös puhua töissä enemmän suomea.', en: 'Because I like customer service, and this shop is close to my home. I’d also like to speak more Finnish at work.', q: 'best', why: 'Reasons that are true and connect you to this job. Wanting to use Finnish at work is a plus.', next: 'strengths' },
         { fi: 'Haluan työn, jossa tapaan ihmisiä, ja teillä on hyvä maine työpaikkana.', en: 'I want a job where I meet people, and you have a good reputation as a workplace.', q: 'best', next: 'strengths' },
         { fi: 'Tarvitsen töitä.', en: 'I need work.', q: 'ok', issue: 'blunt', why: 'Honest and understandable, but it says nothing about this job. Add a reason with koska: koska tykkään asiakaspalvelusta.', next: 'strengths' },
         { fi: 'Paikka on Vantaalla.', en: 'The place is in Vantaa.', q: 'bad', react: 'Joo, tiedän missä kauppa on. Mutta miksi haluat töihin juuri tänne?', reactEn: 'Yes, I know where the shop is. But why do you want to work here in particular?', why: 'Paikka here means a job (työpaikka), not a place. Answer why: Koska …' },
@@ -73,7 +73,7 @@ export default {
       keys: ['olen|osaan'],
       replies: [
         { fi: 'Olen täsmällinen ja tulen aina ajoissa. Osaan myös toimia rauhallisesti, kun on kiire.', en: 'I’m punctual and always on time. I can also stay calm when it’s busy.', q: 'best', why: 'Two strengths, each with something concrete. Modest but clear: just what a Finnish interviewer wants.', next: 'shifts' },
-        { fi: 'Olen ystävällinen asiakkaille, ja opin uusia asioita nopeasti.', en: 'I’m friendly with customers, and I learn new things fast.', q: 'best', next: 'shifts' },
+        { fi: 'Olen ystävällinen asiakkaille ja opin uusia asioita nopeasti.', en: 'I’m friendly with customers, and I learn new things fast.', q: 'best', next: 'shifts' },
         { fi: 'Olen hyvä.', en: 'I’m good.', q: 'ok', issue: 'unclear', why: 'Too general. Say what you are good at: Olen täsmällinen. Osaan palvella asiakkaita.', next: 'shifts' },
         { fi: 'Heikkouteni on, että puhun vielä vähän suomea.', en: 'My weakness is that I still speak little Finnish.', q: 'bad', react: 'Okei, hyvä tietää. Mutta kysyin vahvuuksia: missä sä olet hyvä?', reactEn: 'Okay, good to know. But I asked about strengths: what are you good at?', why: 'Vahvuus is a strength; heikkous is a weakness. Answer with what you are good at: Olen … / Osaan …' },
       ],

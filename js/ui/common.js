@@ -1,5 +1,6 @@
 /** Shared UI pieces: audio buttons, overlays, toasts, the Finnish keyboard helper, puhekieli notes. */
 import { h } from '../lib/dom.js';
+import { horizonSvg } from './scenery.js';
 import { iconSvg, norppaSvg } from '../lib/icons.js';
 import { speak, supported as canSpeakAloud, voiceStatus, hasRecordings } from '../lib/speech.js';
 import { store, save } from '../store.js';
@@ -54,6 +55,7 @@ export function layer() { return document.getElementById('layer'); }
 /** A full-screen overlay (lesson player, YKI task). Returns { el, close }. */
 export function overlay(cls = '') {
   const el = h(`div.overlay${cls ? `.${cls}` : ''}`, { role: 'dialog', 'aria-modal': 'true' });
+  if (el.classList.contains('player')) el.append(h('div.p-scene', { 'aria-hidden': 'true', html: horizonSvg() }));
   layer().append(el);
   document.body.classList.add('has-overlay');
   return {

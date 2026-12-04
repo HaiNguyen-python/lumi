@@ -21,11 +21,11 @@ export function mePage(el) {
 
   const days = [];
   for (let i = 13; i >= 0; i--) { const d = daysLater(t, -i); days.push({ d, xp: state.days[dayKey(d)] || 0 }); }
-  const max = Math.max(state.settings.dailyGoal, ...days.map((x) => x.xp));
+  const max = Math.max(Math.round(state.settings.dailyGoal * 1.3), ...days.map((x) => x.xp));
   const chart = h('div.xpchart', { role: 'img', 'aria-label': `XP per day for the last 14 days: ${days.map((x) => x.xp).join(', ')}` },
     days.map((x) => h('div.xpcol', h('i', { style: { height: `${Math.round((x.xp / max) * 100)}%` }, class: x.xp >= state.settings.dailyGoal ? 'met' : '' }),
       h('span.tiny.muted', new Date(x.d).toLocaleDateString('fi-FI', { weekday: 'short' }).slice(0, 2)))),
-    h('div.xpgoal', { style: { bottom: `${Math.round((state.settings.dailyGoal / max) * 100)}%` } }));
+    h('div.xpgoal', { style: { bottom: `calc(24px + (100% - 24px) * ${(state.settings.dailyGoal / max).toFixed(3)})` } }, h('span.tiny', `goal ${state.settings.dailyGoal} XP`)));
 
   const cal = calibration(allChecks(state));
   const calText = {

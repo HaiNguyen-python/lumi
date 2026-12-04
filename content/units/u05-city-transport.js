@@ -42,7 +42,7 @@ export default {
         { fi: 'Missä kirjasto on?', en: 'Where is the library?', alt: ['Missä on kirjasto?'], spoken: 'Missä se kirjasto on?', hint: 'Start with the question word for "where (in)".', skills: ['questions', 'inessive'] },
         { fi: 'Kirjasto on keskustassa.', en: 'The library is in the city centre.', hint: 'The centre is keskusta; "in" adds -ssa.', skills: ['inessive'] },
         { fi: 'Asun lähellä asemaa.', en: 'I live near the station.', alt: ['Minä asun lähellä asemaa.', 'Asun aseman lähellä.', 'Minä asun aseman lähellä.'], spoken: 'Mä asun lähellä asemaa.', hint: 'When "near" comes first, the place takes -a.', skills: ['partitive', 'directions'] },
-        { fi: 'Odotan sinua torilla.', en: 'I will wait for you at the market square.', alt: ['Minä odotan sinua torilla.'], spoken: 'Mä ootan sua torilla.', hint: 'An open place like tori takes -lla for "at".', skills: ['adessive'] },
+        { fi: 'Odotan sinua torilla.', en: 'I will wait for you at the market square.', alt: ['Minä odotan sinua torilla.', 'Odotan teitä torilla.', 'Minä odotan teitä torilla.'], spoken: 'Mä ootan sua torilla.', hint: 'An open place like tori takes -lla for "at".', skills: ['adessive'] },
         { fi: 'Onko täällä lähellä pankkia?', en: 'Is there a bank near here?', alt: ['Onko lähellä pankkia?', 'Onko tässä lähellä pankkia?'], spoken: 'Onks täällä lähellä pankkii?', hint: 'Start with onko; a bank that may or may not exist takes -a.', skills: ['questions', 'partitive'] },
         { fi: 'Posti on kaupan vieressä.', en: 'The post office is next to the shop.', hint: '"Next to" comes after the place, and the place takes -n.', skills: ['genitive', 'directions'] },
         { fi: 'Olemme nyt asemalla.', en: 'We are at the station now.', alt: ['Me olemme nyt asemalla.', 'Olemme asemalla nyt.', 'Me olemme asemalla nyt.'], spoken: 'Me ollaan nyt asemalla.', hint: 'A station is an "at" place: -lla, not -ssa.', skills: ['adessive', 'olla'] },
@@ -119,7 +119,7 @@ export default {
         { fi: 'eteenpäin', en: 'forward, ahead' },
       ],
       sentences: [
-        { fi: 'Mihin sinä menet?', en: 'Where are you going?', alt: ['Mihin menet?', 'Minne sinä menet?', 'Minne menet?', 'Mihin olet menossa?', 'Minne olet menossa?'], spoken: 'Minne sä meet?', hint: '"Where to" has its own question word, not missä.', skills: ['questions', 'illative'] },
+        { fi: 'Mihin sinä menet?', en: 'Where are you going?', alt: ['Mihin menet?', 'Minne sinä menet?', 'Minne menet?', 'Mihin olet menossa?', 'Minne olet menossa?', 'Mihin te menette?', 'Minne te menette?', 'Mihin menette?', 'Minne menette?', 'Mihin olette menossa?', 'Minne olette menossa?'], spoken: 'Minne sä meet?', hint: '"Where to" has its own question word, not missä.', skills: ['questions', 'illative'] },
         { fi: 'Menen kauppaan.', en: 'I am going to the shop.', alt: ['Minä menen kauppaan.', 'Olen menossa kauppaan.'], spoken: 'Mä meen kauppaan.', hint: 'Into a place: repeat the last vowel and add -n.', skills: ['illative'] },
         { fi: 'Tulen torilta.', en: 'I am coming from the market square.', alt: ['Minä tulen torilta.', 'Olen tulossa torilta.'], spoken: 'Mä tuun torilta.', hint: 'From an open place: -lta.', skills: ['ablative'] },
         { fi: 'Liisa tulee kirjastosta.', en: 'Liisa is coming from the library.', alt: ['Liisa on tulossa kirjastosta.'], hint: 'Out of a building: -sta.', skills: ['elative'] },
@@ -181,7 +181,7 @@ export default {
         },
         {
           title: 'Tickets: HSL and VR',
-          text: 'In the Helsinki area you buy HSL tickets in the HSL app, or you pay a single ticket with a contactless bank card on the card reader before the trip. A `kertalippu` is a single ticket.\n\nLong-distance trains are VR: buy in the VR app or on vr.fi. Say where you are going: `lippu Tampereelle`, `lippu Turkuun`.',
+          text: 'In the Helsinki area you buy HSL tickets in the HSL app, or you pay for a single ticket with a contactless bank card on the card reader before the trip. A `kertalippu` is a single ticket.\n\nLong-distance trains are VR: buy in the VR app or on vr.fi. Say where you are going: `lippu Tampereelle`, `lippu Turkuun`.',
           examples: [{ fi: 'kertalippu', en: 'single ticket' }, { fi: 'lippu Turkuun', en: 'a ticket to Turku' }],
         },
         {

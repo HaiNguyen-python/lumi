@@ -3,7 +3,7 @@ export default {
   id: 'b1',
   level: 'B1',
   title: 'YKI B1 practice (keskitaso)',
-  intro: 'Practice in the style of the YKI intermediate level (aiming at level 3, the level often needed for citizenship): longer notices, news and job ads, announcements and conversations, the three writing types of the test (a formal complaint, an opinion text and an informal message), and speaking: giving opinions, handling a problem and telling about past events. This is our own practice material, not official exam material.',
+  intro: 'Practice in the style of the YKI intermediate level (aiming at level 3, the level often needed for citizenship): longer notices, news and job ads, announcements and conversations, the typical writing tasks of the test (a formal complaint, an opinion text and an informal message), and speaking: giving opinions, handling a problem and telling about past events. This is our own practice material, not official exam material.',
   tasks: [
     // ------------------------------------------------------------ reading
     {
@@ -142,7 +142,7 @@ export default {
           explain: 'Sami says the neighbours are renovating and "poraaminen alkaa joka aamu jo seitsemältä" (the drilling starts at seven every morning).' },
         { q: 'Mitä naapuri sanoi Samille?', qEn: 'What did the neighbour tell Sami?',
           options: ['Remonttifirma päättää aikataulun.', 'Remontti loppuu huomenna.', 'Remonttia tehdään vain viikonloppuisin.'], answer: 0,
-          explain: '"Se sanoi, että remonttifirma päättää aikataulun" (he said the renovation company decides the schedule).' },
+          explain: '"Se sanoi, että remonttifirma päättää aikataulun" (the neighbour said that the renovation company decides the schedule).' },
         { q: 'Mitä Sami aikoo tehdä?', qEn: 'What is Sami going to do?',
           options: ['Soittaa remonttifirmaan', 'Muuttaa ystävänsä luo kolmeksi viikoksi', 'Kirjoittaa isännöitsijälle'], answer: 2,
           explain: '"Mä kirjoitan isännöitsijälle tänään sähköpostia" (I will email the property manager today). He may only come to sleep at his friend’s at the weekend.' },
@@ -183,7 +183,7 @@ export default {
     {
       id: 'b1-w3', skill: 'writing', title: 'Viesti ystävälle',
       instruction: 'Ystäväsi muutti toiseen kaupunkiin. Kirjoita hänelle viesti. Kerro, mitä olet tehnyt viime aikoina. Kysy, miten hän on viihtynyt uudessa kaupungissa. Ehdota, milloin voisitte nähdä.',
-      instructionEn: 'Your friend has moved to another town. Write them a message: tell what you have been doing lately, ask how they like their new town, and suggest when you could meet. (The YKI intermediate writing test has an informal message, a formal message and an opinion text.)',
+      instructionEn: 'Your friend has moved to another town. Write them a message: tell what you have been doing lately, ask how they like their new town, and suggest when you could meet. (The YKI intermediate writing test usually has three tasks: two messages, for example one informal and one formal, and an opinion text.)',
       minWords: 60, maxWords: 120,
       mustInclude: [
         { label: 'Greeting', any: ['hei', 'moi', 'moikka', 'heippa', 'terve', 'hyvä', 'rakas'] },
@@ -192,7 +192,7 @@ export default {
         { label: 'Suggest meeting', any: ['voisimme', 'voisimmeko', 'voisitko', 'tavata', 'tavataan', 'nähdä', 'nähdään', 'käymään', 'kylään', 'ehdotan', 'sopisiko', 'sopiiko', 'tulisitko', 'tule'] },
         { label: 'Closing', any: ['terveisin', 'terkuin', 'halein', 'nähdään', 'moikka', 'moi', 'hei hei', 'kirjoittele', 'soittele'] },
       ],
-      model: 'Hei Liisa!\n\nKiitos viestistäsi! Täällä kaikki on hyvin. Aloitin elokuussa uudessa työpaikassa päiväkodissa. Työ on mukavaa, mutta vähän raskasta, koska lapsia on paljon. Lisäksi kävin syksyllä suomen kielen kurssilla, ja nyt uskallan puhua työkavereiden kanssa enemmän.\n\nMiten sinä olet viihtynyt Oulussa? Oletko jo löytänyt uusia ystäviä?\n\nOlisi kiva nähdä pitkästä aikaa. Tulen jouluna Ouluun tapaamaan serkkuani. Voisimmeko silloin mennä yhdessä kahville? Kerro, mikä päivä sinulle sopisi.\n\nTerveisin\nMinh',
+      model: 'Hei Liisa!\n\nKiitos viestistäsi! Täällä kaikki on hyvin. Aloitin elokuussa uuden työn päiväkodissa. Työ on mukavaa, mutta vähän raskasta, koska lapsia on paljon. Lisäksi kävin syksyllä suomen kielen kurssilla, ja nyt uskallan puhua työkavereiden kanssa enemmän.\n\nMiten sinä olet viihtynyt Oulussa? Oletko jo löytänyt uusia ystäviä?\n\nOlisi kiva nähdä pitkästä aikaa. Tulen jouluna Ouluun tapaamaan serkkuani. Voisimmeko silloin mennä yhdessä kahville? Kerro, mikä päivä sinulle sopisi.\n\nTerveisin\nMinh',
     },
 
     // ------------------------------------------------------------ speaking

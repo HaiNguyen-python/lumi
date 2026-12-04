@@ -16,7 +16,7 @@ export default {
   tips: [
     'Say the symptoms first: `Minulla on yskä ja nuha.` The pharmacist will ask about fever, allergies and other medicines: that is for your safety, so answer all of them.',
     'Check how to take a medicine: `Eli annostus lukee pakkausselosteessa?` Always follow the leaflet or what the pharmacist or doctor tells you.',
-    'An e-prescription needs no paper. Show your Kela card or a photo ID (passport, ID card, driving licence): the pharmacy checks your Kela reimbursement and usually takes it off the price at once.',
+    'An e-prescription needs no paper. Show your Kela card or a photo ID (passport, ID card, driving licence): the pharmacy checks your Kela reimbursement and takes it off the price at once. Adults first pay a yearly initial deductible (`alkuomavastuu`, 70.33 euros in 2026).',
   ],
   start: 'hello',
   turns: {
@@ -97,7 +97,7 @@ export default {
       en: 'All right. Do you have your Kela card with you? With it you get the Kela reimbursement directly here.',
       skills: ['understand', 'details'],
       keys: ['tässä|kela'],
-      check: { q: 'Why does the pharmacist ask for your Kela card?', options: ['To take the Kela reimbursement off the price', 'To check your home address', 'To book you a doctor'], answer: 0, explain: '`Kela-korvaus` is the part of the medicine price Kela pays. With the Kela card (or a photo ID), the pharmacy takes it off the price at once.' },
+      check: { q: 'Why does the pharmacist ask for your Kela card?', options: ['To take the Kela reimbursement off the price', 'To check your home address', 'To book you a doctor'], answer: 0, explain: '`Kela-korvaus` is the part of the medicine price Kela pays. With the Kela card (or a photo ID), the pharmacy takes it off the price at once, after your yearly initial deductible (alkuomavastuu) is paid.' },
       replies: [
         { fi: 'On, tässä on Kela-kortti.', en: 'Yes, here is my Kela card.', q: 'best', next: 'bye' },
         { fi: 'Joo, tässä.', en: 'Yes, here.', q: 'best', next: 'bye' },

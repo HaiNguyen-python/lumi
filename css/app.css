@@ -54,7 +54,7 @@
   --surface-2: #edf3fa;
   --line: #d5e1ee;
   --line-2: #bccbdf;
-  --halo: 0 0 3px rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .55);
+  --halo: 0 0 1px rgba(255, 255, 255, .95), 0 0 6px rgba(255, 255, 255, .75);
   --glass: rgba(240, 247, 255, .9);
   --text: #171c27;
   --text-2: #44526a;
@@ -359,7 +359,8 @@ input[type="range"] { accent-color: var(--accent); }
 .xpcol { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
 .xpcol i { width: 100%; max-width: 28px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--accent); }
 .xpcol i.met { background: var(--reward); }
-.xpgoal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--line-2); margin-bottom: 22px; }
+.xpgoal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--line-2); pointer-events: none; }
+.xpgoal span { position: absolute; right: 0; top: -20px; color: var(--text-2); font-weight: 700; }
 .ready-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .ready { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: var(--r-m); border: 2px solid var(--line); background: var(--surface-2); }
 .ready--ready { border-color: var(--ok); }
@@ -674,3 +675,16 @@ body.has-overlay .explore-btn { display: none; }
   .explore-fi { font-size: 1.35rem; }
   .explore-fact { font-size: .88rem; }
 }
+
+/* Lessons, conversations and YKI tasks: a calm winter horizon below the exercise */
+.overlay.player { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 45%, var(--p-low) 100%); }
+[data-theme="day"] { --p-low: #d4e9fb; --ph-fell: #dceaf8; --ph-back: #b8d0e8; --ph-snow: #eef5fd; --ph-front: #a6c3df; }
+[data-theme="night"] { --p-low: #123844; --ph-fell: #16424d; --ph-back: #1c4f5b; --ph-snow: #1b4a55; --ph-front: #215a66; }
+.p-scene { position: absolute; left: 0; right: 0; bottom: 60px; height: min(40vh, 340px); pointer-events: none; z-index: 0; }
+.p-scene svg { width: 100%; height: 100%; display: block; }
+.ph-fell { fill: var(--ph-fell); } .ph-back { fill: var(--ph-back); } .ph-snow { fill: var(--ph-snow); } .ph-front { fill: var(--ph-front); }
+.overlay.player > :not(.p-scene) { position: relative; z-index: 1; }
+.pfoot:not([class*="pfoot--"]) { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.pfoot > .btn { display: flex; }
+.pfoot .btn--ghost { white-space: nowrap; }
+[data-theme="day"] .page > p, [data-theme="day"] .page > .muted { color: #263750; }

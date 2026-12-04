@@ -116,13 +116,13 @@ export default {
       ],
       sentences: [
         { fi: 'Minä olen Anna.', en: 'I am Anna.', alt: ['Olen Anna.'], spoken: 'Mä oon Anna.', hint: 'With minä, the verb olla ends in -n.', skills: ['olla', 'pronouns'] },
-        { fi: 'Mikä sinun nimesi on?', en: 'What is your name?', alt: ['Mikä nimesi on?', 'Mikä on sinun nimesi?', 'Mikä on nimesi?'], spoken: 'Mikä sun nimi on?', hint: 'Start with the question word mikä.', skills: ['questions', 'possessive'] },
+        { fi: 'Mikä sinun nimesi on?', en: 'What is your name?', alt: ['Mikä nimesi on?', 'Mikä on sinun nimesi?', 'Mikä on nimesi?', 'Mikä teidän nimenne on?', 'Mikä nimenne on?', 'Mikä on teidän nimenne?', 'Mikä on nimenne?'], spoken: 'Mikä sun nimi on?', hint: 'Start with the question word mikä.', skills: ['questions', 'possessive'] },
         { fi: 'Minun nimeni on Mikko.', en: 'My name is Mikko.', alt: ['Nimeni on Mikko.'], spoken: 'Mun nimi on Mikko.', hint: '"My name" is minun nimeni.', skills: ['possessive'] },
         { fi: 'Hauska tutustua!', en: 'Nice to meet you!', alt: ['Hauska tavata!'], hint: 'Two words: "nice" and "to get to know".', skills: ['greetings'] },
         { fi: 'Hän on opettaja.', en: 'She is a teacher.', spoken: 'Se on opettaja.', hint: 'One word covers both he and she.', skills: ['olla', 'pronouns'] },
-        { fi: 'Mistä sinä olet kotoisin?', en: 'Where are you from?', alt: ['Mistä olet kotoisin?', 'Mistä sinä olet?', 'Mistä olet?', 'Mistä te olette kotoisin?', 'Mistä olette kotoisin?'], spoken: 'Mistä sä oot kotoisin?', hint: '"From where" is one word: mistä.', skills: ['questions', 'olla'] },
+        { fi: 'Mistä sinä olet kotoisin?', en: 'Where are you from?', alt: ['Mistä olet kotoisin?', 'Mistä sinä olet?', 'Mistä olet?', 'Mistä te olette kotoisin?', 'Mistä olette kotoisin?', 'Mistä te olette?', 'Mistä olette?'], spoken: 'Mistä sä oot kotoisin?', hint: '"From where" is one word: mistä.', skills: ['questions', 'olla'] },
         { fi: 'Olen kotoisin Vietnamista.', en: 'I am from Vietnam.', alt: ['Minä olen kotoisin Vietnamista.', 'Olen Vietnamista.', 'Minä olen Vietnamista.'], spoken: 'Mä oon Vietnamista.', hint: 'The country takes -sta (from).', skills: ['olla', 'elative'] },
-        { fi: 'Me olemme ystäviä.', en: 'We are friends.', alt: ['Olemme ystäviä.'], spoken: 'Me ollaan kavereita.', hint: 'With me, olla becomes olemme.', skills: ['olla', 'pronouns'] },
+        { fi: 'Me olemme ystäviä.', en: 'We are friends.', alt: ['Olemme ystäviä.'], spoken: 'Me ollaan ystäviä.', hint: 'With me, olla becomes olemme.', skills: ['olla', 'pronouns'] },
       ],
       drills: [
         {
@@ -178,7 +178,7 @@ export default {
         {
           title: 'Questions with -ko / -kö',
           text: 'A yes/no question adds **-ko** or **-kö** to the verb: `Puhut` → `Puhutko?` (Do you speak?)\n\nUse **-kö** when the word has ä, ö or y, or only e and i: `Ymmärrätkö?`, `Menetkö?` This is **vowel harmony**.\n\nAnswer by repeating the verb: `Puhun.` (Yes, I do.) or `En puhu.` (No, I don\'t.)',
-          examples: [{ fi: 'Puhutko suomea?', en: 'Do you speak Finnish?' }, { fi: 'Ymmärrätkö?', en: 'Do you understand?' }, { fi: 'En puhu.', en: "No, I don't speak." }],
+          examples: [{ fi: 'Puhutko suomea?', en: 'Do you speak Finnish?' }, { fi: 'Ymmärrätkö?', en: 'Do you understand?' }, { fi: 'En puhu.', en: "No, I don't." }],
         },
       ],
       words: [
@@ -193,12 +193,12 @@ export default {
       ],
       sentences: [
         { fi: 'Mitä kuuluu?', en: 'How are you?', spoken: 'Mitäs kuuluu?', hint: 'Literally "what is heard?".', skills: ['greetings', 'questions'] },
-        { fi: 'Hyvää, kiitos. Entä sinulle?', en: 'Fine, thanks. And you?', alt: ['Kiitos hyvää. Entä sinulle?', 'Hyvää, kiitos. Entä sinä?'], spoken: 'Hyvää, kiitti. Entä sulle?', hint: '"And you" here is entä sinulle.', skills: ['greetings'] },
+        { fi: 'Hyvää, kiitos. Entä sinulle?', en: 'Fine, thanks. And you?', alt: ['Kiitos hyvää. Entä sinulle?', 'Hyvää, kiitos. Entä sinä?', 'Hyvää, kiitos. Entä teille?', 'Kiitos hyvää. Entä teille?'], spoken: 'Hyvää, kiitti. Entä sulle?', hint: 'Answer first, then ask back with entä + "you" in its -lle form.', skills: ['greetings'] },
         { fi: 'Olen vähän väsynyt.', en: 'I am a little tired.', alt: ['Minä olen vähän väsynyt.'], spoken: 'Mä oon vähän väsyny.', hint: '"A little" goes before the adjective.', skills: ['olla'] },
-        { fi: 'Puhutko englantia?', en: 'Do you speak English?', alt: ['Puhutko sinä englantia?', 'Puhutteko englantia?'], spoken: 'Puhuks sä englantii?', hint: 'Add the question ending to the verb.', skills: ['questions', 'verbs-present'] },
+        { fi: 'Puhutko englantia?', en: 'Do you speak English?', alt: ['Puhutko sinä englantia?', 'Puhutteko englantia?', 'Puhutteko te englantia?'], spoken: 'Puhuks sä englantii?', hint: 'Add the question ending to the verb.', skills: ['questions', 'verbs-present'] },
         { fi: 'Puhun vähän suomea.', en: 'I speak a little Finnish.', alt: ['Minä puhun vähän suomea.', 'Puhun suomea vähän.', 'Minä puhun suomea vähän.'], spoken: 'Mä puhun vähän suomee.', hint: 'The language takes -a: suomea.', skills: ['verbs-present', 'partitive'] },
-        { fi: 'Ymmärrätkö suomea?', en: 'Do you understand Finnish?', alt: ['Ymmärrätkö sinä suomea?', 'Ymmärrättekö suomea?'], spoken: 'Ymmärrätsä suomee?', hint: 'The verb has ä, so the question ending is -kö.', skills: ['questions'] },
-        { fi: 'Voitko puhua hitaammin?', en: 'Can you speak more slowly?', alt: ['Voisitko puhua hitaammin?', 'Voitteko puhua hitaammin?', 'Voisitteko puhua hitaammin?'], spoken: 'Voiks sä puhuu hitaammin?', hint: 'Ask with "can" + -ko, then the basic form of "speak". "More slowly" is the -mmin form of hitaasti.', skills: ['questions'] },
+        { fi: 'Ymmärrätkö suomea?', en: 'Do you understand Finnish?', alt: ['Ymmärrätkö sinä suomea?', 'Ymmärrättekö suomea?', 'Ymmärrättekö te suomea?'], spoken: 'Ymmärrätsä suomee?', hint: 'The verb has ä, so the question ending is -kö.', skills: ['questions'] },
+        { fi: 'Voitko puhua hitaammin?', en: 'Can you speak more slowly?', alt: ['Voitko sinä puhua hitaammin?', 'Voisitko puhua hitaammin?', 'Voitteko puhua hitaammin?', 'Voitteko te puhua hitaammin?', 'Voisitteko puhua hitaammin?'], spoken: 'Voiks sä puhuu hitaammin?', hint: 'Ask with "can" + -ko, then the basic form of "speak". "More slowly" is the -mmin form of hitaasti.', skills: ['questions'] },
         { fi: 'En puhu ruotsia.', en: "I don't speak Swedish.", alt: ['Minä en puhu ruotsia.'], spoken: 'Mä en puhu ruotsii.', hint: 'Negative: en + the verb without its ending.', skills: ['negation'] },
       ],
       drills: [
